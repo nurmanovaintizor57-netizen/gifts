@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"><title>Upgrade GIFTS Pro</title><script src="https://telegram.org"></script><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#0b0c12;color:#fff;padding-bottom:85px}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#141622;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff10}
+.bdg{background:#22263a;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
+.cnt{padding:12px 14px}.pg{display:none}.pg.act{display:block}
+.bnr{background:linear-gradient(135deg,#4c1d95,#1e1b4b);border:1px solid #8b5cf670;border-radius:18px;padding:15px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.btn{background:linear-gradient(90deg,#8b5cf6,#ec4899);border:none;color:#fff;padding:9px 13px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer}
+.grd{display:grid;grid-template-columns:1fr 1fr;gap:10px}.crd{background:#151826;border-radius:16px;padding:11px;text-align:center;border:1px solid #ffffff10}
+.nft{background:linear-gradient(145deg,#2e1065,#172554);border:1px solid #fbbf24a0}
+.pbtn,.ubtn,.gbtn{width:100%;border:none;padding:7px;border-radius:9px;font-weight:700;font-size:11px;cursor:pointer;margin-top:5px}
+.pbtn{background:#3b82f625;color:#60a5fa}.ubtn{background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff}.gbtn{background:#10b98125;color:#34d399}
+.inp{width:100%;background:#0b0c12;border:1px solid #ffffff25;color:#fff;padding:10px;border-radius:10px;margin-bottom:8px;font-size:13px}
+.tst{position:fixed;top:62px;left:50%;transform:translateX(-50%);background:#312e81;border:1px solid #a855f7;padding:10px 15px;border-radius:12px;font-size:13px;display:none;z-index:99;width:88%;text-align:center}
+.nav{position:fixed;bottom:8px;left:8px;right:8px;background:#141622;border-radius:20px;display:flex;justify-content:space-around;padding:7px 2px;border:1px solid #ffffff15;z-index:10}
+.ni{font-size:10px;color:#9ca3af;text-align:center;cursor:pointer;padding:4px 6px;border-radius:10px}.ni.act{background:#8b5cf630;color:#c4b5fd;font-weight:700}
+</style></head><body><div id="tst" class="tst"></div>
+<div class="hdr"><b>🎁 Upgrade GIFTS</b><div style="display:flex;gap:5px"><div class="bdg" onclick="apiStars()">➕⭐</div><div class="bdg" onclick="tab('inv')">🎒 <span id="ic">0</span></div><div class="bdg">⭐ <span id="bl">0</span></div></div></div>
+<div class="cnt">
+<div id="p-shop" class="pg act"><div class="bnr"><div><div style="font-size:10px;color:#c4b5fd">✨ CHEKLANGAN NFT TIRAJ</div><h3 id="bt">Magic Potion</h3><p id="bs" style="font-size:12px;color:#9ca3af;margin:5px 0">125 / 125 dona</p><button class="btn" id="bb">Sotib olish</button></div><div id="bi" style="font-size:50px">🧪</div></div><div class="grd" id="cat"></div></div>
+<div id="p-pvp" class="pg"><h3 style="margin-bottom:10px">⚔️ PvP Stars Arena</h3><div class="crd" style="margin-bottom:12px"><input id="pbet" class="inp" type="number" placeholder="Tikiladigan Stars (min 10)"><button class="btn" style="width:100%" onclick="pvpNew()">⚔️ PvP Xona Ochish</button></div><div id="pvplist"></div></div>
+<div id="p-gms" class="pg"><h3 style="margin-bottom:10px">🎮 O'yinlar</h3><div class="grd">
+<div class="crd"><div style="font-size:36px">🎰</div><h4>Baraban</h4><p style="font-size:11px;color:#9ca3af;margin:4px 0">⭐ 100</p><button class="btn" style="width:100%" onclick="play('spin')">Aylantirish</button></div>
+<div class="crd"><div style="font-size:36px">🎲</div><h4>Kubik 2X</h4><p style="font-size:11px;color:#9ca3af;margin:4px 0">⭐ 200</p><button class="btn" style="width:100%" onclick="play('dice')">Tashlash</button></div>
+<div class="crd"><div style="font-size:36px">🪙</div><h4>Tanga 2X</h4><p style="font-size:11px;color:#9ca3af;margin:4px 0">⭐ 150</p><button class="btn" style="width:100%" onclick="play('coin')">Tashlash</button></div>
+<div class="crd"><div style="font-size:36px">💣</div><h4>Minalar</h4><p style="font-size:11px;color:#9ca3af;margin:4px 0">⭐ 250</p><button class="btn" style="width:100%" onclick="play('mines')">Bosish</button></div>
+<div class="crd"><div style="font-size:36px">🚀</div><h4>Raketa 2.5X</h4><p style="font-size:11px;color:#9ca3af;margin:4px 0">⭐ 300</p><button class="btn" style="width:100%" onclick="play('crash')">Uchirish</button></div>
+<div class="crd"><div style="font-size:36px">🎁</div><h4>Sirli Quti</h4><p style="font-size:11px;color:#9ca3af;margin:4px 0">⭐ 500</p><button class="btn" style="width:100%" onclick="play('box')">Ochish</button></div>
+</div></div>
+<div id="p-mkt" class="pg"><h3 style="margin-bottom:10px">💎 NFT Market</h3><div class="grd" id="mkt"></div></div>
+<div id="p-ref" class="pg"><h3 style="margin-bottom:10px">👥 Takliflar va API</h3>
+<div class="bnr" style="display:block;text-align:center"><div style="font-size:40px">⭐</div><h4>Telegram Stars To'ldirish</h4><button class="btn" style="width:100%;margin-top:8px" onclick="apiStars()">💳 100 ⭐ Sotib olish (API)</button></div>
+<div class="bnr" style="display:block;text-align:center"><div style="font-size:40px">🎁</div><h4>Kunlik Sovg'a (+500 ⭐)</h4><button class="btn" style="width:100%;margin-top:8px" onclick="daily()">Bonusni olish</button></div>
+<div class="crd"><div style="font-size:36px">🔗</div><h4>Do'stlarni taklif qilish (+1,000 ⭐)</h4><input id="reflink" class="inp" readonly><button class="btn" style="width:100%" onclick="copyRef()">📋 Havolani nusxalash</button></div>
+</div>
+<div id="p-inv" class="pg"><h3 style="margin-bottom:10px">🎒 Mening Sovg'alarim</h3><p id="myid" style="font-size:12px;color:#9ca3af;margin-bottom:10px"></p><div class="grd" id="inv"></div></div>
+<div id="p-adm" class="pg"><h3 style="margin-bottom:10px">⚙️ Admin</h3><div class="crd" style="margin-bottom:10px"><input id="amt" class="inp" type="number" placeholder="Stars qo'shish"><button class="btn" style="width:100%" onclick="addStars()">Balansni to'ldirish</button></div><div class="crd"><input id="gn" class="inp" placeholder="Nomi"><input id="gi" class="inp" placeholder="Emoji (👑)"><input id="gp" class="inp" type="number" placeholder="Narxi"><input id="gs" class="inp" type="number" placeholder="Tiraji"><button class="btn" style="width:100%" onclick="addGift()">Yangi sovg'a qo'shish</button></div></div>
+</div>
+<div class="nav"><div class="ni act" onclick="tab('shop',this)">🏪<br>Do'kon</div><div class="ni" onclick="tab('pvp',this)">⚔️<br>PvP</div><div class="ni" onclick="tab('gms',this)">🎮<br>O'yin</div><div class="ni" onclick="tab('mkt',this)">💎<br>Market</div><div class="ni" onclick="tab('ref',this)">👥<br>Bonus</div><div class="ni" onclick="tab('inv',this)">🎒<br>Profil</div><div class="ni" id="atab" onclick="tab('adm',this)">⚙️<br>Admin</div></div>
+<script>
+const tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null,ADMIN_ID=7992918113;
+let uid=ADMIN_ID,uname="Player",sl=0;
+if(tg){tg.ready();tg.expand();if(tg.initDataUnsafe&&tg.initDataUnsafe.user){uid=tg.initDataUnsafe.user.id;uname=tg.initDataUnsafe.user.first_name;}}
+if(uid!==ADMIN_ID)document.getElementById('atab').style.display='none';
+document.getElementById('myid').innerText='ID: '+uid+' | '+uname;
+document.getElementById('reflink').value='https://t.me;
+let st=JSON.parse(localStorage.getItem('ug_final'))||{balance:25000,nft_seq:4,last_daily:0,inventory:[],market:[{name:"Magic Potion",icon:"🧪",num:1,price:18000},{name:"Astral Shard",icon:"🔮",num:2,price:45000},{name:"Golden Crown",icon:"👑",num:3,price:90000}],pvp:[{hostName:"Arena_Bot",bet:500},{hostName:"CryptoKing",bet:1500}],gifts:[{id:1,name:"Magic Potion",icon:"🧪",price:15000,stock:125,total:125},{id:2,name:"Perfume Bottle",icon:"🧴",price:5000,stock:145,total:145},{id:3,name:"Intelligence Cup",icon:"🏆",price:125000,stock:30,total:30},{id:4,name:"Crystal Ring",icon:"💍",price:2500,stock:200,total:200},{id:5,name:"Astral Shard",icon:"🔮",price:35000,stock:50,total:50},{id:6,name:"Golden Crown",icon:"👑",price:75000,stock:20,total:20},{id:7,name:"Plush Pepe",icon:"🐸",price:50000,stock:40,total:40},{id:8,name:"Durov Cap",icon:"🧢",price:10000,stock:100,total:100}]};
+function save(){localStorage.setItem('ug_final',JSON.stringify(st));render();}
+function msg(t){const e=document.getElementById('tst');e.innerText=t;e.style.display='block';setTimeout(()=>e.style.display='none',2600);}
+function tab(id,el){document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));document.getElementById('p-'+id).classList.add('act');if(el){document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act'));el.classList.add('act');}}
+setInterval(()=>{if(st.gifts.length){sl=(sl+1)%st.gifts.length;const g=st.gifts[sl];document.getElementById('bt').innerText=g.name;document.getElementById('bs').innerText=g.stock+'/'+g.total+' dona';document.getElementById('bi').innerText=g.icon;document.getElementById('bb').onclick=()=>buy(g.id);}},3500);
+function render(){document.getElementById('bl').innerText=st.balance;document.getElementById('ic').innerText=st.inventory.length;
+const c=document.getElementById('cat');c.innerHTML='';st.gifts.forEach(g=>{c.innerHTML+=`<div class="crd"><div style="text-align:right;font-size:10px;color:#9ca3af">${g.stock}/${g.total}</div><div style="font-size:42px;margin:6px 0">${g.icon}</div><b>${g.name}</b><button class="pbtn" onclick="buy(${g.id})">⭐ ${g.price}</button></div>`;});
+const iv=document.getElementById('inv');iv.innerHTML=st.inventory.length?'':'<p style="color:#9ca3af;font-size:12px">Sovgalar yoq</p>';
+st.inventory.forEach((g,i)=>{iv.innerHTML+=`<div class="crd ${g.nft?'nft':''}"><div style="text-align:right;font-size:10px;color:#fbbf24">${g.nft?'✨ NFT #'+g.num:'Oddiy'}</div><div style="font-size:42px;margin:6px 0">${g.icon}</div><b>${g.name}</b>${g.nft?`<button class="pbtn" onclick="sell(${i})">💰 Sotish</button>`:`<button class="ubtn" onclick="upg(${i})">🔼 NFT (⭐ 125)</button>`}<button class="gbtn" onclick="gift(${i})">📤 Telegramga chiqarish</button></div>`;});
+const mk=document.getElementById('mkt');mk.innerHTML=st.market.length?'':'<p style="color:#9ca3af;font-size:12px">Marketda NFT yoq</p>';
+st.market.forEach((m,i)=>{mk.innerHTML+=`<div class="crd nft"><div style="font-size:10px;color:#fbbf24">✨ NFT #${m.num}</div><div style="font-size:42px;margin:6px 0">${m.icon}</div><b>${m.name}</b><button class="pbtn" onclick="bmkt(${i})">⭐ ${m.price}</button></div>`;});
+const pv=document.getElementById('pvplist');pv.innerHTML='';st.pvp.forEach((p,i)=>{pv.innerHTML+=`<div class="crd" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div><b>⚔️ ${p.hostName}</b><br><span style="font-size:12px;color:#fbbf24">⭐ ${p.bet}</span></div><button class="btn" onclick="pvpJoin(${i})">Jang</button></div>`;});}
+function apiStars(){if(tg)tg.sendData(JSON.stringify({action:"buy_stars",amount:100}));else msg("Bot klaviaturasidan oching!");}
+function buy(id){const g=st.gifts.find(x=>x.id===id);if(!g||g.stock<=0)return msg("Sotuvda qolmagan!");if(st.balance<g.price)return msg("Stars yetarli emas!");st.balance-=g.price;g.stock--;st.inventory.push({name:g.name,icon:g.icon,nft:false});msg(g.name+" sotib olindi!");save();}
+function upg(i){if(st.balance<125)return msg("125 Stars kerak!");st.balance-=125;st.inventory[i].nft=true;st.inventory[i].num=st.nft_seq++;msg("NFT #"+st.inventory[i].num+" ga aylantirildi!");save();}
+function sell(i){const p=parseInt(prompt("Sotish narxi (Stars):"));if(!p||p<=0)return;const item=st.inventory.splice(i,1)[0];item.price=p;st.market.push(item);msg("Marketga qoyildi!");save();}
+function bmkt(i){const item=st.market[i];if(st.balance<item.price)return msg("Stars yetarli emas!");st.balance-=item.price;st.market.splice(i,1);st.inventory.push({name:item.name,icon:item.icon,nft:true,num:item.num});msg("NFT sotib olindi!");save();}
+function gift(i){const item=st.inventory.splice(i,1)[0];save();if(tg)tg.sendData(JSON.stringify({action:"withdraw_gift",name:item.name,icon:item.icon}));else msg("🎁 "+item.name+" chiqarildi!");}
+function pvpNew(){const b=parseInt(document.getElementById('pbet').value);if(!b||b<10)return msg("Kamida 10 Stars tikish kerak!");if(st.balance<b)return msg("Stars yetarli emas!");st.balance-=b;st.pvp.unshift({hostName:uname,bet:b});document.getElementById('pbet').value='';msg("PvP xona ochildi!");save();}
+function pvpJoin(i){const p=st.pvp[i];if(st.balance<p.bet)return msg("Stars yetarli emas!");st.balance-=p.bet;st.pvp.splice(i,1);if(Math.random()<0.5){const win=p.bet*2;st.balance+=win;msg("🎉 Galaba! +"+win+" ⭐");}else{msg("😔 Yutqazdingiz!");}save();}
+function play(type){
+if(type==='spin'){if(st.balance<100)return msg("100 Stars kerak!");st.balance-=100;const prizes=[0,50,150,300,500];const w=prizes[Math.floor(Math.random()*prizes.length)];st.balance+=w;msg(w>0?"🎰 Yutuq: +"+w+" ⭐":"🎰 Omad kelmadi!");}
+else if(type==='dice'){if(st.balance<200)return msg("200 Stars kerak!");st.balance-=200;const d=Math.floor(Math.random()*6)+1;if(d>=4){st.balance+=400;msg("🎲 Kubik "+d+" tushdi! +400 ⭐");}else{msg("🎲 Kubik "+d+" tushdi! Yutqazdingiz.");}}
+else if(type==='coin'){if(st.balance<150)return msg("150 Stars kerak!");st.balance-=150;if(Math.random()<0.5){st.balance+=300;msg("🪙 Gerb tushdi! +300 ⭐");}else{msg("🪙 Yutqazdingiz!");}}
+else if(type==='mines'){if(st.balance<250)return msg("250 Stars kerak!");st.balance-=250;if(Math.random()<0.42){st.balance+=600;msg("💎 Bomba yoq! +600 ⭐");}else{msg("💥 Bomba portladi!");}}
+else if(type==='crash'){if(st.balance<300)return msg("300 Stars kerak!");st.balance-=300;if(Math.random()<0.38){st.balance+=750;msg("🚀 Raketa 2.5x! +750 ⭐");}else{msg("💥 Raketa portladi!");}}
+else if(type==='box'){if(st.balance<500)return msg("500 Stars kerak!");st.balance-=500;if(Math.random()<0.3){const g=st.gifts[Math.floor(Math.random()*st.gifts.length)];st.inventory.push({name:g.name,icon:g.icon,nft:true,num:st.nft_seq++});msg("🎁 Qutidan NFT "+g.name+" chiqdi!");}else{const wins=[200,500,1000];const w=wins[Math.floor(Math.random()*wins.length)];st.balance+=w;msg("🎁 Qutidan +"+w+" ⭐ chiqdi!");}}
+save();}
+function daily(){const now=Date.now();if(now-st.last_daily<86400000)return msg("Bugungi bonus olingan!");st.last_daily=now;st.balance+=500;msg("🎁 Kunlik bonus +500 ⭐ qo'shildi!");save();}
+function copyRef(){const el=document.getElementById('reflink');el.select();document.execCommand('copy');st.balance+=1000;msg("📋 Havola nusxalandi! +1,000 ⭐ mukofot!");save();}
+function addStars(){const a=parseInt(document.getElementById('amt').value);if(!a||a<=0)return;st.balance+=a;document.getElementById('amt').value='';msg("+"+a+" ⭐ qoshildi!");save();}
+function addGift(){const n=document.getElementById('gn').value,ic=document.getElementById('gi').value||"🎁",p=parseInt(document.getElementById('gp').value),s=parseInt(document.getElementById('gs').value);if(!n||!p||!s)return msg("Barcha maydonlarni toldiring!");st.gifts.push({id:Date.now(),name:n,icon:ic,price:p,stock:s,total:s});document.getElementById('gn').value='';document.getElementById('gi').value='';document.getElementById('gp').value='';document.getElementById('gs').value='';msg("Yangi sovga qoshildi!");save();}
+render();
+</script></body></html>
