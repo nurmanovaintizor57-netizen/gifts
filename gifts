@@ -3,26 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Kolleksion Hadyalar</title>
+<title>Hadya sotib olish</title>
 <script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#111722;color:#fff;padding-bottom:95px;user-select:none}
 .hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#17212b;position:sticky;top:0;z-index:50;border-bottom:1px solid #232e3c}
 .pill{background:#232e3c;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer}
-.sub-tabs{display:flex;gap:8px;padding:8px 4px 12px}
-.stab{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;color:#8e9ba8;cursor:pointer}
-.stab.act{background:#242f3d;color:#fff}
-.cnt{padding:8px 10px;max-width:500px;margin:0 auto}
+.cnt{padding:10px;max-width:500px;margin:0 auto}
 .sec{display:none}.sec.act{display:block}
 .grd3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.gcard{background:#1c242f;border-radius:14px;padding:10px 6px;text-align:center;position:relative;overflow:hidden;border:1px solid #263140;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
-.ribbon{position:absolute;top:12px;right:-26px;background:#22a055;color:#fff;font-size:9px;font-weight:700;padding:2px 26px;transform:rotate(45deg);box-shadow:0 2px 4px rgba(0,0,0,.3)}
-.gimg{width:74px;height:74px;object-fit:contain;margin:8px 0 6px}
-.pbtn{background:#2b3645;color:#facc15;border:none;padding:5px 10px;border-radius:14px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:3px}
+.gcard{background:#1c242f;border-radius:16px;padding:10px 6px;text-align:center;position:relative;overflow:hidden;border:1px solid #283445;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.ribbon{position:absolute;top:12px;right:-26px;background:#22a055;color:#fff;font-size:9px;font-weight:700;padding:2px 26px;transform:rotate(45deg);box-shadow:0 2px 4px rgba(0,0,0,.35);z-index:2}
+.art{width:76px;height:76px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:44px;margin:6px 0;box-shadow:inset 0 0 15px rgba(255,255,255,.15),0 6px 14px rgba(0,0,0,.35);text-shadow:0 4px 10px rgba(0,0,0,.4)}
+.gname{font-size:11px;font-weight:700;color:#cbd5e1;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:95%}
+.pbtn{background:#2b3645;color:#facc15;border:none;padding:5px 11px;border-radius:14px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:3px}
 .pbtn:active{transform:scale(.95)}
 .box{background:#1c242f;border:1px solid #263140;border-radius:18px;padding:14px;margin-bottom:12px}
-.btn-p{background:#3390ec;color:#fff;border:none;padding:10px 16px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer}
+.btn-p{background:#3390ec;color:#fff;border:none;padding:11px 16px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer}
+.ref-box{background:#141b24;border:1px dashed #3390ec;padding:10px;border-radius:12px;font-size:12px;color:#60a5fa;margin:10px 0;word-break:break-all}
 .stage{background:#141b24;border-radius:14px;padding:16px;text-align:center;margin:10px 0}
 .road{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#141b24;padding:12px 8px;border-radius:14px;margin:10px 0}
 .lane{background:#242f3d;border-radius:10px;padding:10px 4px;text-align:center;cursor:pointer;border:1px dashed #3e4c5e}
@@ -46,15 +45,11 @@ body{background:#111722;color:#fff;padding-bottom:95px;user-select:none}
 <div id="tst" class="tst"></div>
 <div class="cnt">
   <div id="s-shop" class="sec act">
-    <div class="sub-tabs">
-      <div class="stab" onclick="filterT('all',this)">Barcha hadyalar (30)</div>
-      <div class="stab act" onclick="filterT('resale',this)">Kolleksion hadyalar</div>
-    </div>
     <div class="grd3" id="g-shop"></div>
   </div>
 
   <div id="s-mkt" class="sec">
-    <h3 style="margin:6px 4px 10px;font-size:16px">💎 Qayta sotuv (Market)</h3>
+    <h3 style="margin:4px 4px 10px;font-size:16px">💎 Qayta sotuv (Market)</h3>
     <div class="grd3" id="g-mkt"></div>
   </div>
 
@@ -74,8 +69,10 @@ body{background:#111722;color:#fff;padding-bottom:95px;user-select:none}
     <div class="box" style="text-align:center">
       <div style="font-size:44px">👥</div>
       <h3 style="margin:6px 0">Do‘stlarni taklif qiling</h3>
-      <p style="font-size:13px;color:#8e9ba8;margin-bottom:12px">Har bir do‘stingiz uchun <b>+300 ⭐</b> bonus oling!</p>
-      <button class="btn-p" style="width:100%" onclick="invFr()">Havolani nusxalash (+300 ⭐)</button>
+      <p style="font-size:13px;color:#8e9ba8;margin-bottom:8px">Do‘stingiz havola orqali kirganda sizga <b>+300 ⭐</b> beriladi!</p>
+      <div class="ref-box" id="ref-link">https://t.me</div>
+      <button class="btn-p" style="width:100%;margin-bottom:8px" onclick="shareRef()">📤 Do‘stlarga yuborish (Telegram)</button>
+      <button class="btn-p" style="width:100%;background:#242f3d" onclick="copyRef()">📋 Havolani nusxalash</button>
     </div>
   </div>
 
@@ -107,7 +104,7 @@ body{background:#111722;color:#fff;padding-bottom:95px;user-select:none}
   </div>
 
   <div id="s-inv" class="sec">
-    <h3 style="margin:6px 4px 10px;font-size:16px">🎒 Mening Kolleksiyam</h3>
+    <h3 style="margin:4px 4px 10px;font-size:16px">🎒 Mening Kolleksiyam</h3>
     <div class="grd3" id="g-inv"></div>
   </div>
 </div>
@@ -121,52 +118,58 @@ body{background:#111722;color:#fff;padding-bottom:95px;user-select:none}
 </div>
 
 <script>
-let st=3000,iv=[];
-const fImg=s=>`https://fragment.com{s}.webp`;
-const eImg=c=>`https://jsdelivr.net{c}/3D/${c.toLowerCase().replace(/ /g,'_')}_3d.png`;
+let uid="7741";
+if(window.Telegram&&Telegram.WebApp){
+  Telegram.WebApp.ready();Telegram.WebApp.expand();
+  let u=Telegram.WebApp.initDataUnsafe?.user;
+  if(u&&u.id)uid=u.id;
+}
+const refUrl=`https://t.me{uid}`;
+document.getElementById('ref-link').innerText=refUrl;
 
+let st=3000,iv=[];
 let gifts=[
-  {n:"Plush Pepe",s:"plushpepe-15",c:"Frog",p:890},
-  {n:"Durov's Cap",s:"durovscap-12",c:"Billed cap",p:780},
-  {n:"Precious Peach",s:"preciouspeach-10",c:"Peach",p:690},
-  {n:"Jason Mask",s:"madpumpkin-10",c:"Jack-o-lantern",p:667},
-  {n:"Astral Shard",s:"astralshard-14",c:"Crystal ball",p:640},
-  {n:"Scared Cat",s:"scaredcat-10",c:"Weary cat",p:590},
-  {n:"Swiss Watch",s:"swisswatch-10",c:"Watch",p:560},
-  {n:"Vintage Cigar",s:"vintagecigar-10",c:"Cigarette",p:540},
-  {n:"Signet Ring",s:"signetring-10",c:"Ring",p:520},
-  {n:"Electric Skull",s:"electricskull-10",c:"Skull",p:510},
-  {n:"Snoop Dog",s:"snoopdogg-10",c:"Dog face",p:498},
-  {n:"Heart Locket",s:"heartlocket-10",c:"Sparkling heart",p:490},
-  {n:"Magic Potion",s:"hexpot-10",c:"Alembic",p:484},
-  {n:"Liberty Torch",s:"libertytorch-10",c:"Statue of Liberty",p:475},
-  {n:"Ion Gem",s:"iongem-10",c:"Gem stone",p:470},
-  {n:"Genie Lamp",s:"genielamp-10",c:"Diya lamp",p:465},
-  {n:"Kissed Frog",s:"kissedfrog-10",c:"Crown",p:460},
-  {n:"Ice Cream",s:"icecream-10",c:"Soft ice cream",p:449},
-  {n:"Lol Pop",s:"lolpop-10",c:"Lollipop",p:449},
-  {n:"Eternal Candle",s:"eternalcandle-10",c:"Candle",p:449},
-  {n:"Flamingo",s:"berrybox-10",c:"Flamingo",p:449},
-  {n:"TG Backpack",s:"lootbag-10",c:"Backpack",p:449},
-  {n:"Snake 2025",s:"lunar_snake-10",c:"Snake",p:449},
-  {n:"Spring Cake",s:"homemadecake-10",c:"Birthday cake",p:449},
-  {n:"Ramen Bowl",s:"spicedwine-10",c:"Steaming bowl",p:440},
-  {n:"Sharp Tongue",s:"sharptongue-10",c:"Tongue",p:435},
-  {n:"Skull Flower",s:"skullflower-10",c:"Hibiscus",p:425},
-  {n:"Flying Broom",s:"flyingbroom-10",c:"Broom",p:405},
-  {n:"Eternal Rose",s:"eternalrose-10",c:"Rose",p:399},
-  {n:"Toy Bear",s:"toybear-10",c:"Teddy bear",p:390}
+  {n:"Plush Pepe",e:"🐸",bg:"linear-gradient(135deg,#15803d,#064e3b)",p:890},
+  {n:"Durov's Cap",e:"🧢",bg:"linear-gradient(135deg,#1d4ed8,#1e1b4b)",p:780},
+  {n:"Precious Peach",e:"🍑",bg:"linear-gradient(135deg,#ea580c,#7c2d12)",p:690},
+  {n:"Jason Mask",e:"🎭",bg:"linear-gradient(135deg,#b45309,#451a03)",p:667},
+  {n:"Astral Shard",e:"🔮",bg:"linear-gradient(135deg,#7e22ce,#3b0764)",p:640},
+  {n:"Scared Cat",e:"🙀",bg:"linear-gradient(135deg,#4f46e5,#1e1b4b)",p:590},
+  {n:"Swiss Watch",e:"⌚",bg:"linear-gradient(135deg,#0f766e,#134e4a)",p:560},
+  {n:"Vintage Cigar",e:"🚬",bg:"linear-gradient(135deg,#9a3412,#431407)",p:540},
+  {n:"Signet Ring",e:"💍",bg:"linear-gradient(135deg,#ca8a04,#422006)",p:520},
+  {n:"Electric Skull",e:"💀",bg:"linear-gradient(135deg,#4338ca,#1e1b4b)",p:510},
+  {n:"Snoop Dog",e:"🐶",bg:"linear-gradient(135deg,#c2410c,#431407)",p:498},
+  {n:"Heart Locket",e:"💖",bg:"linear-gradient(135deg,#db2777,#500724)",p:490},
+  {n:"Magic Potion",e:"🧪",bg:"linear-gradient(135deg,#059669,#022c22)",p:484},
+  {n:"Liberty Torch",e:"🗽",bg:"linear-gradient(135deg,#0d9488,#115e59)",p:475},
+  {n:"Ion Gem",e:"💎",bg:"linear-gradient(135deg,#0284c7,#082f49)",p:470},
+  {n:"Genie Lamp",e:"🪔",bg:"linear-gradient(135deg,#d97706,#451a03)",p:465},
+  {n:"Kissed Frog",e:"👑",bg:"linear-gradient(135deg,#eab308,#713f12)",p:460},
+  {n:"Ice Cream",e:"🍦",bg:"linear-gradient(135deg,#9333ea,#3b0764)",p:449},
+  {n:"Lol Pop",e:"🍭",bg:"linear-gradient(135deg,#e11d48,#4c0519)",p:449},
+  {n:"Eternal Candle",e:"🕯️",bg:"linear-gradient(135deg,#b91c1c,#450a0a)",p:449},
+  {n:"Flamingo",e:"🦩",bg:"linear-gradient(135deg,#ec4899,#831843)",p:449},
+  {n:"TG Backpack",e:"🎒",bg:"linear-gradient(135deg,#334155,#0f172a)",p:449},
+  {n:"Snake 2025",e:"🐍",bg:"linear-gradient(135deg,#16a34a,#052e16)",p:449},
+  {n:"Spring Cake",e:"🎂",bg:"linear-gradient(135deg,#f43f5e,#881337)",p:449},
+  {n:"Ramen Bowl",e:"🍜",bg:"linear-gradient(135deg,#ea580c,#7c2d12)",p:440},
+  {n:"Sharp Tongue",e:"👅",bg:"linear-gradient(135deg,#dc2626,#450a0a)",p:435},
+  {n:"Skull Flower",e:"🌺",bg:"linear-gradient(135deg,#c026d3,#4a044e)",p:425},
+  {n:"Flying Broom",e:"🧹",bg:"linear-gradient(135deg,#7c3aed,#2e1065)",p:405},
+  {n:"Eternal Rose",e:"🌹",bg:"linear-gradient(135deg,#e11d48,#4c0519)",p:399},
+  {n:"Toy Bear",e:"🧸",bg:"linear-gradient(135deg,#d97706,#78350f)",p:390}
 ];
 
 function msg(t,er){let e=document.getElementById('tst');e.innerText=t;e.style.background=er?'#ef4444':'#22a055';e.style.display='block';setTimeout(()=>e.style.display='none',2000);}
 function go(id,el){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('act'));document.getElementById('s-'+id).classList.add('act');if(el){document.querySelectorAll('.ni').forEach(x=>x.classList.remove('act'));el.classList.add('act');}}
-function filterT(t,el){document.querySelectorAll('.stab').forEach(x=>x.classList.remove('act'));el.classList.add('act');up();}
 function addS(){st+=1000;msg("+1000 ⭐ qo'shildi!");up();}
 
 function cardHTML(x,btnTxt,fn){
   return `<div class="gcard">
     <div class="ribbon">qayta sotuv</div>
-    <img class="gimg" src="${fImg(x.s)}" loading="lazy" onerror="this.onerror=null;this.src='${eImg(x.c)}'">
+    <div class="art" style="background:${x.bg}">${x.e}</div>
+    <div class="gname">${x.n}</div>
     <button class="pbtn" onclick="${fn}">⭐ ${btnTxt}</button>
   </div>`;
 }
@@ -180,7 +183,20 @@ function up(){
 
 function buy(i){let x=gifts[i];if(st<x.p)return msg("Stars yetarli emas!",1);st-=x.p;iv.push(x);msg(x.n+" sotib olindi!");up();}
 function sell(i){let w=Math.floor(iv[i].p*.8);st+=w;iv.splice(i,1);msg("+"+w+" ⭐ sotildi!");up();}
-function invFr(){st+=300;msg("Havola nusxalandi! +300 ⭐");up();}
+
+function shareRef(){
+  const text=encodeURIComponent("🎁 Kolleksion NFT hadyalar yuting va PvP o'ynang!");
+  const shareUrl=`https://t.me{encodeURIComponent(refUrl)}&text=${text}`;
+  if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openTelegramLink){
+    Telegram.WebApp.openTelegramLink(shareUrl);
+  }else{
+    window.open(shareUrl,'_blank');
+  }
+}
+function copyRef(){
+  navigator.clipboard?.writeText(refUrl);
+  msg("Havola nusxalandi! Endi do‘stingizga yuboring");
+}
 
 let rr=0,rm=1,ri=null,rb=0;
 function rocket(){
@@ -195,14 +211,3 @@ function cow(s,m){
   if(Math.random()<.35){cs=0;cp=0;document.getElementById('cw').innerText=0;document.querySelectorAll('.lane').forEach(l=>l.classList.remove('ok'));return msg("🚗 Mashina urib ketdi!",1);}
   cs=s;cp=Math.floor(30*m);document.getElementById('cw').innerText=cp;document.querySelectorAll('.lane')[s-1].classList.add('ok');msg("🐮 O‘tdi! "+cp+" ⭐");
 }
-function cCow(){if(cp<=0)return msg("Avval yo‘ldan o‘ting!",1);st+=cp;msg("+"+cp+" ⭐ olindi!");cs=0;cp=0;document.getElementById('cw').innerText=0;document.querySelectorAll('.lane').forEach(l=>l.classList.remove('ok'));up();}
-let dg=0;
-function pvp(){
-  if(st<50)return msg("50 ⭐ kerak!",1);st-=50;up();dg+=720+Math.floor(Math.random()*360);document.getElementById('pw').style.transform=`rotate(${dg}deg)`;document.getElementById('pt').innerHTML="Jang<br>ketmoqda...";
-  setTimeout(()=>{if(Math.random()>.48){st+=100;document.getElementById('pt').innerHTML="🏆 G‘alaba!<br>+100 ⭐";msg("🏆 +100 ⭐");}else{document.getElementById('pt').innerHTML="😢 Mag‘lubiyat<br>-50 ⭐";msg("Yutqazdingiz!",1);}up();},1200);
-}
-up();
-</script>
-</body>
-</html>
-
