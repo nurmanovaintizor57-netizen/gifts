@@ -1,4 +1,4 @@
-)<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
@@ -78,7 +78,7 @@ body{background:#090b14;color:#fff;padding-bottom:95px;user-select:none}
   <div class="arena" id="v-cow" style="display:none"><div class="road"><div class="side">🐮</div><div class="lanes"><div class="lane" id="l0" onclick="stepCow(0,1.31)"><div class="coin">⭐</div><b>×1.31</b></div><div class="lane" id="l1" onclick="stepCow(1,1.83)"><div class="coin">⭐</div><b>×1.83</b></div><div class="lane" id="l2" onclick="stepCow(2,2.54)"><div class="coin">⭐</div><b>×2.54</b></div></div></div></div>
   <div class="arena" id="v-pvp" style="display:none"><div class="ring" id="ring"><span id="ptext">Raqib<br>kutilmoqda...</span></div></div>
   <div class="panel">
-    <div class="row"><div class="betbox"><span id="bet">10</span><span>⭐</span></div><button class="mbtn" onclick="modBet(.5)">½</button><button class="mbtn" onclick="modBet(2)">×2</button></div>
+    <div class="row"><div class="betbox"><span id="bet">10</span><span>⭐</span></div><button class="mbtn" onclick="modBet(0.5)">½</button><button class="mbtn" onclick="modBet(2)">×2</button></div>
     <div class="qgrid"><button class="qbtn" onclick="setBet(10)">10</button><button class="qbtn" onclick="setBet(50)">50</button><button class="qbtn" onclick="setBet(100)">100</button><button class="qbtn" onclick="setBet(500)">500</button></div>
     <button class="mainbtn" id="mbtn" onclick="playGame()">Raketa uchirish (10 ⭐)</button>
     <button class="qbtn" style="width:100%;margin-top:8px;border:1px dashed #475569" onclick="betWithNft()">🎁 NFT sovg'a bilan stavka qo'yish</button>
@@ -103,9 +103,9 @@ body{background:#090b14;color:#fff;padding-bottom:95px;user-select:none}
 const ADMIN_ID = 7992918113;
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) {
-  tg.expand(); tg.ready();
+  tg.expand();
+  tg.ready();
   if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
     const uid = Number(tg.initDataUnsafe.user.id);
     document.getElementById("ref-link").value = "https://t.me_" + uid;
-  
   
