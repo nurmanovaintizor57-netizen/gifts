@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Hadya sotib olish</title>
+<title>NFT Hadya Do'koni</title>
 <script src="https://telegram.org"></script>
 <style>
   * {
@@ -76,7 +76,6 @@
     flex-direction: column;
     align-items: center;
     cursor: pointer;
-    transition: transform 0.1s;
   }
   .card:active { transform: scale(0.96); }
   .badge {
@@ -84,7 +83,7 @@
     top: 11px;
     right: -26px;
     width: 90px;
-    background: #1e9e54;
+    background: #8b5cf6;
     color: #ffffff;
     font-size: 8.5px;
     font-weight: 700;
@@ -92,27 +91,20 @@
     transform: rotate(45deg);
     z-index: 2;
   }
-  .badge.nft {
-    background: #8b5cf6;
-  }
+  .badge.rare { background: #ec4899; }
+  .badge.legend { background: #f59e0b; color: #111; }
   .gift-box {
-    width: 74%;
+    width: 76%;
     aspect-ratio: 1 / 1;
     margin: 4px auto 8px auto;
     border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: inset 0 0 16px rgba(0,0,0,0.35);
-    position: relative;
-  }
-  .gift-box svg {
-    width: 76%;
-    height: 76%;
-    filter: drop-shadow(0 5px 6px rgba(0,0,0,0.45));
+    box-shadow: inset 0 0 16px rgba(0,0,0,0.4);
   }
   .title {
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 600;
     color: #e2e8f0;
     margin-bottom: 6px;
@@ -130,7 +122,6 @@
     font-weight: 700;
     color: #f5b041;
   }
-
   .box-panel {
     background: #161d28;
     border: 1px solid #222c3c;
@@ -150,7 +141,6 @@
     cursor: pointer;
     margin-top: 10px;
   }
-  .btn:active { opacity: 0.85; }
   .list-row {
     display: flex;
     justify-content: space-between;
@@ -160,7 +150,6 @@
     font-size: 14px;
   }
   .list-row:last-child { border-bottom: none; }
-
   .modal-bg {
     display: none;
     position: fixed;
@@ -181,7 +170,6 @@
     max-width: 320px;
     text-align: center;
   }
-
   .bottom-nav {
     position: fixed;
     bottom: 0;
@@ -210,84 +198,77 @@
 
 <div class="container">
   <div class="header">
-    <span class="header-title" id="pageTitle">Hadya sotib olish</span>
+    <span class="header-title" id="pageTitle">NFT Hadya Do'koni</span>
     <div class="header-right">
-      <span class="pill" onclick="switchTab('bag', 'Mening sumkam')">🎒 <span id="bagCount">0</span></span>
-      <span class="pill stars" onclick="addFreeStars()">⭐ <span id="starBalance">3000</span> +</span>
+      <span class="pill" onclick="switchTab('bag', 'Mening NFT larim')">🎒 <span id="bagCount">0</span></span>
+      <span class="pill stars" onclick="addFreeStars()">⭐ <span id="starBalance">5000</span> +</span>
     </div>
   </div>
 
-  <!-- 1. DO'KON -->
   <div id="page-shop" class="page active">
     <div class="grid" id="giftGrid"></div>
   </div>
 
-  <!-- 2. MARKET -->
   <div id="page-market" class="page">
     <div class="box-panel">
-      <h3 style="margin-top:0">💎 Noyob NFT Market</h3>
-      <p style="color:#94a3b8; font-size:13px; margin-bottom:0">Kolleksion va noyob raqamli NFT sovg‘alar.</p>
+      <h3 style="margin-top:0">🔥 Afsonaviy (Legendary) NFT lar</h3>
+      <p style="color:#94a3b8; font-size:13px; margin-bottom:0">Eng qimmat va kamyob raqamli kolleksiya.</p>
     </div>
     <div class="grid" id="marketGrid"></div>
   </div>
 
-  <!-- 3. REYTING -->
   <div id="page-rating" class="page">
     <div class="box-panel">
-      <h3 style="margin-top:0">🏆 Top foydalanuvchilar</h3>
-      <div class="list-row"><span>1. 🥇 Azizbek</span><span style="color:#f5b041">⭐ 48,500</span></div>
-      <div class="list-row"><span>2. 🥈 Sardor_07</span><span style="color:#f5b041">⭐ 39,200</span></div>
-      <div class="list-row"><span>3. 🥉 Malika_UZ</span><span style="color:#f5b041">⭐ 31,800</span></div>
-      <div class="list-row"><span>4. Jasur</span><span style="color:#f5b041">⭐ 24,100</span></div>
-      <div class="list-row"><span>5. Siz</span><span style="color:#f5b041" id="myRatingStars">⭐ 3,000</span></div>
+      <h3 style="margin-top:0">🏆 NFT Kolleksionerlar Reytingi</h3>
+      <div class="list-row"><span>1. 🥇 CryptoKing_UZ</span><span style="color:#f5b041">⭐ 84,500</span></div>
+      <div class="list-row"><span>2. 🥈 TonWhale_01</span><span style="color:#f5b041">⭐ 62,200</span></div>
+      <div class="list-row"><span>3. 🥉 Malika_NFT</span><span style="color:#f5b041">⭐ 49,800</span></div>
+      <div class="list-row"><span>4. Sardor_Dev</span><span style="color:#f5b041">⭐ 31,400</span></div>
+      <div class="list-row"><span>5. Siz</span><span style="color:#f5b041" id="myRatingStars">⭐ 5,000</span></div>
     </div>
   </div>
 
-  <!-- 4. DO'ST -->
   <div id="page-friends" class="page">
     <div class="box-panel" style="text-align:center">
       <div style="font-size:48px; margin-bottom:8px">👥</div>
       <h3 style="margin:0 0 8px 0">Do‘stlarni taklif qiling</h3>
-      <p style="color:#94a3b8; font-size:13px">Har bir taklif qilingan do‘stingiz uchun <b>+100 ⭐</b> bonus oling!</p>
-      <button class="btn" onclick="copyRef()">🔗 Havolani nusxalash</button>
+      <p style="color:#94a3b8; font-size:13px">Har bir do‘stingiz uchun <b>+250 ⭐</b> NFT bonusi oling!</p>
+      <button class="btn" onclick="copyRef()">🔗 Taklif havolasini nusxalash</button>
     </div>
   </div>
 
-  <!-- 5. O'YINLAR -->
   <div id="page-games" class="page">
     <div class="box-panel" style="text-align:center">
       <div style="font-size:48px; margin-bottom:8px">🎰</div>
-      <h3 style="margin:0 0 8px 0">Omadli baraban</h3>
+      <h3 style="margin:0 0 8px 0">NFT Omad Barabani</h3>
       <p style="color:#94a3b8; font-size:13px">100 ⭐ tikib, 500 ⭐ gacha yutib oling!</p>
       <button class="btn" onclick="playSpin()">🎲 Aylantirish (100 ⭐)</button>
       <p id="gameResult" style="margin-top:12px; font-weight:700; color:#22c55e"></p>
     </div>
   </div>
 
-  <!-- 6. SUMKA -->
   <div id="page-bag" class="page">
     <div class="box-panel">
-      <h3 style="margin-top:0">🎒 Mening NFT hadyalarim</h3>
-      <div id="myBagList" style="color:#94a3b8; font-size:13px">Hozircha hadyalar yo‘q. Do‘kondan xarid qiling!</div>
+      <h3 style="margin-top:0">🎒 Mening NFT Kolleksiyam</h3>
+      <div id="myBagList" style="color:#94a3b8; font-size:13px">Hozircha NFT yo‘q. Do‘kondan xarid qiling!</div>
     </div>
   </div>
 </div>
 
-<!-- SOTIB OLISH OYNASI -->
 <div class="modal-bg" id="buyModal">
   <div class="modal">
     <div id="modalIcon" style="width:90px; height:90px; margin:0 auto 12px auto;"></div>
-    <h3 id="modalName" style="margin:0 0 6px 0">NFT Sovg'a</h3>
+    <h3 id="modalName" style="margin:0 0 4px 0">NFT</h3>
+    <div id="modalTag" style="font-size:11px; color:#a78bfa; margin-bottom:8px">NFT Collection</div>
     <p id="modalPriceText" style="color:#f5b041; font-weight:700; margin:0 0 16px 0">⭐ 500</p>
-    <button class="btn" id="confirmBuyBtn">Sotib olish</button>
+    <button class="btn" id="confirmBuyBtn">NFT Sotib olish</button>
     <button class="btn" style="background:#263144; margin-top:8px" onclick="closeModal()">Bekor qilish</button>
   </div>
 </div>
 
-<!-- PASTKI MENYU -->
 <div class="bottom-nav">
-  <div class="nav-item active" id="nav-shop" onclick="switchTab('shop', 'Hadya sotib olish')"><span class="nav-icon">🛍️</span>Do'kon</div>
-  <div class="nav-item" id="nav-market" onclick="switchTab('market', 'NFT Market')"><span class="nav-icon">🏷️</span>Market</div>
+  <div class="nav-item active" id="nav-shop" onclick="switchTab('shop', 'NFT Hadya Do\'koni')"><span class="nav-icon">🛍️</span>Do'kon</div>
+  <div class="nav-item" id="nav-market" onclick="switchTab('market', 'Top NFT Market')"><span class="nav-icon">🔥</span>Market</div>
   <div class="nav-item" id="nav-rating" onclick="switchTab('rating', 'Reyting')"><span class="nav-icon">🏆</span>Reyting</div>
   <div class="nav-item" id="nav-friends" onclick="switchTab('friends', 'Do\'stlar')"><span class="nav-icon">👥</span>Do'st</div>
   <div class="nav-item" id="nav-games" onclick="switchTab('games', 'O\'yinlar')"><span class="nav-icon">🎮</span>O'yinlar</div>
@@ -295,19 +276,22 @@
 
 <script>
   if (window.Telegram && window.Telegram.WebApp) {
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
-    tg.setHeaderColor('#0f141c');
-    tg.setBackgroundColor('#0f141c');
+    window.Telegram.WebApp.ready();
+    window.Telegram.WebApp.expand();
+    window.Telegram.WebApp.setHeaderColor('#0f141c');
+    window.Telegram.WebApp.setBackgroundColor('#0f141c');
   }
 
-  let balance = 3000;
-  let myBag = [];
-  let selectedGift = null;
+  var balance = 5000;
+  var myBag = [];
+  var selectedGift = null;
 
-  // 3D Vektor SVG rasmlar bazasi (tashqi internetsiz 100% ishlaydi)
-  const svgArt = {
-    pepe: `<svg viewBox="0 0 100 100"><defs><radialGradient id="g1" cx="35%" cy="30%"><stop offset="0%" stop-color="#86efac"/><stop offset="100%" stop-color="#15803d"/></radialGradient></defs><ellipse cx="50" cy="58" rx="36" ry="26" fill="url(#g1)"/><circle cx="34" cy="34" r="14" fill="url(#g1)"/><circle cx="66" cy="34" r="14" fill="url(#g1)"/><circle cx="34" cy="34" r="7" fill="#fff"/><circle cx="66" cy="34" r="7" fill="#fff"/><circle cx="35" cy="34" r="3.5" fill="#111"/><circle cx="65" cy="34" r="3.5" fill="#111"/><path d="M28 64 Q50 76 72 64" stroke="#991b1b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
-    cap: `<svg viewBox="0 0 100 100"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs><path d="M22 58 C22 30 78 30 78 58 Z" fill="url(#g2)"/><path d="M48 56 L88 64 C84 72 52 70 46 62 Z" fill="#1e40af"/><circle cx="50" cy="32" r="4" fill="#93c5fd"/></svg>`,
-
+  function drawNFT(type, c1, c2) {
+    var s = '<svg viewBox="0 0 100 100" width="80%" height="80%">';
+    if (type === 'pepe') {
+      s += '<ellipse cx="50" cy="60" rx="35" ry="25" fill="' + c1 + '"/><circle cx="34" cy="34" r="14" fill="' + c1 + '"/><circle cx="66" cy="34" r="14" fill="' + c1 + '"/><circle cx="34" cy="34" r="7" fill="#fff"/><circle cx="66" cy="34" r="7" fill="#fff"/><circle cx="35" cy="34" r="3.5" fill="#111"/><circle cx="65" cy="34" r="3.5" fill="#111"/><path d="M28 65 Q50 77 72 65" stroke="' + c2 + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    } else if (type === 'cap') {
+      s += '<path d="M20 58 C20 28 80 28 80 58 Z" fill="' + c1 + '"/><path d="M46 56 L90 64 C85 73 50 71 44 62 Z" fill="' + c2 + '"/><circle cx="50" cy="31" r="4" fill="#fff"/>';
+    } else if (type === 'cat') {
+      s += '<path d="M24 38 L20 14 L42 28 Q50 25 58 28 L80 14 L76 38 Q84 55 74 74 Q50 86 26 74 Q16 55 24 38 Z" fill="' + c1 + '"/><circle cx="38" cy="48" r="8" fill="#fff"/><circle cx="62" cy="48" r="8" fill="#fff"/><circle cx="38" cy="48" r="3.5" fill="#000"/><circle cx="62" cy="48" r="3.5" fill="#000"/><ellipse cx="50" cy="65" rx="7" ry="10" fill="' + c2 + '"/>';
+    } else if (type === 'skull') {
