@@ -35,7 +35,6 @@
   .header-title {
     font-size: 18px;
     font-weight: 700;
-    letter-spacing: -0.2px;
   }
   .header-right {
     display: flex;
@@ -98,10 +97,11 @@
     position: relative;
   }
   .gift-box img {
-    width: 78%;
-    height: 78%;
+    width: 76%;
+    height: 76%;
     object-fit: contain;
     display: block;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
   }
   .title {
     font-size: 11.5px;
@@ -185,68 +185,70 @@
     tg.setBackgroundColor('#0f141c');
   }
 
+  // Har bir sovg'a uchun 100% ishlaydigan 3D Fluent PNG manzili (Microsoft/GitHub CDN)
+  const base3D = "https://githubusercontent.com";
+
   const giftsData = [
-    { name: "Plush Pepe", price: "801", bg: "#234d20" },
-    { name: "Durov's Cap", price: "702", bg: "#213a5c" },
-    { name: "Jason Mask", price: "667+", bg: "#6b3818" },
-    { name: "Astral Shard", price: "640+", bg: "#462359" },
-    { name: "Precious Peach", price: "621", bg: "#87361d" },
-    { name: "Scared Cat", price: "590+", bg: "#3b2c59" },
-    { name: "Swiss Watch", price: "560+", bg: "#1a4340" },
-    { name: "Vintage Cigar", price: "540+", bg: "#4a271d" },
-    { name: "Signet Ring", price: "520+", bg: "#5c491d" },
-    { name: "Electric Skull", price: "510+", bg: "#2e3159" },
-    { name: "Snoop Dog", price: "498+", bg: "#5c2c1d" },
-    { name: "Heart Locket", price: "490+", bg: "#881d58" },
-    { name: "Magic Potion", price: "484+", bg: "#174a3c" },
-    { name: "Liberty Torch", price: "475+", bg: "#1c454a" },
-    { name: "Ion Gem", price: "470+", bg: "#1d385c" },
-    { name: "Genie Lamp", price: "465+", bg: "#7d441b" },
-    { name: "Kissed Frog", price: "460+", bg: "#5c4c1d" },
-    { name: "Ice Cream", price: "449+", bg: "#4a3267" },
-    { name: "Lol Pop", price: "449+", bg: "#751a33" },
-    { name: "Eternal Candle", price: "449+", bg: "#4d1d24" },
-    { name: "Flamingo", price: "449+", bg: "#7d264c" },
-    { name: "TG Backpack", price: "449+", bg: "#283747" },
-    { name: "Snake 2025", price: "449+", bg: "#1e4d2b" },
-    { name: "Spring Cake", price: "449+", bg: "#781d38" },
-    { name: "Ramen Bowl", price: "440+", bg: "#8c3b19" },
-    { name: "Sharp Tongue", price: "435+", bg: "#5e1920" },
-    { name: "Skull Flower", price: "425+", bg: "#6c2463" },
-    { name: "Flying Broom", price: "405+", bg: "#4a3267" },
-    { name: "Eternal Rose", price: "399+", bg: "#6e1e2a" },
-    { name: "Toy Bear", price: "390+", bg: "#7e5128" },
-    { name: "Diamond Ring", price: "385+", bg: "#1e435c" },
-    { name: "Love Potion", price: "380+", bg: "#781d48" },
-    { name: "Crystal Ball", price: "375+", bg: "#3b2359" },
-    { name: "Perfume Bottle", price: "370+", bg: "#59234e" },
-    { name: "Mini Oscar", price: "365+", bg: "#6e5219" },
-    { name: "Top Hat", price: "360+", bg: "#283040" },
-    { name: "Witch Hat", price: "355+", bg: "#382254" },
-    { name: "Evil Eye", price: "350+", bg: "#1a3c63" },
-    { name: "Spiced Wine", price: "345+", bg: "#5e1b29" },
-    { name: "Jelly Bunny", price: "340+", bg: "#75264b" },
-    { name: "Bunny Muffin", price: "335+", bg: "#6e3b28" },
-    { name: "Berry Box", price: "330+", bg: "#6b1d35" },
-    { name: "Spy Agaric", price: "325+", bg: "#5c241d" },
-    { name: "Hex Pot", price: "320+", bg: "#254a36" },
-    { name: "Voodoo Doll", price: "315+", bg: "#4a3525" },
-    { name: "Mad Pumpkin", price: "310+", bg: "#7d3b14" },
-    { name: "Party Sparkler", price: "305+", bg: "#263b59" },
-    { name: "Star Notepad", price: "300+", bg: "#59481b" },
-    { name: "Sakura Flower", price: "295+", bg: "#7d2d4e" },
-    { name: "Desk Calendar", price: "290+", bg: "#264059" }
+    { name: "Plush Pepe", price: "801", bg: "#234d20", img: `${base3D}/Animals/Frog.png` },
+    { name: "Durov's Cap", price: "702", bg: "#213a5c", img: `${base3D}/Objects/Billed%20Cap.png` },
+    { name: "Jason Mask", price: "667+", bg: "#6b3818", img: `${base3D}/Activities/Performing%20Arts.png` },
+    { name: "Astral Shard", price: "640+", bg: "#462359", img: `${base3D}/Activities/Crystal%20Ball.png` },
+    { name: "Precious Peach", price: "621", bg: "#87361d", img: `${base3D}/Food/Peach.png` },
+    { name: "Scared Cat", price: "590+", bg: "#3b2c59", img: `${base3D}/Smilies/Weary%20Cat.png` },
+    { name: "Swiss Watch", price: "560+", bg: "#1a4340", img: `${base3D}/Travel%20and%20places/Watch.png` },
+    { name: "Vintage Cigar", price: "540+", bg: "#4a271d", img: `${base3D}/Objects/Cigarette.png` },
+    { name: "Signet Ring", price: "520+", bg: "#5c491d", img: `${base3D}/Objects/Ring.png` },
+    { name: "Electric Skull", price: "510+", bg: "#2e3159", img: `${base3D}/Smilies/Skull.png` },
+    { name: "Snoop Dog", price: "498+", bg: "#5c2c1d", img: `${base3D}/Animals/Dog%20Face.png` },
+    { name: "Heart Locket", price: "490+", bg: "#881d58", img: `${base3D}/Smilies/Sparkling%20Heart.png` },
+    { name: "Magic Potion", price: "484+", bg: "#174a3c", img: `${base3D}/Objects/Test%20Tube.png` },
+    { name: "Liberty Torch", price: "475+", bg: "#1c454a", img: `${base3D}/Travel%20and%20places/Statue%20of%20Liberty.png` },
+    { name: "Ion Gem", price: "470+", bg: "#1d385c", img: `${base3D}/Objects/Gem%20Stone.png` },
+    { name: "Genie Lamp", price: "465+", bg: "#7d441b", img: `${base3D}/Objects/Diya%20Lamp.png` },
+    { name: "Kissed Frog", price: "460+", bg: "#5c4c1d", img: `${base3D}/Objects/Crown.png` },
+    { name: "Ice Cream", price: "449+", bg: "#4a3267", img: `${base3D}/Food/Soft%20Ice%20Cream.png` },
+    { name: "Lol Pop", price: "449+", bg: "#751a33", img: `${base3D}/Food/Lollipop.png` },
+    { name: "Eternal Candle", price: "449+", bg: "#4d1d24", img: `${base3D}/Objects/Candle.png` },
+    { name: "Flamingo", price: "449+", bg: "#7d264c", img: `${base3D}/Animals/Flamingo.png` },
+    { name: "TG Backpack", price: "449+", bg: "#283747", img: `${base3D}/Objects/Backpack.png` },
+    { name: "Snake 2025", price: "449+", bg: "#1e4d2b", img: `${base3D}/Animals/Snake.png` },
+    { name: "Spring Cake", price: "449+", bg: "#781d38", img: `${base3D}/Food/Birthday%20Cake.png` },
+    { name: "Ramen Bowl", price: "440+", bg: "#8c3b19", img: `${base3D}/Food/Steaming%20Bowl.png` },
+    { name: "Sharp Tongue", price: "435+", bg: "#5e1920", img: `${base3D}/People/Tongue.png` },
+    { name: "Skull Flower", price: "425+", bg: "#6c2463", img: `${base3D}/Animals/Hibiscus.png` },
+    { name: "Flying Broom", price: "405+", bg: "#4a3267", img: `${base3D}/Objects/Broom.png` },
+    { name: "Eternal Rose", price: "399+", bg: "#6e1e2a", img: `${base3D}/Animals/Rose.png` },
+    { name: "Toy Bear", price: "390+", bg: "#7e5128", img: `${base3D}/Activities/Teddy%20Bear.png` },
+    { name: "Diamond Ring", price: "385+", bg: "#1e435c", img: `${base3D}/Objects/Ring.png` },
+    { name: "Love Potion", price: "380+", bg: "#781d48", img: `${base3D}/Smilies/Heart%20with%20Arrow.png` },
+    { name: "Crystal Ball", price: "375+", bg: "#3b2359", img: `${base3D}/Activities/Crystal%20Ball.png` },
+    { name: "Perfume Bottle", price: "370+", bg: "#59234e", img: `${base3D}/Objects/Lotion%20Bottle.png` },
+    { name: "Mini Oscar", price: "365+", bg: "#6e5219", img: `${base3D}/Activities/Trophy.png` },
+    { name: "Top Hat", price: "360+", bg: "#283040", img: `${base3D}/Activities/Top%20Hat.png` },
+    { name: "Witch Hat", price: "355+", bg: "#382254", img: `${base3D}/People/Woman%20Mage.png` },
+    { name: "Evil Eye", price: "350+", bg: "#1a3c63", img: `${base3D}/Activities/Nazar%20Amulet.png` },
+    { name: "Spiced Wine", price: "345+", bg: "#5e1b29", img: `${base3D}/Food/Wine%20Glass.png` },
+    { name: "Jelly Bunny", price: "340+", bg: "#75264b", img: `${base3D}/Animals/Rabbit%20Face.png` },
+    { name: "Bunny Muffin", price: "335+", bg: "#6e3b28", img: `${base3D}/Food/Cupcake.png` },
+    { name: "Berry Box", price: "330+", bg: "#6b1d35", img: `${base3D}/Food/Strawberry.png` },
+    { name: "Spy Agaric", price: "325+", bg: "#5c241d", img: `${base3D}/Animals/Mushroom.png` },
+    { name: "Hex Pot", price: "320+", bg: "#254a36", img: `${base3D}/Objects/Alembic.png` },
+    { name: "Voodoo Doll", price: "315+", bg: "#4a3525", img: `${base3D}/Activities/Nesting%20Dolls.png` },
+    { name: "Mad Pumpkin", price: "310+", bg: "#7d3b14", img: `${base3D}/Activities/Jack-O-Lantern.png` },
+    { name: "Party Sparkler", price: "305+", bg: "#263b59", img: `${base3D}/Activities/Sparkler.png` },
+    { name: "Star Notepad", price: "300+", bg: "#59481b", img: `${base3D}/Objects/Notebook.png` },
+    { name: "Sakura Flower", price: "295+", bg: "#7d2d4e", img: `${base3D}/Animals/Cherry%20Blossom.png` },
+    { name: "Desk Calendar", price: "290+", bg: "#264059", img: `${base3D}/Objects/Spiral%20Calendar.png` }
   ];
 
   const grid = document.getElementById("giftGrid");
 
   giftsData.forEach(item => {
-    const imgUrl = `https://changes.tg{encodeURIComponent(item.name)}/png/Original.png`;
     grid.innerHTML += `
       <div class="card">
         <div class="badge">qayta sotuv</div>
         <div class="gift-box" style="background:${item.bg}">
-          <img src="${imgUrl}" alt="${item.name}" loading="lazy" onerror="this.src='https://changes.tg'">
+          <img src="${item.img}" alt="${item.name}">
         </div>
         <div class="title">${item.name}</div>
         <div class="price">⭐ ${item.price}</div>
@@ -257,7 +259,4 @@
 
 </body>
 </html>
-
-
-  
 
