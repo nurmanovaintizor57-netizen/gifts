@@ -1,149 +1,190 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>RockyStars</title>
-<script src="https://telegram.org"></script>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#090b14;color:#fff;padding-bottom:95px;user-select:none}
-.header{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#0d101d;border-bottom:1px solid #1e2438;position:sticky;top:0;z-index:30}
-.brand{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800}
-.brand-icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ec4899,#8b5cf6);display:flex;align-items:center;justify-content:center}
-.balances{display:flex;gap:8px}
-.badge{background:#161a2b;border:1px solid #28304d;border-radius:20px;padding:6px 11px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;cursor:pointer}
-.sec-title{padding:12px 12px 0;font-weight:700;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px}
-.card{background:#141829;border:1px solid #232942;border-radius:15px;padding:10px 6px;text-align:center;position:relative;overflow:hidden;cursor:pointer}
-.card:active{transform:scale(.96)}
-.ribbon{position:absolute;top:11px;right:-25px;background:#10b981;color:#fff;font-size:8px;font-weight:800;padding:2px 25px;transform:rotate(45deg)}
-.icon-box{width:62px;height:62px;border-radius:14px;margin:6px auto 8px;display:flex;align-items:center;justify-content:center;font-size:32px}
-.item-title{font-size:12px;font-weight:600;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item-price{font-size:13px;font-weight:700;color:#fbbf24}
-.sell-btn{margin-top:6px;width:100%;background:#ef4444;color:#fff;border:none;border-radius:8px;padding:5px;font-size:11px;font-weight:700;cursor:pointer}
-.section{padding:12px}
-.switcher{display:flex;gap:4px;background:#141829;padding:4px;border-radius:14px;border:1px solid #232942;margin-bottom:12px}
-.pill{flex:1;text-align:center;padding:8px;border-radius:10px;font-size:13px;font-weight:700;color:#94a3b8;cursor:pointer}
-.pill.active{background:#2563eb;color:#fff}
-.arena{background:#131729;border:1px solid #252c4a;border-radius:20px;height:225px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:12px;position:relative;overflow:hidden}
-.mult{font-size:44px;font-weight:800}
-.status{font-size:14px;color:#cbd5e1;margin-bottom:10px}
-.rocket{font-size:58px}
-.fly{animation:shake .35s infinite alternate}
-@keyframes shake{from{transform:translate(-3px,3px)}to{transform:translate(3px,-5px)}}
-.road{display:flex;width:100%;height:100%}
-.side{width:25%;background:#64748b;display:flex;align-items:center;justify-content:center;font-size:36px}
-.lanes{flex:1;display:flex}
-.lane{flex:1;border-left:2px dashed #334155;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
-.coin{width:42px;height:42px;border-radius:50%;background:#1e293b;border:2px solid #475569;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
-.lane.ok .coin{background:#16a34a;border-color:#86efac}
-.ring{width:165px;height:165px;border-radius:50%;border:16px solid #f43f5e;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;transition:transform 2s ease}
-.ring.spin{border-color:#f43f5e #3b82f6 #f43f5e #3b82f6}
- .panel{background:#141829;border:1px solid #232942;border-radius:18px;padding:12px}
-.row{display:flex;gap:8px;margin-bottom:8px}
-.betbox{flex:1;background:#1e233b;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;font-weight:800}
-.mbtn{background:#1e233b;border:none;color:#fff;border-radius:12px;width:46px;font-weight:700;cursor:pointer}
-.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
-.qbtn{background:#1e233b;border:none;color:#cbd5e1;padding:8px;border-radius:10px;font-weight:700;cursor:pointer}
-.mainbtn{width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(90deg,#3b82f6,#6366f1);color:#fff;font-size:14px;font-weight:800;cursor:pointer}
-.box-card{background:#141829;border:1px solid #232942;border-radius:16px;padding:14px;margin-bottom:12px}
-.box-card h3{font-size:15px;margin-bottom:8px;color:#60a5fa}
-.desc{font-size:13px;color:#94a3b8;margin-bottom:10px}
-.input-dark{width:100%;background:#1e233b;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;margin-bottom:8px;font-size:13px}
-.stat-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1e2438;font-size:13px}
-.nav{position:fixed;bottom:8px;left:8px;right:8px;background:#141829;border:1px solid #262d47;border-radius:20px;display:flex;justify-content:space-around;padding:7px 4px;z-index:40}
-.nitem{display:flex;flex-direction:column;align-items:center;font-size:10px;color:#94a3b8;cursor:pointer;padding:5px 8px;border-radius:12px;gap:2px}
-.nitem.active{background:#1e293b;color:#60a5fa;font-weight:700}
-.toast{position:fixed;top:68px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid #3b82f6;padding:8px 16px;border-radius:12px;font-size:13px;font-weight:700;display:none;z-index:99;white-space:nowrap}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>RockyStars</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #090b14; color: #fff; padding-bottom: 95px; user-select: none; }
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 14px; background: #0d101d; border-bottom: 1px solid #1e2438; position: sticky; top: 0; z-index: 30; }
+    .brand { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; }
+    .brand-icon { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #ec4899, #8b5cf6); display: flex; align-items: center; justify-content: center; }
+    .balances { display: flex; gap: 8px; }
+    .badge { background: #161a2b; border: 1px solid #28304d; border-radius: 20px; padding: 6px 12px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .sec-title { padding: 12px 12px 0; font-weight: 700; font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; }
+    .card { background: #141829; border: 1px solid #232942; border-radius: 14px; padding: 10px 6px; text-align: center; cursor: pointer; }
+    .card:active { transform: scale(0.96); }
+    .icon-box { width: 56px; height: 56px; border-radius: 12px; margin: 4px auto 6px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+    .section { padding: 12px; }
+    .switcher { display: flex; gap: 4px; background: #141829; padding: 4px; border-radius: 12px; border: 1px solid #232942; margin-bottom: 12px; }
+    .pill { flex: 1; text-align: center; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 700; color: #94a3b8; cursor: pointer; }
+    .pill.active { background: #2563eb; color: #fff; }
+    .arena { background: #131729; border: 1px solid #252c4a; border-radius: 18px; height: 215px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 12px; overflow: hidden; }
+    .mult { font-size: 42px; font-weight: 800; }
+    .fly { animation: shake 0.35s infinite alternate; }
+    @keyframes shake { from { transform: translate(-3px, 3px); } to { transform: translate(3px, -5px); } }
+    .road { display: flex; width: 100%; height: 100%; }
+    .side { width: 25%; background: #64748b; display: flex; align-items: center; justify-content: center; font-size: 34px; }
+    .lanes { flex: 1; display: flex; }
+    .lane { flex: 1; border-left: 2px dashed #334155; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+    .lane.ok { background: rgba(22, 163, 74, 0.35); }
+    .ring { width: 155px; height: 155px; border-radius: 50%; border: 14px solid #f43f5e; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 800; transition: transform 2s ease; }
+    .ring.spin { border-color: #f43f5e #3b82f6 #f43f5e #3b82f6; }
+    .panel { background: #141829; border: 1px solid #232942; border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+    .row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .betbox { flex: 1; background: #1e233b; border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; font-weight: 800; }
+    .btn { background: #1e233b; border: none; color: #fff; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+    .mainbtn { width: 100%; padding: 13px; border-radius: 12px; border: none; background: linear-gradient(90deg, #3b82f6, #6366f1); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 4px; }
+    .inp { width: 100%; background: #1e233b; border: 1px solid #334155; color: #fff; padding: 10px; border-radius: 10px; margin-bottom: 8px; font-size: 13px; }
+    .nav { position: fixed; bottom: 8px; left: 8px; right: 8px; background: #141829; border: 1px solid #262d47; border-radius: 18px; display: flex; justify-content: space-around; padding: 8px 4px; z-index: 40; }
+    .nitem { display: flex; flex-direction: column; align-items: center; font-size: 11px; color: #94a3b8; cursor: pointer; padding: 5px 8px; border-radius: 10px; gap: 2px; }
+    .nitem.active { background: #1e293b; color: #60a5fa; font-weight: 700; }
+    .toast { position: fixed; top: 65px; left: 50%; transform: translateX(-50%); background: #2563eb; padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; display: none; z-index: 99; white-space: nowrap; }
+  </style>
 </head>
 <body>
+
 <div class="toast" id="toast"></div>
+
 <div class="header">
   <div class="brand"><div class="brand-icon">🎁</div><span>RockyStars</span></div>
   <div class="balances">
-    <div class="badge" onclick="openTab('sotuv')"><span>🎒</span><span id="bag">0</span></div>
-    <div class="badge"><span>⭐</span><span id="bal">3000</span></div>
+    <div class="badge" id="nav-bag">🎒 <span id="bag">0</span></div>
+    <div class="badge">⭐ <span id="bal">3000</span></div>
   </div>
 </div>
-<div id="sec-market" style="display:none"><div class="sec-title" id="market-heading">🛍️ NFT Hadya Do'koni</div><div class="grid" id="grid"></div></div>
+
+<div id="sec-market" style="display:none">
+  <div class="sec-title" id="m-title">Do'kon</div>
+  <div class="grid" id="grid"></div>
+</div>
+
 <div class="section" id="sec-oyin">
   <div class="switcher">
-    <div class="pill active" id="p-rocket" onclick="setGame('rocket')">🚀 Rocket</div>
-    <div class="pill" id="p-cow" onclick="setGame('cow')">🐮 Korovka</div>
-    <div class="pill" id="p-pvp" onclick="setGame('pvp')">🎯 PvP</div>
+    <div class="pill active" id="p-rocket">🚀 Rocket</div>
+    <div class="pill" id="p-cow">🐮 Korovka</div>
+    <div class="pill" id="p-pvp">🎯 PvP</div>
   </div>
-  <div class="arena" id="v-rocket"><div class="mult" id="rmult">1.00x</div><div class="status" id="rstat">Uchishga tayyor</div><div class="rocket" id="remoji">🚀</div></div>
-  <div class="arena" id="v-cow" style="display:none"><div class="road"><div class="side">🐮</div><div class="lanes"><div class="lane" id="l0" onclick="stepCow(0,1.31)"><div class="coin">⭐</div><b>×1.31</b></div><div class="lane" id="l1" onclick="stepCow(1,1.83)"><div class="coin">⭐</div><b>×1.83</b></div><div class="lane" id="l2" onclick="stepCow(2,2.54)"><div class="coin">⭐</div><b>×2.54</b></div></div></div></div>
-  <div class="arena" id="v-pvp" style="display:none"><div class="ring" id="ring"><span id="ptext">Raqib<br>kutilmoqda...</span></div></div>
+
+  <div class="arena" id="v-rocket">
+    <div class="mult" id="rmult">1.00x</div>
+    <div id="rstat" style="margin:8px 0; color:#cbd5e1;">Uchishga tayyor</div>
+    <div id="remoji" style="font-size:54px;">🚀</div>
+  </div>
+
+  <div class="arena" id="v-cow" style="display:none">
+    <div class="road">
+      <div class="side">🐮</div>
+      <div class="lanes">
+        <div class="lane" id="l0">⭐<br><b>×1.31</b></div>
+        <div class="lane" id="l1">⭐<br><b>×1.83</b></div>
+        <div class="lane" id="l2">⭐<br><b>×2.54</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arena" id="v-pvp" style="display:none">
+    <div class="ring" id="ring"><span id="ptext">Raqib<br>kutilmoqda...</span></div>
+  </div>
+
   <div class="panel">
-    <div class="row"><div class="betbox"><span id="bet">10</span><span>⭐</span></div><button class="mbtn" onclick="modBet(0.5)">½</button><button class="mbtn" onclick="modBet(2)">×2</button></div>
-    <div class="qgrid"><button class="qbtn" onclick="setBet(10)">10</button><button class="qbtn" onclick="setBet(50)">50</button><button class="qbtn" onclick="setBet(100)">100</button><button class="qbtn" onclick="setBet(500)">500</button></div>
-    <button class="mainbtn" id="mbtn" onclick="playGame()">Raketa uchirish (10 ⭐)</button>
-    <button class="qbtn" style="width:100%;margin-top:8px;border:1px dashed #475569" onclick="betWithNft()">🎁 NFT sovg'a bilan stavka qo'yish</button>
+    <div class="row">
+      <div class="betbox"><span id="bet">10</span><span>⭐</span></div>
+      <button class="btn" id="b-half">½</button>
+      <button class="btn" id="b-dbl">×2</button>
+    </div>
+    <div class="row">
+      <button class="btn" style="flex:1" id="b-10">10</button>
+      <button class="btn" style="flex:1" id="b-50">50</button>
+      <button class="btn" style="flex:1" id="b-100">100</button>
+      <button class="btn" style="flex:1" id="b-500">500</button>
+    </div>
+    <button class="mainbtn" id="mbtn">Raketa uchirish (10 ⭐)</button>
+    <button class="btn" style="width:100%; margin-top:8px; border:1px dashed #475569;" id="b-nft">🎁 NFT sovg'a bilan tikish</button>
   </div>
 </div>
+
 <div class="section" id="sec-ref" style="display:none">
-  <div class="box-card"><h3>👥 Do'stlarni taklif qilish</h3><p class="desc">Do'stlaringizni taklif qiling va birga o'ynang:</p><input class="input-dark" id="ref-link" readonly value="https://t.me"><button class="mainbtn" onclick="copyRef()">📋 Havolani nusxalash</button></div>
+  <div class="panel">
+    <h3 style="margin-bottom:8px;">👥 Referal havola</h3>
+    <input class="inp" id="ref-link" readonly value="https://t.me">
+    <button class="mainbtn" id="b-copy">📋 Havolani nusxalash</button>
+  </div>
 </div>
+
 <div class="section" id="sec-admin" style="display:none">
-  <div class="box-card"><h3>⚙️ Admin Panel</h3><div class="stat-row"><span>Yutish ehtimoli (RTP):</span><b id="rtp-val">75%</b></div></div>
-  <div class="box-card"><h3>💰 Balans va RTP</h3><input class="input-dark" type="number" id="adm-stars" placeholder="Yulduz miqdori (5000)"><button class="mainbtn" style="margin-bottom:10px" onclick="adminStars()">Balansga qo'shish</button><div class="row"><button class="qbtn" style="flex:1" onclick="setRTP(30)">30%</button><button class="qbtn" style="flex:1" onclick="setRTP(75)">75%</button><button class="qbtn" style="flex:1" onclick="setRTP(95)">95%</button></div></div>
-  <div class="box-card"><h3>🎁 Yangi NFT qo'shish</h3><input class="input-dark" id="new-nft-name" placeholder="NFT nomi"><input class="input-dark" type="number" id="new-nft-price" placeholder="Narxi (yulduz)"><button class="mainbtn" onclick="adminAddGift()">Do'konga qo'shish</button></div>
+  <div class="panel">
+    <h3 style="margin-bottom:8px;">⚙️ Admin Panel</h3>
+    <input class="inp" type="number" id="adm-stars" placeholder="Yulduz miqdori">
+    <button class="mainbtn" id="b-adm-add">Balansga qo'shish</button>
+    <div class="row" style="margin-top:10px;">
+      <button class="btn" style="flex:1" id="rtp-30">RTP 30%</button>
+      <button class="btn" style="flex:1" id="rtp-75">RTP 75%</button>
+      <button class="btn" style="flex:1" id="rtp-95">RTP 95%</button>
+    </div>
+  </div>
 </div>
+
 <div class="nav">
-  <div class="nitem" id="t-dokon" onclick="openTab('dokon')">🛍️<span>Do'kon</span></div>
-  <div class="nitem" id="t-sotuv" onclick="openTab('sotuv')">🎒<span>Sotuv</span></div>
-  <div class="nitem active" id="t-oyin" onclick="openTab('oyin')">🎮<span>O'yinlar</span></div>
-  <div class="nitem" id="t-ref" onclick="openTab('ref')">👥<span>Referal</span></div>
-  <div class="nitem" id="t-admin" style="display:none" onclick="openTab('admin')">⚙️<span>Admin</span></div>
+  <div class="nitem" id="t-dokon">🛍️<span>Do'kon</span></div>
+  <div class="nitem" id="t-sotuv">🎒<span>Sotuv</span></div>
+  <div class="nitem active" id="t-oyin">🎮<span>O'yinlar</span></div>
+  <div class="nitem" id="t-ref">👥<span>Referal</span></div>
+  <div class="nitem" id="t-admin" style="display:none">⚙️<span>Admin</span></div>
 </div>
+
 <script>
-const ADMIN_ID = 7992918113;
-const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-if (tg) {
-  tg.expand();
-  tg.ready();
-  if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-    const uid = Number(tg.initDataUnsafe.user.id);
-    document.getElementById("ref-link").value = "https://t.me_" + uid;
-    if (uid === ADMIN_ID) {
-      document.getElementById("t-admin").style.display = "flex";
+window.onload = function() {
+  const ADMIN_ID = 7992918113;
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  if (tg) {
+    tg.expand();
+    tg.ready();
+    if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      const uid = Number(tg.initDataUnsafe.user.id);
+      document.getElementById("ref-link").value = "https://t.me_" + uid;
+      if (uid === ADMIN_ID) {
+        document.getElementById("t-admin").style.display = "flex";
+      }
     }
   }
-}
-let bal = 3000, bet = 10, game = "rocket", winChance = 0.75, myBag = [];
-let fly = false, mult = 1, tmr = null, crash = 2, cow = false, lane = -1, cwin = 0, pvp = false;
 
-const shopGifts = [
-  {name:"Toy Bear",price:351,icon:"🧸",bg:"#5c381e"},{name:"Eternal Rose",price:359,icon:"🌹",bg:"#471d29"},{name:"Flying Broom",price:364,icon:"🧹",bg:"#2c3542"},
-  {name:"Skull Flower",price:382,icon:"🌺",bg:"#4a1e57"},{name:"Sharp Tongue",price:391,icon:"👅",bg:"#571a22"},{name:"Ramen Bowl",price:396,icon:"🍜",bg:"#6b3514"},
-  {name:"Spring Cake",price:404,icon:"🎂",bg:"#5e1a2c"},{name:"Snake 2025",price:404,icon:"🐍",bg:"#1c422a"},{name:"TG Backpack",price:404,icon:"🎒",bg:"#26344d"},
-  {name:"Flamingo",price:404,icon:"🦩",bg:"#66223e"},{name:"Eternal Candle",price:404,icon:"🕯️",bg:"#521820"},{name:"Lol Pop",price:404,icon:"🍭",bg:"#6b1934"},
-  {name:"Heart Locket",price:441,icon:"💖",bg:"#8f1143"},{name:"Snoop Dog",price:448,icon:"🐶",bg:"#542c19"},{name:"Ice Cream",price:449,icon:"🍦",bg:"#442a5c"},
-  {name:"Electric Skull",price:459,icon:"💀",bg:"#373259"},{name:"Kissed Frog",price:460,icon:"👑",bg:"#524414"},{name:"Genie Lamp",price:465,icon:"🪔",bg:"#5c3317"},
-  {name:"Signet Ring",price:468,icon:"💍",bg:"#664f17"},{name:"Vintage Cigar",price:486,icon:"🚬",bg:"#52251b"},{name:"Swiss Watch",price:504,icon:"⌚",bg:"#1b423f"},
-  {name:"Scared Cat",price:531,icon:"🙀",bg:"#433666"},{name:"Astral Shard",price:576,icon:"🔮",bg:"#451e5c"},{name:"Jason Mask",price:600,icon:"🎭",bg:"#542417"},
-  {name:"Precious Peach",price:621,icon:"🍑",bg:"#6b2919"},{name:"Durov's Cap",price:702,icon:"🧢",bg:"#1c365c"},{name:"Plush Pepe",price:801,icon:"🐸",bg:"#194227"}
-];
+  let bal = 3000;
+  let bet = 10;
+  let game = "rocket";
+  let rtp = 0.75;
+  let bag = [];
+  let fly = false;
+  let mult = 1;
+  let tmr = null;
+  let crash = 2;
+  let cow = false;
+  let lane = -1;
+  let cwin = 0;
+  let pvp = false;
 
-function msg(t){const e=document.getElementById("toast");e.innerText=t;e.style.display="block";clearTimeout(e._id);e._id=setTimeout(function(){e.style.display="none"},1900)}
-function ui(){document.getElementById("bal").innerText=bal;document.getElementById("bag").innerText=myBag.length;document.getElementById("bet").innerText=bet;const b=document.getElementById("mbtn");b.innerText=game==="rocket"?(fly?"Yutuqni olish ("+Math.round(bet*mult)+" ⭐)":"Raketa uchirish ("+bet+" ⭐)"):game==="cow"?(cow?"Yutuqni olish ("+cwin+" ⭐)":"Yo'lga chiqish ("+bet+" ⭐)"):"PvP Jang boshlash ("+bet+" ⭐)"}
-function setBet(v){bet=v;ui()}
-function modBet(m){bet=Math.max(10,Math.round(bet*m));ui()}
-function betWithNft(){if(myBag.length===0)return msg("Inventarda NFT yo'q!");const n=myBag.pop();bet=n.price;ui();msg(n.name+" ("+n.price+" ⭐) tikildi!")}
-function openTab(tab){["dokon","sotuv","oyin","ref","admin"].forEach(function(t){document.getElementById("t-"+t).classList.remove("active")});document.getElementById("t-"+tab).classList.add("active");["sec-market","sec-oyin","sec-ref","sec-admin"].forEach(function(s){document.getElementById(s).style.display="none"});if(tab==="dokon"){document.getElementById("sec-market").style.display="block";document.getElementById("market-heading").innerText="🛍️ NFT Hadya Do'koni ("+shopGifts.length+" ta)";renderShop()}else if(tab==="sotuv"){document.getElementById("sec-market").style.display="block";document.getElementById("market-heading").innerText="🎒 Inventar (90% qayta sotish)";renderBag()}else document.getElementById("sec-"+tab).style.display="block"}
-function renderShop(){const g=document.getElementById("grid");g.innerHTML="";shopGifts.forEach(function(x){const c=document.createElement("div");c.className="card";c.innerHTML='<div class="ribbon">NFT</div><div class="icon-box" style="background:'+x.bg+'">'+x.icon+'</div><div class="item-title">'+x.name+'</div><div class="item-price">⭐ '+x.price+'</div>';c.onclick=function(){if(bal>=x.price){bal-=x.price;myBag.push({name:x.name,price:x.price,icon:x.icon,bg:x.bg});ui();msg(x.name+" olindi!")}else msg("Yulduz yetarli emas!")};g.appendChild(c)})}
-function renderBag(){const g=document.getElementById("grid");g.innerHTML="";if(myBag.length===0){g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px;color:#94a3b8">Inventar bo\'sh</div>';return}myBag.forEach(function(x,i){const s=Math.round(x.price*.9);const c=document.createElement("div");c.className="card";c.innerHTML='<div class="icon-box" style="background:'+x.bg+'">'+x.icon+'</div><div class="item-title">'+x.name+'</div><button class="sell-btn">Sotish (+'+s+' ⭐)</button>';c.onclick=function(){bal+=s;myBag.splice(i,1);ui();renderBag();msg("Sotildi: +"+s+" ⭐")};g.appendChild(c)})}
-function setGame(g){game=g;["rocket","cow","pvp"].forEach(function(x){document.getElementById("p-"+x).classList.remove("active");document.getElementById("v-"+x).style.display="none"});document.getElementById("p-"+g).classList.add("active");document.getElementById("v-"+g).style.display="flex";ui()}
-function resetLanes(){document.getElementById("l0").classList.remove("ok");document.getElementById("l1").classList.remove("ok");document.getElementById("l2").classList.remove("ok")}
-function playGame(){if(game==="rocket"){if(!fly){if(bal<bet)return msg("Yulduz yetarli emas!");bal-=bet;fly=true;mult=1;crash=+(1.15+Math.random()*(winChance>.5?3.2:1.5)).toFixed(2);document.getElementById("rstat").innerText="Raketa uchmoqda...";document.getElementById("remoji").classList.add("fly");ui();tmr=setInterval(function(){mult=+(mult+.04).toFixed(2);document.getElementById("rmult").innerText=mult.toFixed(2)+"x";ui();if(mult>=crash){clearInterval(tmr);fly=false;document.getElementById("remoji").classList.remove("fly");document.getElementById("rstat").innerText="Portladi! ("+crash+"x)";ui()}},120)}else{clearInterval(tmr);fly=false;const w=Math.round(bet*mult);bal+=w;document.getElementById("remoji").classList.remove("fly");document.getElementById("rstat").innerText="Yutdingiz: +"+w+" ⭐";ui()}}else if(game==="cow"){if(!cow){if(bal<bet)return msg("Yulduz yetarli emas!");bal-=bet;cow=true;lane=-1;cwin=bet;resetLanes();ui();msg("Endi ×1.31 yo'lakni bosing!")}else if(lane>=0){bal+=cwin;msg("Yutuq: +"+cwin+" ⭐");cow=false;lane=-1;cwin=0;resetLanes();ui()}}else if(!pvp){if(bal<bet)return msg("Yulduz yetarli emas!");pvp=true;bal-=bet;ui();const r=document.getElementById("ring"),t=document.getElementById("ptext");r.classList.add("spin");t.innerHTML="Raqib<br>topildi!";r.style.transform="rotate("+(1080+Math.floor(Math.random()*360))+"deg)";setTimeout(function(){const w=Math.random()<winChance;r.style.transition="none";r.style.transform="rotate(0deg)";r.classList.remove("spin");if(w){const p=Math.round(bet*1.9);bal+=p;ui();t.innerHTML="G'alaba!<br>+"+p+" ⭐"}else t.innerHTML="Raqib<br>yutdi!";setTimeout(function(){r.style.transition="transform 2s ease";t.innerHTML="Raqib<br>kutilmoqda...";pvp=false},1200)},2050)}}
-function stepCow(i,m){if(!cow||i!==lane+1)return;if(Math.random()<winChance){lane=i;cwin=Math.round(bet*m);document.getElementById("l"+i).classList.add("ok");ui()}else{msg("Mashina urib ketdi!");cow=false;lane=-1;cwin=0;resetLanes();ui()}}
-function copyRef(){const i=document.getElementById("ref-link");i.select();if(navigator.clipboard)navigator.clipboard.writeText(i.value);msg("Havola nusxalandi!")}
-function adminStars(){const v=parseInt(document.getElementById("adm-stars").value);if(v>0){bal+=v;ui();msg("+"+v+" ⭐ qo'shildi!");document.getElementById("adm-stars").value=""}}
-function setRTP(p){winChance=p/100;document.getElementById("rtp-val").innerText=p+"%";msg("RTP: "+p+"%")}
-function adminAddGift(){const n=document.getElementById("new-nft-name").value.trim(),p=parseInt(document.getElementById("new-nft-price").value);if(n&&p>0){shopGifts.unshift({name:n,price:p,icon:"👑",bg:"#6d28d9"});msg(n+" qo'shildi!");document.getElementById("new-nft-name").value="";document.getElementById("new-nft-price").value=""}}
-</script>
-</body>
-</html>
+  const gifts = [
+    {n:"Toy Bear",p:351,i:"🧸",c:"#5c381e"},
+    {n:"Eternal Rose",p:359,i:"🌹",c:"#471d29"},
+    {n:"Flying Broom",p:364,i:"🧹",c:"#2c3542"},
+    {n:"Skull Flower",p:382,i:"🌺",c:"#4a1e57"},
+    {n:"Sharp Tongue",p:391,i:"👅",c:"#571a22"},
+    {n:"Ramen Bowl",p:396,i:"🍜",c:"#6b3514"},
+    {n:"Spring Cake",p:404,i:"🎂",c:"#5e1a2c"},
+    {n:"Snake 2025",p:404,i:"🐍",c:"#1c422a"},
+    {n:"TG Backpack",p:404,i:"🎒",c:"#26344d"},
+    {n:"Flamingo",p:404,i:"🦩",c:"#66223e"},
+    {n:"Eternal Candle",p:404,i:"🕯️",c:"#521820"},
+    {n:"Lol Pop",p:404,i:"🍭",c:"#6b1934"},
+    {n:"Heart Locket",p:441,i:"💖",c:"#8f1143"},
+    {n:"Snoop Dog",p:448,i:"🐶",c:"#542c19"},
+    {n:"Ice Cream",p:449,i:"🍦",c:"#442a5c"},
+    {n:"Electric Skull",p:459,i:"💀",c:"#373259"},
+    {n:"Kissed Frog",p:460,i:"👑",c:"#524414"},
+    {n:"Genie Lamp",p:465,i:"🪔",c:"#5c3317"},
+    {n:"Signet Ring",p:468,i:"💍",c:"#664f17"},
+    {n:"Vintage Cigar",p:486,i:"🚬",c:"#52251b"},
+ 
