@@ -2,185 +2,262 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Hadya sotib olish</title>
 <script src="https://telegram.org"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#111722;color:#fff;padding-bottom:95px;user-select:none}
-.hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#17212b;position:sticky;top:0;z-index:50;border-bottom:1px solid #232e3c}
-.pill{background:#232e3c;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer}
-.cnt{padding:10px;max-width:500px;margin:0 auto}
-.sec{display:none}.sec.act{display:block}
-.grd3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.gcard{background:#1c242f;border-radius:16px;padding:10px 6px;text-align:center;position:relative;overflow:hidden;border:1px solid #283445;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
-.ribbon{position:absolute;top:12px;right:-26px;background:#22a055;color:#fff;font-size:9px;font-weight:700;padding:2px 26px;transform:rotate(45deg);box-shadow:0 2px 4px rgba(0,0,0,.35);z-index:2}
-.art{width:76px;height:76px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:44px;margin:6px 0;box-shadow:inset 0 0 15px rgba(255,255,255,.15),0 6px 14px rgba(0,0,0,.35);text-shadow:0 4px 10px rgba(0,0,0,.4)}
-.gname{font-size:11px;font-weight:700;color:#cbd5e1;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:95%}
-.pbtn{background:#2b3645;color:#facc15;border:none;padding:5px 11px;border-radius:14px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:3px}
-.pbtn:active{transform:scale(.95)}
-.box{background:#1c242f;border:1px solid #263140;border-radius:18px;padding:14px;margin-bottom:12px}
-.btn-p{background:#3390ec;color:#fff;border:none;padding:11px 16px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer}
-.ref-box{background:#141b24;border:1px dashed #3390ec;padding:10px;border-radius:12px;font-size:12px;color:#60a5fa;margin:10px 0;word-break:break-all}
-.stage{background:#141b24;border-radius:14px;padding:16px;text-align:center;margin:10px 0}
-.road{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#141b24;padding:12px 8px;border-radius:14px;margin:10px 0}
-.lane{background:#242f3d;border-radius:10px;padding:10px 4px;text-align:center;cursor:pointer;border:1px dashed #3e4c5e}
-.lane.ok{background:#14532d;border-color:#22c55e}
-.wheel{width:160px;height:160px;border-radius:50%;border:14px solid #3390ec;margin:12px auto;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;text-align:center;background:#141b24;transition:transform 1.2s ease}
-.tst{position:fixed;top:65px;left:50%;transform:translateX(-50%);background:#22a055;color:#fff;padding:8px 16px;border-radius:12px;font-weight:700;font-size:13px;z-index:999;display:none}
-.nav{position:fixed;bottom:10px;left:10px;right:10px;max-width:480px;margin:0 auto;background:#17212b;border-radius:22px;display:flex;padding:6px;border:1px solid #263140;z-index:100}
-.ni{flex:1;display:flex;flex-direction:column;align-items:center;color:#8e9ba8;font-size:11px;font-weight:600;cursor:pointer;padding:5px 0;border-radius:14px}
-.ni span{font-size:18px;margin-bottom:2px}
-.ni.act{background:rgba(51,144,236,.2);color:#52a8ff}
+  * {
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    background-color: #0f141c !important;
+    color: #ffffff !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  .container {
+    padding: 12px 10px 80px 10px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 4px 2px;
+  }
+  .header-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .header-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .pill {
+    background: #1a2230;
+    border: 1px solid #263144;
+    padding: 5px 10px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .pill.stars {
+    color: #f5b041;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .card {
+    background: #161d28;
+    border-radius: 14px;
+    padding: 10px 6px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #222c3c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .badge {
+    position: absolute;
+    top: 11px;
+    right: -26px;
+    width: 90px;
+    background: #1e9e54;
+    color: #ffffff;
+    font-size: 8.5px;
+    font-weight: 700;
+    padding: 2px 0;
+    transform: rotate(45deg);
+    z-index: 2;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  .gift-box {
+    width: 72%;
+    aspect-ratio: 1 / 1;
+    margin: 4px auto 8px auto;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .gift-box img {
+    width: 78%;
+    height: 78%;
+    object-fit: contain;
+    display: block;
+  }
+  .title {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 6px;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 2px;
+  }
+  .price {
+    background: #1e2736;
+    border: 1px solid #293548;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #f5b041;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #141b26;
+    border-top: 1px solid #222c3c;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0 12px 0;
+    z-index: 10;
+  }
+  .nav-item {
+    font-size: 10px;
+    color: #7b8a9e;
+    text-align: center;
+    font-weight: 600;
+  }
+  .nav-item.active {
+    color: #3b82f6;
+  }
+  .nav-icon {
+    font-size: 18px;
+    display: block;
+    margin-bottom: 2px;
+  }
 </style>
 </head>
 <body>
-<div class="hdr">
-  <div style="font-weight:700;font-size:17px">Hadya sotib olish</div>
-  <div style="display:flex;gap:8px">
-    <div class="pill" onclick="go('inv')">🎒 <span id="ic">0</span></div>
-    <div class="pill" onclick="addS()">⭐ <span id="sc">3000</span> +</div>
+
+<div class="container">
+  <div class="header">
+    <span class="header-title">Hadya sotib olish</span>
+    <div class="header-right">
+      <span class="pill">🎒 0</span>
+      <span class="pill stars">⭐ 3000 +</span>
+    </div>
   </div>
+
+  <div class="grid" id="giftGrid"></div>
 </div>
-<div id="tst" class="tst"></div>
-<div class="cnt">
-  <div id="s-shop" class="sec act"><div class="grd3" id="g-shop"></div></div>
-  <div id="s-mkt" class="sec"><h3 style="margin:4px 4px 10px;font-size:16px">💎 Qayta sotuv (Market)</h3><div class="grd3" id="g-mkt"></div></div>
-  <div id="s-rank" class="sec">
-    <div class="box">
-      <h4>🏆 Top Kolleksionerlar</h4>
-      <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
-        <div style="display:flex;justify-content:space-between;background:#141b24;padding:10px;border-radius:10px"><span>🥇 топ</span><b>4,290.4M ⭐</b></div>
-        <div style="display:flex;justify-content:space-between;background:#141b24;padding:10px;border-radius:10px"><span>🥈 Дима</span><b>2,853.5M ⭐</b></div>
-        <div style="display:flex;justify-content:space-between;background:#141b24;padding:10px;border-radius:10px"><span>🥉 Alisher</span><b>1,922.4M ⭐</b></div>
-        <div style="display:flex;justify-content:space-between;background:#141b24;padding:10px;border-radius:10px"><span>4. @uzseller_new</span><b>1,612.4M ⭐</b></div>
+
+<div class="bottom-nav">
+  <div class="nav-item active"><span class="nav-icon">🛍️</span>Do'kon</div>
+  <div class="nav-item"><span class="nav-icon">🏷️</span>Market</div>
+  <div class="nav-item"><span class="nav-icon">🏆</span>Reyting</div>
+  <div class="nav-item"><span class="nav-icon">👥</span>Do'st</div>
+  <div class="nav-item"><span class="nav-icon">🎮</span>O'yinlar</div>
+</div>
+
+<script>
+  if (window.Telegram && window.Telegram.WebApp) {
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    tg.setHeaderColor('#0f141c');
+    tg.setBackgroundColor('#0f141c');
+  }
+
+  const giftsData = [
+    { name: "Plush Pepe", price: "801", bg: "#234d20" },
+    { name: "Durov's Cap", price: "702", bg: "#213a5c" },
+    { name: "Jason Mask", price: "667+", bg: "#6b3818" },
+    { name: "Astral Shard", price: "640+", bg: "#462359" },
+    { name: "Precious Peach", price: "621", bg: "#87361d" },
+    { name: "Scared Cat", price: "590+", bg: "#3b2c59" },
+    { name: "Swiss Watch", price: "560+", bg: "#1a4340" },
+    { name: "Vintage Cigar", price: "540+", bg: "#4a271d" },
+    { name: "Signet Ring", price: "520+", bg: "#5c491d" },
+    { name: "Electric Skull", price: "510+", bg: "#2e3159" },
+    { name: "Snoop Dog", price: "498+", bg: "#5c2c1d" },
+    { name: "Heart Locket", price: "490+", bg: "#881d58" },
+    { name: "Magic Potion", price: "484+", bg: "#174a3c" },
+    { name: "Liberty Torch", price: "475+", bg: "#1c454a" },
+    { name: "Ion Gem", price: "470+", bg: "#1d385c" },
+    { name: "Genie Lamp", price: "465+", bg: "#7d441b" },
+    { name: "Kissed Frog", price: "460+", bg: "#5c4c1d" },
+    { name: "Ice Cream", price: "449+", bg: "#4a3267" },
+    { name: "Lol Pop", price: "449+", bg: "#751a33" },
+    { name: "Eternal Candle", price: "449+", bg: "#4d1d24" },
+    { name: "Flamingo", price: "449+", bg: "#7d264c" },
+    { name: "TG Backpack", price: "449+", bg: "#283747" },
+    { name: "Snake 2025", price: "449+", bg: "#1e4d2b" },
+    { name: "Spring Cake", price: "449+", bg: "#781d38" },
+    { name: "Ramen Bowl", price: "440+", bg: "#8c3b19" },
+    { name: "Sharp Tongue", price: "435+", bg: "#5e1920" },
+    { name: "Skull Flower", price: "425+", bg: "#6c2463" },
+    { name: "Flying Broom", price: "405+", bg: "#4a3267" },
+    { name: "Eternal Rose", price: "399+", bg: "#6e1e2a" },
+    { name: "Toy Bear", price: "390+", bg: "#7e5128" },
+    { name: "Diamond Ring", price: "385+", bg: "#1e435c" },
+    { name: "Love Potion", price: "380+", bg: "#781d48" },
+    { name: "Crystal Ball", price: "375+", bg: "#3b2359" },
+    { name: "Perfume Bottle", price: "370+", bg: "#59234e" },
+    { name: "Mini Oscar", price: "365+", bg: "#6e5219" },
+    { name: "Top Hat", price: "360+", bg: "#283040" },
+    { name: "Witch Hat", price: "355+", bg: "#382254" },
+    { name: "Evil Eye", price: "350+", bg: "#1a3c63" },
+    { name: "Spiced Wine", price: "345+", bg: "#5e1b29" },
+    { name: "Jelly Bunny", price: "340+", bg: "#75264b" },
+    { name: "Bunny Muffin", price: "335+", bg: "#6e3b28" },
+    { name: "Berry Box", price: "330+", bg: "#6b1d35" },
+    { name: "Spy Agaric", price: "325+", bg: "#5c241d" },
+    { name: "Hex Pot", price: "320+", bg: "#254a36" },
+    { name: "Voodoo Doll", price: "315+", bg: "#4a3525" },
+    { name: "Mad Pumpkin", price: "310+", bg: "#7d3b14" },
+    { name: "Party Sparkler", price: "305+", bg: "#263b59" },
+    { name: "Star Notepad", price: "300+", bg: "#59481b" },
+    { name: "Sakura Flower", price: "295+", bg: "#7d2d4e" },
+    { name: "Desk Calendar", price: "290+", bg: "#264059" }
+  ];
+
+  const grid = document.getElementById("giftGrid");
+
+  giftsData.forEach(item => {
+    const imgUrl = `https://changes.tg{encodeURIComponent(item.name)}/png/Original.png`;
+    grid.innerHTML += `
+      <div class="card">
+        <div class="badge">qayta sotuv</div>
+        <div class="gift-box" style="background:${item.bg}">
+          <img src="${imgUrl}" alt="${item.name}" loading="lazy" onerror="this.src='https://changes.tg'">
+        </div>
+        <div class="title">${item.name}</div>
+        <div class="price">⭐ ${item.price}</div>
       </div>
-    </div>
-  </div>
-  <div id="s-fr" class="sec">
-    <div class="box" style="text-align:center">
-      <div style="font-size:44px">👥</div>
-      <h3 style="margin:6px 0">Do‘stlarni taklif qiling</h3>
-      <p style="font-size:13px;color:#8e9ba8;margin-bottom:8px">Do‘stingiz havola orqali kirganda sizga <b>+300 ⭐</b> beriladi!</p>
-      <div class="ref-box" id="ref-link">https://t.me</div>
-      <button class="btn-p" style="width:100%;margin-bottom:8px" onclick="shareRef()">📤 Do‘stlarga yuborish (Telegram)</button>
-      <button class="btn-p" style="width:100%;background:#242f3d" onclick="copyRef()">📋 Havolani nusxalash</button>
-    </div>
-  </div>
-  <div id="s-game" class="sec">
-    <div class="box">
-      <div style="display:flex;justify-content:space-between"><b>🚀 Rocket</b><small style="color:#facc15">Crash</small></div>
-      <div class="stage"><div id="r-mult" style="font-size:30px;font-weight:800">1.00x</div><div id="r-st" style="font-size:12px;color:#8e9ba8;margin-bottom:6px">Uchishga tayyor</div><div id="r-ico" style="font-size:44px">🚀</div></div>
-      <button class="btn-p" style="width:100%" id="r-btn" onclick="rocket()">Stavka qo‘yish (50 ⭐)</button>
-    </div>
-    <div class="box">
-      <b>🐮 Korovka Road</b>
-      <div class="road"><div style="display:flex;align-items:center;justify-content:center;font-size:28px">🐮</div><div class="lane" onclick="cow(1,1.31)">⭐<br><b>x1.31</b></div><div class="lane" onclick="cow(2,1.83)">⭐<br><b>x1.83</b></div><div class="lane" onclick="cow(3,2.54)">⭐<br><b>x2.54</b></div></div>
-      <button class="btn-p" style="width:100%;background:#22a055" onclick="cCow()">Yutuqni olish (<span id="cw">0</span> ⭐)</button>
-    </div>
-    <div class="box" style="text-align:center"><b>🎯 PvP Ruletka</b><div class="wheel" id="pw"><span id="pt">Raqib<br>kutilmoqda...</span></div><button class="btn-p" style="width:100%" onclick="pvp()">PvP Jang (50 ⭐)</button></div>
-  </div>
-  <div id="s-inv" class="sec"><h3 style="margin:4px 4px 10px;font-size:16px">🎒 Mening Kolleksiyam</h3><div class="grd3" id="g-inv"></div></div>
-</div>
-<div class="nav">
-  <div class="ni act" onclick="go('shop',this)"><span>🛍️</span>Do‘kon</div>
-  <div class="ni" onclick="go('mkt',this)"><span>🏷️</span>Market</div>
-  <div class="ni" onclick="go('rank',this)"><span>🏆</span>Reyting</div>
-  <div class="ni" onclick="go('fr',this)"><span>👥</span>Do‘st</div>
-  <div class="ni" onclick="go('game',this)"><span>🎮</span>O‘yinlar</div>
-</div>
-  <script>
-let uid="7741";
-if(window.Telegram&&Telegram.WebApp){
-  Telegram.WebApp.ready();Telegram.WebApp.expand();
-  let u=Telegram.WebApp.initDataUnsafe?.user;
-  if(u&&u.id)uid=u.id;
-}
-const refUrl=`https://t.me{uid}`;
-document.getElementById('ref-link').innerText=refUrl;
-
-let st=3000,iv=[];
-let gifts=[
-  {n:"Plush Pepe",e:"🐸",bg:"linear-gradient(135deg,#15803d,#064e3b)",p:890},
-  {n:"Durov's Cap",e:"🧢",bg:"linear-gradient(135deg,#1d4ed8,#1e1b4b)",p:780},
-  {n:"Precious Peach",e:"🍑",bg:"linear-gradient(135deg,#ea580c,#7c2d12)",p:690},
-  {n:"Jason Mask",e:"🎭",bg:"linear-gradient(135deg,#b45309,#451a03)",p:667},
-  {n:"Astral Shard",e:"🔮",bg:"linear-gradient(135deg,#7e22ce,#3b0764)",p:640},
-  {n:"Scared Cat",e:"🙀",bg:"linear-gradient(135deg,#4f46e5,#1e1b4b)",p:590},
-  {n:"Swiss Watch",e:"⌚",bg:"linear-gradient(135deg,#0f766e,#134e4a)",p:560},
-  {n:"Vintage Cigar",e:"🚬",bg:"linear-gradient(135deg,#9a3412,#431407)",p:540},
-  {n:"Signet Ring",e:"💍",bg:"linear-gradient(135deg,#ca8a04,#422006)",p:520},
-  {n:"Electric Skull",e:"💀",bg:"linear-gradient(135deg,#4338ca,#1e1b4b)",p:510},
-  {n:"Snoop Dog",e:"🐶",bg:"linear-gradient(135deg,#c2410c,#431407)",p:498},
-  {n:"Heart Locket",e:"💖",bg:"linear-gradient(135deg,#db2777,#500724)",p:490},
-  {n:"Magic Potion",e:"🧪",bg:"linear-gradient(135deg,#059669,#022c22)",p:484},
-  {n:"Liberty Torch",e:"🗽",bg:"linear-gradient(135deg,#0d9488,#115e59)",p:475},
-  {n:"Ion Gem",e:"💎",bg:"linear-gradient(135deg,#0284c7,#082f49)",p:470},
-  {n:"Genie Lamp",e:"🪔",bg:"linear-gradient(135deg,#d97706,#451a03)",p:465},
-  {n:"Kissed Frog",e:"👑",bg:"linear-gradient(135deg,#eab308,#713f12)",p:460},
-  {n:"Ice Cream",e:"🍦",bg:"linear-gradient(135deg,#9333ea,#3b0764)",p:449},
-  {n:"Lol Pop",e:"🍭",bg:"linear-gradient(135deg,#e11d48,#4c0519)",p:449},
-  {n:"Eternal Candle",e:"🕯️",bg:"linear-gradient(135deg,#b91c1c,#450a0a)",p:449},
-  {n:"Flamingo",e:"🦩",bg:"linear-gradient(135deg,#ec4899,#831843)",p:449},
-  {n:"TG Backpack",e:"🎒",bg:"linear-gradient(135deg,#334155,#0f172a)",p:449},
-  {n:"Snake 2025",e:"🐍",bg:"linear-gradient(135deg,#16a34a,#052e16)",p:449},
-  {n:"Spring Cake",e:"🎂",bg:"linear-gradient(135deg,#f43f5e,#881337)",p:449},
-  {n:"Ramen Bowl",e:"🍜",bg:"linear-gradient(135deg,#ea580c,#7c2d12)",p:440},
-  {n:"Sharp Tongue",e:"👅",bg:"linear-gradient(135deg,#dc2626,#450a0a)",p:435},
-  {n:"Skull Flower",e:"🌺",bg:"linear-gradient(135deg,#c026d3,#4a044e)",p:425},
-  {n:"Flying Broom",e:"🧹",bg:"linear-gradient(135deg,#7c3aed,#2e1065)",p:405},
-  {n:"Eternal Rose",e:"🌹",bg:"linear-gradient(135deg,#e11d48,#4c0519)",p:399},
-  {n:"Toy Bear",e:"🧸",bg:"linear-gradient(135deg,#d97706,#78350f)",p:390}
-];
-
-function msg(t,er){let e=document.getElementById('tst');e.innerText=t;e.style.background=er?'#ef4444':'#22a055';e.style.display='block';setTimeout(()=>e.style.display='none',2000);}
-function go(id,el){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('act'));document.getElementById('s-'+id).classList.add('act');if(el){document.querySelectorAll('.ni').forEach(x=>x.classList.remove('act'));el.classList.add('act');}}
-function addS(){st+=1000;msg("+1000 ⭐ qo'shildi!");up();}
-
-function cardHTML(x,btnTxt,fn){
-  return `<div class="gcard"><div class="ribbon">qayta sotuv</div><div class="art" style="background:${x.bg}">${x.e}</div><div class="gname">${x.n}</div><button class="pbtn" onclick="${fn}">⭐ ${btnTxt}</button></div>`;
-}
-
-function up(){
-  document.getElementById('sc').innerText=st;document.getElementById('ic').innerText=iv.length;
-  document.getElementById('g-shop').innerHTML=gifts.map((x,i)=>cardHTML(x,x.p+"+",`buy(${i})`)).join('');
-  document.getElementById('g-mkt').innerHTML=gifts.slice().reverse().map((x,i)=>cardHTML(x,Math.floor(x.p*.9),`buy(${gifts.length-1-i})`)).join('');
-  document.getElementById('g-inv').innerHTML=iv.length?iv.map((x,i)=>cardHTML(x,"Sotish "+Math.floor(x.p*.8),`sell(${i})`)).join(''):'<p style="color:#8e9ba8;grid-column:span 3;text-align:center;padding:20px">Kolleksiya bo‘sh</p>';
-}
-
-function buy(i){let x=gifts[i];if(st<x.p)return msg("Stars yetarli emas!",1);st-=x.p;iv.push(x);msg(x.n+" sotib olindi!");up();}
-function sell(i){let w=Math.floor(iv[i].p*.8);st+=w;iv.splice(i,1);msg("+"+w+" ⭐ sotildi!");up();}
-
-function shareRef(){
-  const text=encodeURIComponent("🎁 Kolleksion NFT hadyalar yuting va PvP o'ynang!");
-  const shareUrl=`https://t.me{encodeURIComponent(refUrl)}&text=${text}`;
-  if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openTelegramLink){Telegram.WebApp.openTelegramLink(shareUrl);}else{window.open(shareUrl,'_blank');}
-}
-function copyRef(){navigator.clipboard?.writeText(refUrl);msg("Havola nusxalandi! Endi do‘stingizga yuboring");}
-
-let rr=0,rm=1,ri=null,rb=0;
-function rocket(){
-  let b=document.getElementById('r-btn'),m=document.getElementById('r-mult'),s=document.getElementById('r-st'),ic=document.getElementById('r-ico');
-  if(!rr){if(st<50)return msg("50 ⭐ kerak!",1);st-=50;up();rr=1;rm=1;rb=+(1.15+Math.random()*2.5).toFixed(2);s.innerText="Raketa uchmoqda...";ic.innerText="🚀";m.style.color="#fff";ri=setInterval(()=>{rm=+(rm+.08).toFixed(2);m.innerText=rm.toFixed(2)+"x";b.innerText="Olish ("+Math.floor(50*rm)+" ⭐)";b.style.background="#22a055";if(rm>=rb){clearInterval(ri);rr=0;ic.innerText="💥";m.style.color="#ef4444";s.innerText="Portladi!";b.innerText="Stavka qo‘yish (50 ⭐)";b.style.background="";msg("Portladi!",1);}},180);}
-  else{clearInterval(ri);rr=0;let w=Math.floor(50*rm);st+=w;up();s.innerText="+"+w+" ⭐ yutdingiz!";b.innerText="Stavka qo‘yish (50 ⭐)";b.style.background="";msg("+"+w+" ⭐ yutdingiz!");}
-}
-let cs=0,cp=0;
-function cow(s,m){
-  if(s!==cs+1)return msg("Ketma-ket bosing!",1);
-  if(cs===0){if(st<30)return msg("30 ⭐ kerak!",1);st-=30;up();}
-  if(Math.random()<.35){cs=0;cp=0;document.getElementById('cw').innerText=0;document.querySelectorAll('.lane').forEach(l=>l.classList.remove('ok'));return msg("🚗 Mashina urib ketdi!",1);}
-  cs=s;cp=Math.floor(30*m);document.getElementById('cw').innerText=cp;document.querySelectorAll('.lane')[s-1].classList.add('ok');msg("🐮 O‘tdi! "+cp+" ⭐");
-}
-function cCow(){if(cp<=0)return msg("Avval yo‘ldan o‘ting!",1);st+=cp;msg("+"+cp+" ⭐ olindi!");cs=0;cp=0;document.getElementById('cw').innerText=0;document.querySelectorAll('.lane').forEach(l=>l.classList.remove('ok'));up();}
-let dg=0;
-function pvp(){
-  if(st<50)return msg("50 ⭐ kerak!",1);st-=50;up();dg+=720+Math.floor(Math.random()*360);document.getElementById('pw').style.transform=`rotate(${dg}deg)`;document.getElementById('pt').innerHTML="Jang<br>ketmoqda...";
-  setTimeout(()=>{if(Math.random()>.48){st+=100;document.getElementById('pt').innerHTML="🏆 G‘alaba!<br>+100 ⭐";msg("🏆 +100 ⭐");}else{document.getElementById('pt').innerHTML="😢 Mag‘lubiyat<br>-50 ⭐";msg("Yutqazdingiz!",1);}up();},1200);
-}
-up();
+    `;
+  });
 </script>
+
 </body>
 </html>
+
 
   
 
