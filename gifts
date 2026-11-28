@@ -105,7 +105,6 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : 
 if (tg) {
   tg.expand(); tg.ready();
   if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-    const uid = tg.initDataUnsafe.user.id;
+    const uid = Number(tg.initDataUnsafe.user.id);
     document.getElementById("ref-link").value = "https://t.me_" + uid;
-
 
