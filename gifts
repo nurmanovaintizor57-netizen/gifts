@@ -44,15 +44,8 @@ body{background:#111722;color:#fff;padding-bottom:95px;user-select:none}
 </div>
 <div id="tst" class="tst"></div>
 <div class="cnt">
-  <div id="s-shop" class="sec act">
-    <div class="grd3" id="g-shop"></div>
-  </div>
-
-  <div id="s-mkt" class="sec">
-    <h3 style="margin:4px 4px 10px;font-size:16px">💎 Qayta sotuv (Market)</h3>
-    <div class="grd3" id="g-mkt"></div>
-  </div>
-
+  <div id="s-shop" class="sec act"><div class="grd3" id="g-shop"></div></div>
+  <div id="s-mkt" class="sec"><h3 style="margin:4px 4px 10px;font-size:16px">💎 Qayta sotuv (Market)</h3><div class="grd3" id="g-mkt"></div></div>
   <div id="s-rank" class="sec">
     <div class="box">
       <h4>🏆 Top Kolleksionerlar</h4>
@@ -64,7 +57,6 @@ body{background:#111722;color:#fff;padding-bottom:95px;user-select:none}
       </div>
     </div>
   </div>
-
   <div id="s-fr" class="sec">
     <div class="box" style="text-align:center">
       <div style="font-size:44px">👥</div>
@@ -75,40 +67,21 @@ body{background:#111722;color:#fff;padding-bottom:95px;user-select:none}
       <button class="btn-p" style="width:100%;background:#242f3d" onclick="copyRef()">📋 Havolani nusxalash</button>
     </div>
   </div>
-
   <div id="s-game" class="sec">
     <div class="box">
       <div style="display:flex;justify-content:space-between"><b>🚀 Rocket</b><small style="color:#facc15">Crash</small></div>
-      <div class="stage">
-        <div id="r-mult" style="font-size:30px;font-weight:800">1.00x</div>
-        <div id="r-st" style="font-size:12px;color:#8e9ba8;margin-bottom:6px">Uchishga tayyor</div>
-        <div id="r-ico" style="font-size:44px">🚀</div>
-      </div>
+      <div class="stage"><div id="r-mult" style="font-size:30px;font-weight:800">1.00x</div><div id="r-st" style="font-size:12px;color:#8e9ba8;margin-bottom:6px">Uchishga tayyor</div><div id="r-ico" style="font-size:44px">🚀</div></div>
       <button class="btn-p" style="width:100%" id="r-btn" onclick="rocket()">Stavka qo‘yish (50 ⭐)</button>
     </div>
     <div class="box">
       <b>🐮 Korovka Road</b>
-      <div class="road">
-        <div style="display:flex;align-items:center;justify-content:center;font-size:28px">🐮</div>
-        <div class="lane" onclick="cow(1,1.31)">⭐<br><b>x1.31</b></div>
-        <div class="lane" onclick="cow(2,1.83)">⭐<br><b>x1.83</b></div>
-        <div class="lane" onclick="cow(3,2.54)">⭐<br><b>x2.54</b></div>
-      </div>
+      <div class="road"><div style="display:flex;align-items:center;justify-content:center;font-size:28px">🐮</div><div class="lane" onclick="cow(1,1.31)">⭐<br><b>x1.31</b></div><div class="lane" onclick="cow(2,1.83)">⭐<br><b>x1.83</b></div><div class="lane" onclick="cow(3,2.54)">⭐<br><b>x2.54</b></div></div>
       <button class="btn-p" style="width:100%;background:#22a055" onclick="cCow()">Yutuqni olish (<span id="cw">0</span> ⭐)</button>
     </div>
-    <div class="box" style="text-align:center">
-      <b>🎯 PvP Ruletka</b>
-      <div class="wheel" id="pw"><span id="pt">Raqib<br>kutilmoqda...</span></div>
-      <button class="btn-p" style="width:100%" onclick="pvp()">PvP Jang (50 ⭐)</button>
-    </div>
+    <div class="box" style="text-align:center"><b>🎯 PvP Ruletka</b><div class="wheel" id="pw"><span id="pt">Raqib<br>kutilmoqda...</span></div><button class="btn-p" style="width:100%" onclick="pvp()">PvP Jang (50 ⭐)</button></div>
   </div>
-
-  <div id="s-inv" class="sec">
-    <h3 style="margin:4px 4px 10px;font-size:16px">🎒 Mening Kolleksiyam</h3>
-    <div class="grd3" id="g-inv"></div>
-  </div>
+  <div id="s-inv" class="sec"><h3 style="margin:4px 4px 10px;font-size:16px">🎒 Mening Kolleksiyam</h3><div class="grd3" id="g-inv"></div></div>
 </div>
-
 <div class="nav">
   <div class="ni act" onclick="go('shop',this)"><span>🛍️</span>Do‘kon</div>
   <div class="ni" onclick="go('mkt',this)"><span>🏷️</span>Market</div>
@@ -116,7 +89,6 @@ body{background:#111722;color:#fff;padding-bottom:95px;user-select:none}
   <div class="ni" onclick="go('fr',this)"><span>👥</span>Do‘st</div>
   <div class="ni" onclick="go('game',this)"><span>🎮</span>O‘yinlar</div>
 </div>
-
 <script>
 let uid="7741";
 if(window.Telegram&&Telegram.WebApp){
@@ -166,12 +138,7 @@ function go(id,el){document.querySelectorAll('.sec').forEach(x=>x.classList.remo
 function addS(){st+=1000;msg("+1000 ⭐ qo'shildi!");up();}
 
 function cardHTML(x,btnTxt,fn){
-  return `<div class="gcard">
-    <div class="ribbon">qayta sotuv</div>
-    <div class="art" style="background:${x.bg}">${x.e}</div>
-    <div class="gname">${x.n}</div>
-    <button class="pbtn" onclick="${fn}">⭐ ${btnTxt}</button>
-  </div>`;
+  return `<div class="gcard"><div class="ribbon">qayta sotuv</div><div class="art" style="background:${x.bg}">${x.e}</div><div class="gname">${x.n}</div><button class="pbtn" onclick="${fn}">⭐ ${btnTxt}</button></div>`;
 }
 
 function up(){
@@ -187,16 +154,9 @@ function sell(i){let w=Math.floor(iv[i].p*.8);st+=w;iv.splice(i,1);msg("+"+w+" �
 function shareRef(){
   const text=encodeURIComponent("🎁 Kolleksion NFT hadyalar yuting va PvP o'ynang!");
   const shareUrl=`https://t.me{encodeURIComponent(refUrl)}&text=${text}`;
-  if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openTelegramLink){
-    Telegram.WebApp.openTelegramLink(shareUrl);
-  }else{
-    window.open(shareUrl,'_blank');
-  }
+  if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openTelegramLink){Telegram.WebApp.openTelegramLink(shareUrl);}else{window.open(shareUrl,'_blank');}
 }
-function copyRef(){
-  navigator.clipboard?.writeText(refUrl);
-  msg("Havola nusxalandi! Endi do‘stingizga yuboring");
-}
+function copyRef(){navigator.clipboard?.writeText(refUrl);msg("Havola nusxalandi! Endi do‘stingizga yuboring");}
 
 let rr=0,rm=1,ri=null,rb=0;
 function rocket(){
@@ -211,3 +171,14 @@ function cow(s,m){
   if(Math.random()<.35){cs=0;cp=0;document.getElementById('cw').innerText=0;document.querySelectorAll('.lane').forEach(l=>l.classList.remove('ok'));return msg("🚗 Mashina urib ketdi!",1);}
   cs=s;cp=Math.floor(30*m);document.getElementById('cw').innerText=cp;document.querySelectorAll('.lane')[s-1].classList.add('ok');msg("🐮 O‘tdi! "+cp+" ⭐");
 }
+function cCow(){if(cp<=0)return msg("Avval yo‘ldan o‘ting!",1);st+=cp;msg("+"+cp+" ⭐ olindi!");cs=0;cp=0;document.getElementById('cw').innerText=0;document.querySelectorAll('.lane').forEach(l=>l.classList.remove('ok'));up();}
+let dg=0;
+function pvp(){
+  if(st<50)return msg("50 ⭐ kerak!",1);st-=50;up();dg+=720+Math.floor(Math.random()*360);document.getElementById('pw').style.transform=`rotate(${dg}deg)`;document.getElementById('pt').innerHTML="Jang<br>ketmoqda...";
+  setTimeout(()=>{if(Math.random()>.48){st+=100;document.getElementById('pt').innerHTML="🏆 G‘alaba!<br>+100 ⭐";msg("🏆 +100 ⭐");}else{document.getElementById('pt').innerHTML="😢 Mag‘lubiyat<br>-50 ⭐";msg("Yutqazdingiz!",1);}up();},1200);
+}
+up();
+</script>
+</body>
+</html>
+
