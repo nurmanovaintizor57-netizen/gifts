@@ -1,191 +1,139 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Upgrade GIFTS</title>
-  <script src="https://telegram.org"></script>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: #0f0f15; color: #fff; padding-bottom: 90px; min-height: 100vh; }
-    .hdr { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(15,15,21,0.95); position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(255,255,255,0.07); }
-    .logo { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
-    .bdgs { display: flex; gap: 8px; }
-    .bdg { background: #222230; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; border: 1px solid rgba(255,255,255,0.08); }
-    .cnt { padding: 14px; max-width: 500px; margin: 0 auto; }
-    .sec { display: none; animation: fade 0.2s ease; }
-    .sec.act { display: block; }
-    @keyframes fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-    .hero { background: linear-gradient(135deg, #321b54 0%, #1b192c 100%); border-radius: 20px; padding: 18px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(168,85,247,0.35); margin-bottom: 18px; }
-    .btn { background: linear-gradient(90deg, #ec4899, #8b5cf6); color: #fff; border: none; padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .btn:active { transform: scale(0.95); }
-    .btn2 { background: #2a2a3d; color: #fff; border: none; padding: 9px; border-radius: 10px; font-weight: 600; font-size: 13px; width: 100%; cursor: pointer; }
-    .grd { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .crd { background: #1a1a25; border-radius: 16px; padding: 14px; text-align: center; border: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; justify-content: space-between; }
-    .box { background: #1a1a25; border-radius: 16px; padding: 16px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.07); }
-    .inp { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: #242434; color: #fff; margin-bottom: 10px; font-size: 14px; }
-    .tst { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); background: #22c55e; color: #052e16; padding: 9px 16px; border-radius: 12px; font-weight: 700; font-size: 13px; z-index: 999; display: none; white-space: nowrap; }
-    .nav { position: fixed; bottom: 10px; left: 10px; right: 10px; max-width: 480px; margin: 0 auto; background: #161620; border-radius: 20px; display: flex; justify-content: space-around; padding: 7px 4px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 8px 25px rgba(0,0,0,0.7); z-index: 100; }
-    .ni { display: flex; flex-direction: column; align-items: center; color: #94a3b8; font-size: 11px; font-weight: 600; cursor: pointer; padding: 5px 6px; border-radius: 12px; flex: 1; }
-    .ni span { font-size: 18px; margin-bottom: 2px; }
-    .ni.act { background: rgba(139,92,246,0.25); color: #c084fc; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Upgrade GIFTS</title>
+<script src="https://telegram.org"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#0f0f15;color:#fff;padding-bottom:90px}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#14141d;position:sticky;top:0;z-index:50;border-bottom:1px solid #262636}
+.bdg{background:#222232;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.cnt{padding:14px;max-width:500px;margin:0 auto}
+.sec{display:none}.sec.act{display:block}
+.hero{background:linear-gradient(135deg,#3b1d66,#1c1a2e);border-radius:20px;padding:18px;display:flex;justify-content:space-between;align-items:center;border:1px solid #7e22ce;margin-bottom:18px}
+.btn{background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;border:none;padding:10px 16px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer}
+.btn2{background:#2a2a3d;color:#fff;border:none;padding:9px;border-radius:10px;font-weight:600;font-size:13px;width:100%;cursor:pointer}
+.grd{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.crd,.box{background:#1a1a25;border-radius:16px;padding:14px;border:1px solid #282838}
+.crd{text-align:center;display:flex;flex-direction:column;justify-content:space-between}
+.box{margin-bottom:14px}
+.inp{width:100%;padding:11px;border-radius:10px;border:1px solid #333347;background:#242434;color:#fff;margin-bottom:10px}
+.tst{position:fixed;top:65px;left:50%;transform:translateX(-50%);background:#22c55e;color:#052e16;padding:9px 16px;border-radius:12px;font-weight:700;font-size:13px;z-index:999;display:none}
+.nav{position:fixed;bottom:10px;left:10px;right:10px;max-width:480px;margin:0 auto;background:#161622;border-radius:20px;display:flex;padding:7px 4px;border:1px solid #2c2c3e;z-index:100}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;color:#94a3b8;font-size:11px;font-weight:600;cursor:pointer;padding:5px 0;border-radius:12px}
+.ni span{font-size:18px;margin-bottom:2px}
+.ni.act{background:rgba(139,92,246,.25);color:#c084fc}
+</style>
 </head>
 <body>
+<div class="hdr">
+  <div style="font-weight:800;font-size:17px">🎁 Upgrade GIFTS</div>
+  <div style="display:flex;gap:8px">
+    <div class="bdg">🎒 <span id="ic">0</span></div>
+    <div class="bdg">⭐ <span id="sc">250</span></div>
+  </div>
+</div>
+<div id="tst" class="tst"></div>
+<div class="cnt">
+  <div id="s-shop" class="sec act">
+    <div class="hero">
+      <div>
+        <div style="color:#c084fc;font-size:11px;font-weight:700">✨ CHEKLANGAN TIRAJ</div>
+        <div style="font-size:21px;font-weight:800;margin:4px 0">Magic Potion</div>
+        <div style="color:#94a3b8;font-size:13px;margin-bottom:12px"><span id="ps">125</span> / 125 dona</div>
+        <button class="btn" onclick="buyPot()">Sotib olish (50 ⭐)</button>
+      </div>
+      <div style="font-size:58px">🧪</div>
+    </div>
+    <div style="font-weight:700;margin-bottom:10px">🔥 Mashhur NFT Sovg'alar</div>
+    <div class="grd" id="g-shop"></div>
+  </div>
 
-  <div class="hdr">
-    <div class="logo">🎁 Upgrade GIFTS</div>
-    <div class="bdgs">
-      <div class="bdg">🎒 <span id="ic">0</span></div>
-      <div class="bdg">⭐ <span id="sc">250</span></div>
+  <div id="s-pvp" class="sec">
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div><h3>⚔️ PvP Janglar</h3><p style="font-size:12px;color:#94a3b8">50/50 imkoniyat, 2x yutuq</p></div>
+        <button class="btn" onclick="addPvp()">+ Xona (40⭐)</button>
+      </div>
+      <div id="l-pvp"></div>
     </div>
   </div>
 
-  <div id="tst" class="tst"></div>
-
-  <div class="cnt">
-    <!-- 1. DO'KON -->
-    <div id="s-shop" class="sec act">
-      <div class="hero">
-        <div>
-          <div style="color:#c084fc;font-size:11px;font-weight:700;">✨ CHEKLANGAN TIRAJ</div>
-          <div style="font-size:21px;font-weight:800;margin:4px 0;">Magic Potion</div>
-          <div style="color:#94a3b8;font-size:13px;margin-bottom:12px;"><span id="ps">125</span> / 125 dona</div>
-          <button class="btn" onclick="buyPot()">Sotib olish (50 ⭐)</button>
-        </div>
-        <div style="font-size:60px;transform:rotate(12deg);">🧪</div>
-      </div>
-      <div style="font-size:15px;font-weight:700;margin-bottom:10px;">🔥 Mashhur NFT Sovg'alar</div>
-      <div class="grd" id="g-shop"></div>
+  <div id="s-game" class="sec">
+    <div class="box">
+      <h3>🎰 Omad Barabani</h3>
+      <p style="font-size:12px;color:#94a3b8;margin:5px 0 10px">20 ⭐ tikib 150 ⭐ gacha yuting!</p>
+      <div id="spin-res" style="font-size:28px;text-align:center;padding:12px;background:#111118;border-radius:12px;margin-bottom:10px">❓ ❓ ❓</div>
+      <button class="btn" style="width:100%" onclick="playSpin()">Aylantirish (20 ⭐)</button>
     </div>
-
-    <!-- 2. PVP -->
-    <div id="s-pvp" class="sec">
-      <div class="box">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <div>
-            <h3>⚔️ PvP Janglar</h3>
-            <p style="font-size:12px;color:#94a3b8;">50/50 imkoniyat, 2x yutuq!</p>
-          </div>
-          <button class="btn" onclick="addPvp()">+ Xona (40⭐)</button>
-        </div>
-        <div id="l-pvp"></div>
-      </div>
+    <div class="box">
+      <h3>🎲 Kubik (2x Yutuq)</h3>
+      <p style="font-size:12px;color:#94a3b8;margin:5px 0 10px">4, 5 yoki 6 tushsa 60 ⭐ olasiz!</p>
+      <button class="btn2" style="background:#3b82f6" onclick="playDice()">Kubik tashlash (30 ⭐)</button>
     </div>
-
-    <!-- 3. O'YINLAR -->
-    <div id="s-game" class="sec">
-      <div class="box">
-        <h3>🎰 Omad Barabani</h3>
-        <p style="font-size:12px;color:#94a3b8;margin:5px 0 10px;">20 ⭐ tikib 150 ⭐ gacha yuting!</p>
-        <div id="spin-res" style="font-size:28px;text-align:center;padding:12px;background:#111118;border-radius:12px;margin-bottom:10px;">❓ ❓ ❓</div>
-        <button class="btn" style="width:100%;" onclick="playSpin()">Aylantirish (20 ⭐)</button>
-      </div>
-      <div class="box">
-        <h3>🎲 Kubik (2x Yutuq)</h3>
-        <p style="font-size:12px;color:#94a3b8;margin:5px 0 10px;">4, 5 yoki 6 tushsa 60 ⭐ olasiz!</p>
-        <button class="btn2" style="background:#3b82f6;" onclick="playDice()">Kubik tashlash (30 ⭐)</button>
-      </div>
-      <div class="box">
-        <h3>📦 Sirli Sandiq (Mystery Box)</h3>
-        <p style="font-size:12px;color:#94a3b8;margin:5px 0 10px;">Ichidan tasodifiy noyob NFT sovg'a chiqadi!</p>
-        <button class="btn2" style="background:#10b981;" onclick="openBox()">Sandiq ochish (70 ⭐)</button>
-      </div>
-    </div>
-
-    <!-- 4. MARKET -->
-    <div id="s-mkt" class="sec">
-      <div style="font-size:15px;font-weight:700;margin-bottom:10px;">💎 NFT Bozor (O'yinchilar)</div>
-      <div class="grd" id="g-mkt"></div>
-    </div>
-
-    <!-- 5. PROFIL -->
-    <div id="s-prof" class="sec">
-      <div class="box" style="text-align:center;">
-        <div style="font-size:44px;">👤</div>
-        <h3 id="uname" style="margin-top:4px;">O'yinchi</h3>
-        <p style="font-size:13px;color:#facc15;margin-top:4px;">Balans: <span id="psc">250</span> ⭐</p>
-      </div>
-      <div style="font-size:15px;font-weight:700;margin-bottom:10px;">🎒 Mening NFTlarim (Upgrade / Sotish)</div>
-      <div class="grd" id="g-inv"></div>
-    </div>
-
-    <!-- 6. ADMIN -->
-    <div id="s-adm" class="sec">
-      <div class="box">
-        <h3 style="margin-bottom:10px;">⚙️ Admin Panel</h3>
-        <input type="number" id="a-st" class="inp" placeholder="Stars miqdori (masalan: 500)">
-        <button class="btn" style="width:100%;margin-bottom:14px;" onclick="admStars()">Stars qo'shish</button>
-        <input type="text" id="a-nm" class="inp" placeholder="Yangi NFT nomi">
-        <input type="text" id="a-em" class="inp" placeholder="Emoji (masalan: 🧸)">
-        <input type="number" id="a-pr" class="inp" placeholder="Narxi (Stars)">
-        <button class="btn2" style="background:#10b981;" onclick="admNft()">Do'konga qo'shish</button>
-      </div>
+    <div class="box">
+      <h3>📦 Sirli Sandiq</h3>
+      <p style="font-size:12px;color:#94a3b8;margin:5px 0 10px">Tasodifiy noyob NFT sovg'a yuting!</p>
+      <button class="btn2" style="background:#10b981" onclick="openBox()">Sandiq ochish (70 ⭐)</button>
     </div>
   </div>
 
-  <!-- PASTKI MENYU -->
-  <div class="nav">
-    <div class="ni act" onclick="tab('shop',this)"><span>🏪</span>Do'kon</div>
-    <div class="ni" onclick="tab('pvp',this)"><span>⚔️</span>PvP</div>
-    <div class="ni" onclick="tab('game',this)"><span>🎮</span>O'yin</div>
-    <div class="ni" onclick="tab('mkt',this)"><span>💎</span>Market</div>
-    <div class="ni" onclick="tab('prof',this)"><span>🎒</span>Profil</div>
-    <div class="ni" onclick="tab('adm',this)"><span>⚙️</span>Admin</div>
+  <div id="s-mkt" class="sec">
+    <div style="font-weight:700;margin-bottom:10px">💎 NFT Bozor</div>
+    <div class="grd" id="g-mkt"></div>
   </div>
 
-  <script>
-    if (window.Telegram && Telegram.WebApp) {
-      Telegram.WebApp.ready();
-      Telegram.WebApp.expand();
-      const u = Telegram.WebApp.initDataUnsafe?.user;
-      if (u) document.getElementById('uname').innerText = u.first_name;
-    }
+  <div id="s-prof" class="sec">
+    <div class="box" style="text-align:center">
+      <div style="font-size:44px">👤</div>
+      <h3 id="uname" style="margin-top:4px">O'yinchi</h3>
+      <p style="font-size:13px;color:#facc15;margin-top:4px">Balans: <span id="psc">250</span> ⭐</p>
+    </div>
+    <div style="font-weight:700;margin-bottom:10px">🎒 Mening NFTlarim</div>
+    <div class="grd" id="g-inv"></div>
+  </div>
 
-    let stars = 250, pot = 125, inv = [];
-    let shop = [
-      { n: "Plush Pepe", e: "🐸", p: 100 },
-      { n: "Durov's Cap", e: "🧢", p: 150 },
-      { n: "Eternal Rose", e: "🌹", p: 80 },
-      { n: "Crystal Ball", e: "🔮", p: 120 },
-      { n: "Golden Ring", e: "💍", p: 200 },
-      { n: "Cyber Watch", e: "⌚", p: 180 }
-    ];
-    let mkt = [
-      { n: "Star #12", e: "🌟", p: 90, s: "@ali_nft" },
-      { n: "Diamond #4", e: "💠", p: 140, s: "@bek_ton" },
-      { n: "Crown #88", e: "👑", p: 210, s: "@king_uz" },
-      { n: "Skull #19", e: "💀", p: 75, s: "@dark_uz" }
-    ];
-    let pvp = [
-      { u: "Akmal_01", b: 50, e: "⚔️" },
-      { u: "Sardor_TON", b: 100, e: "🔥" },
-      { u: "Jasur_Pro", b: 30, e: "⚡" }
-    ];
+  <div id="s-adm" class="sec">
+    <div class="box">
+      <h3 style="margin-bottom:10px">⚙️ Admin Panel</h3>
+      <input type="number" id="a-st" class="inp" placeholder="Stars miqdori">
+      <button class="btn" style="width:100%;margin-bottom:14px" onclick="admStars()">Stars qo'shish</button>
+      <input type="text" id="a-nm" class="inp" placeholder="NFT nomi">
+      <input type="text" id="a-em" class="inp" placeholder="Emoji (masalan: 🧸)">
+      <input type="number" id="a-pr" class="inp" placeholder="Narxi (Stars)">
+      <button class="btn2" style="background:#10b981" onclick="admNft()">Do'konga qo'shish</button>
+    </div>
+  </div>
+</div>
 
-    function msg(t, err) {
-      const el = document.getElementById('tst');
-      el.innerText = t;
-      el.style.background = err ? '#ef4444' : '#22c55e';
-      el.style.color = err ? '#fff' : '#052e16';
-      el.style.display = 'block';
-      setTimeout(() => el.style.display = 'none', 2200);
-    }
+<div class="nav">
+  <div class="ni act" onclick="tab('shop',this)"><span>🏪</span>Do'kon</div>
+  <div class="ni" onclick="tab('pvp',this)"><span>⚔️</span>PvP</div>
+  <div class="ni" onclick="tab('game',this)"><span>🎮</span>O'yin</div>
+  <div class="ni" onclick="tab('mkt',this)"><span>💎</span>Market</div>
+  <div class="ni" onclick="tab('prof',this)"><span>🎒</span>Profil</div>
+  <div class="ni" onclick="tab('adm',this)"><span>⚙️</span>Admin</div>
+</div>
 
-    function tab(id, el) {
-      document.querySelectorAll('.sec').forEach(x => x.classList.remove('act'));
-      document.querySelectorAll('.ni').forEach(x => x.classList.remove('act'));
-      document.getElementById('s-' + id).classList.add('act');
-      el.classList.add('act');
-    }
+<script>
+if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();const u=Telegram.WebApp.initDataUnsafe?.user;if(u)document.getElementById('uname').innerText=u.first_name;}
+let stars=250,pot=125,inv=[];
+let shop=[{n:"Plush Pepe",e:"🐸",p:100},{n:"Durov's Cap",e:"🧢",p:150},{n:"Eternal Rose",e:"🌹",p:80},{n:"Crystal Ball",e:"🔮",p:120},{n:"Golden Ring",e:"💍",p:200},{n:"Cyber Watch",e:"⌚",p:180}];
+let mkt=[{n:"Star #12",e:"🌟",p:90,s:"@ali_nft"},{n:"Diamond #4",e:"💠",p:140,s:"@bek_ton"},{n:"Crown #88",e:"👑",p:210,s:"@king_uz"},{n:"Skull #19",e:"💀",p:75,s:"@dark_uz"}];
+let pvp=[{u:"Akmal_01",b:50,e:"⚔️"},{u:"Sardor_TON",b:100,e:"🔥"},{u:"Jasur_Pro",b:30,e:"⚡"}];
 
-    function draw() {
-      document.getElementById('sc').innerText = stars;
-      document.getElementById('psc').innerText = stars;
-      document.getElementById('ic').innerText = inv.length;
-      document.getElementById('ps').innerText = pot;
+function msg(t,err){const el=document.getElementById('tst');el.innerText=t;el.style.background=err?'#ef4444':'#22c55e';el.style.color=err?'#fff':'#052e16';el.style.display='block';setTimeout(()=>el.style.display='none',2200);}
+function tab(id,el){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('act'));document.querySelectorAll('.ni').forEach(x=>x.classList.remove('act'));document.getElementById('s-'+id).classList.add('act');el.classList.add('act');}
 
-      document.getElementById('g-shop').innerHTML = shop.map((x, i) => `
-        <div class="crd">
-          <div style="font-size:40px;margin:6px 0;">${x.e}</div>
-    
+function draw(){
+  document.getElementById('sc').innerText=stars;document.getElementById('psc').innerText=stars;document.getElementById('ic').innerText=inv.length;document.getElementById('ps').innerText=pot;
+  document.getElementById('g-shop').innerHTML=shop.map((x,i)=>`<div class="crd"><div style="font-size:38px;margin:6px 0">${x.e}</div><div style="font-size:14px;font-weight:700">${x.n}</div><div style="font-size:12px;color:#facc15;margin:4px 0 8px">${x.p} ⭐</div><button class="btn2" onclick="buyShop(${i})">Sotib olish</button></div>`).join('');
+  document.getElementById('g-mkt').innerHTML=mkt.length?mkt.map((x,i)=>`<div class="crd"><div style="font-size:38px;margin:6px 0">${x.e}</div><div style="font-size:14px;font-weight:700">${x.n}</div><div style="font-size:11px;color:#94a3b8">${x.s}</div><div style="font-size:12px;color:#facc15;margin:4px 0 8px">${x.p} ⭐</div><button class="btn" style="padding:7px" onclick="buyMkt(${i})">Xarid qilish</button></div>`).join(''):'<p style="color:#94a3b8;grid-column:span 2;text-align:center">Bozor bo\'sh</p>';
+  document.getElementById('g-inv').innerHTML=inv.length?inv.map((x,i)=>`<div class="crd"><div style="font-size:38px;margin:6px 0">${x.e}</div><div style="font-size:13px;font-weight:700">${x.n} <span style="color:#c084fc">Lv.${x.lv}</span></div><div style="font-size:12px;color:#facc15;margin:4px 0 8px">Narxi: ${x.v} ⭐</div><button class="btn" style="padding:6px;font-size:11px;margin-bottom:5px" onclick="upg(${i})">⬆️ Upgrade (30⭐)</button><button class="btn2" style="font-size:11px;padding:6px" onclick="sell(${i})">Sotish (+${Math.floor(x.v*.8)}⭐)</button></div>`).join(''):'<p style="color:#94a3b8;grid-column:span 2;text-align:center">Hali NFT yo\'q</p>';
+  document.getElementById('l-pvp').innerHTML=pvp.map((r,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;background:#232332;padding:11px;border-radius:12px;margin-top:8px"><div><div style="font-weight:700;font-size:14px">${r.e} ${r.u}</div><div style="font-size:12px;color:#facc15">Tikish: ${r.b} ⭐</div></div><button class="btn" style="padding:7px 14px" onclick="joinPvp(${i})">Jang</button></div>`).join('');
+}
+
+function buyPot(){if(stars<50)return msg("Stars yetarli emas!",1);stars-=50;pot--;inv.push({n:"Magic Potion",e:"🧪",lv:1,v:50});msg("Magic Potion olindi!");draw();}
+  
