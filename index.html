@@ -229,4 +229,100 @@ function stepCow(s,mult){
   }
   cowStep=s;cowPot=Math.floor(30*mult);
   document.getElementById('cow-win').innerText=cowPot;
-  
+  <script>
+let stars=500,bet=50,inv=[];
+const shopData=[
+  {n:"Algorithm Cup",e:"🏆",p:150,s:"12 / 50"},
+  {n:"Resistance Dog",e:"🐶",p:200,s:"4 / 66"},
+  {n:"Flying Broom",e:"🧹",p:80,s:"89 / 350"},
+  {n:"Heart Locket",e:"💖",p:180,s:"7 / 44"},
+  {n:"Plush Pepe",e:"🐸",p:250,s:"2 / 25"},
+  {n:"Durov's Cap",e:"🧢",p:300,s:"1 / 10"}
+];
+const mktData=[
+  {n:"Flying Broom #149",e:"🧹",p:65,d:"-80%"},
+  {n:"Flying Broom #81",e:"🔮",p:90,d:"-97%"},
+  {n:"Flying Broom #2",e:"⚡",p:120,d:"-50%"},
+  {n:"Flying Broom #104",e:"🌈",p:110,d:"-70%"}
+];
+
+function msg(t,err){const e=document.getElementById('tst');e.innerText=t;e.style.background=err?'#ef4444':'#22c55e';e.style.color=err?'#fff':'#052e16';e.style.display='block';setTimeout(()=>e.style.display='none',2000);}
+function go(id,el){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('act'));document.getElementById('s-'+id).classList.add('act');if(el){document.querySelectorAll('.ni').forEach(x=>x.classList.remove('act'));el.classList.add('act');}}
+function addStars(){stars+=500;msg("+500 ⭐ qo'shildi!");render();}
+function setBet(v){bet=v;document.getElementById('b-val').innerText=v;msg("Stavka: "+v+" ⭐");}
+
+function render(){
+  document.getElementById('sc').innerText=stars;
+  document.getElementById('ic').innerText=inv.length;
+  document.getElementById('g-shop').innerHTML=shopData.map(x=>`<div class="card"><span class="tag">${x.s}</span><div style="font-size:48px;margin:14px 0">${x.e}</div><b>${x.n}</b><button class="star-btn" onclick="buyItem('${x.n}','${x.e}',${x.p})">⭐ ${x.p}</button></div>`).join('');
+  document.getElementById('g-mkt').innerHTML=mktData.map((x,i)=>`<div class="card"><span class="disc">${x.d}</span><div style="font-size:48px;margin:14px 0">${x.e}</div><b>${x.n}</b><button class="star-btn" onclick="buyMkt(${i})">⭐ ${x.p}</button></div>`).join('');
+  document.getElementById('g-inv').innerHTML=inv.length?inv.map((x,i)=>`<div class="card"><div style="font-size:44px;margin:10px 0">${x.e}</div><b>${x.n}</b><button class="star-btn" onclick="sellInv(${i})">Sotish (+${Math.floor(x.p*.8)} ⭐)</button></div>`).join(''):'<p style="color:#94a3b8;grid-column:span 2;text-align:center">Hali sovg‘alar yo‘q</p>';
+}
+
+function buyItem(n,e,p){if(stars<p)return msg("Stars yetarli emas!",1);stars-=p;inv.push({n,e,p});msg(n+" sotib olindi!");render();}
+function buyMkt(i){const x=mktData[i];if(stars<x.p)return msg("Stars yetarli emas!",1);stars-=x.p;inv.push(x);mktData.splice(i,1);msg(x.n+" xarid qilindi!");render();}
+function sellInv(i){const w=Math.floor(inv[i].p*.8);stars+=w;inv.splice(i,1);msg("+"+w+" ⭐ ga sotildi!");render();}
+function inviteFr(){stars+=100;msg("Havola nusxalandi! +100 ⭐ bonus");render();}
+  let rRun=false,rM=1,rIv=null,rBoom=0;
+function playRocket(){
+  const btn=document.getElementById('r-btn'),mEl=document.getElementById('r-mult'),stEl=document.getElementById('r-st'),ico=document.getElementById('r-ico');
+  if(!rRun){
+    if(stars<bet)return msg("Stars yetarli emas!",1);
+    stars-=bet;render();rRun=true;rM=1;rBoom=+(1.15+Math.random()*2.6).toFixed(2);
+    stEl.innerText="Raketa uchmoqda...";ico.innerText="🚀";mEl.style.color="#fff";
+    rIv=setInterval(()=>{
+      rM=+(rM+.07).toFixed(2);mEl.innerText=rM.toFixed(2)+"x";
+      btn.innerText=`Olish (${Math.floor(bet*rM)} ⭐)`;btn.style.background="#10b981";
+      if(rM>=rBoom){
+        clearInterval(rIv);rRun=false;ico.innerText="💥";mEl.style.color="#ef4444";stEl.innerText="Portladi!";
+        btn.innerHTML=`Stavka qo‘yish (<span id="b-val">${bet}</span> ⭐)`;btn.style.background="";
+        document.getElementById('r-hist').insertAdjacentHTML('afterbegin',`<span>${rM.toFixed(2)}x</span>`);
+        msg("Raketa portladi!",1);
+      }
+    },180);
+  }else{
+    clearInterval(rIv);rRun=false;const win=Math.floor(bet*rM);stars+=win;render();
+    stEl.innerText=`+${win} ⭐ yutdingiz!`;btn.innerHTML=`Stavka qo‘yish (<span id="b-val">${bet}</span> ⭐)`;btn.style.background="";
+    document.getElementById('r-hist').insertAdjacentHTML('afterbegin',`<span>${rM.toFixed(2)}x</span>`);
+    msg(`🚀 +${win} ⭐ yutdingiz!`);
+  }
+}
+
+let cowStep=0,cowPot=0;
+function stepCow(s,mult){
+  if(s!==cowStep+1)return msg("Ketma-ket qadam bosing!",1);
+  if(cowStep===0){if(stars<30)return msg("30 ⭐ kerak!",1);stars-=30;render();}
+  if(Math.random()<0.35){
+    cowStep=0;cowPot=0;document.getElementById('cow-win').innerText=0;
+    document.querySelectorAll('.lane').forEach(l=>l.classList.remove('ok'));
+    return msg("🚗 Mashina urib ketdi!",1);
+  }
+  cowStep=s;cowPot=Math.floor(30*mult);
+  document.getElementById('cow-win').innerText=cowPot;
+  document.querySelectorAll('.lane')[s-1].classList.add('ok');
+  msg(`🐮 O‘tdi! Yutuq: ${cowPot} ⭐`);
+}
+function cashCow(){
+  if(cowPot<=0)return msg("Avval yo‘ldan o‘ting!",1);
+  stars+=cowPot;msg(`🎉 +${cowPot} ⭐ olindi!`);
+  cowStep=0;cowPot=0;document.getElementById('cow-win').innerText=0;
+  document.querySelectorAll('.lane').forEach(l=>l.classList.remove('ok'));render();
+}
+
+let deg=0;
+function playPvp(){
+  if(stars<50)return msg("50 ⭐ kerak!",1);
+  stars-=50;render();deg+=720+Math.floor(Math.random()*360);
+  document.getElementById('pvp-w').style.transform=`rotate(${deg}deg)`;
+  document.getElementById('pvp-t').innerHTML="Jang<br>ketmoqda...";
+  setTimeout(()=>{
+    if(Math.random()>0.48){stars+=100;document.getElementById('pvp-t').innerHTML="🏆 G‘alaba!<br>+100 ⭐";msg("🏆 PvP G‘alaba! +100 ⭐");}
+    else{document.getElementById('pvp-t').innerHTML="😢 Mag‘lubiyat<br>-50 ⭐";msg("Yutqazdingiz!",1);}
+    render();
+  },1500);
+}
+render();
+</script>
+</body>
+</html>
+
