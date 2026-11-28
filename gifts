@@ -6,18 +6,19 @@
 <title>Upg Gifts</title>
 <script src="https://telegram.org"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#0d0c14;color:#fff;padding-bottom:95px;user-select:none}
 .hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#13111f;position:sticky;top:0;z-index:50;border-bottom:1px solid #232038}
 .pill{background:#1c192e;border:1px solid #2e294a;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer}
 .cnt{padding:14px;max-width:500px;margin:0 auto}
 .sec{display:none}.sec.act{display:block}
-.banner{background:linear-gradient(135deg,#331c52,#16291e);border:1px solid #452e66;border-radius:20px;padding:18px;margin-bottom:18px}
-.btn-p{background:linear-gradient(90deg,#d946ef,#8b5cf6);color:#fff;border:none;padding:10px 18px;border-radius:14px;font-weight:700;font-size:13px;cursor:pointer}
+.banner{background:linear-gradient(135deg,#331c52,#16291e);border:1px solid #452e66;border-radius:20px;padding:16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.btn-p{background:linear-gradient(90deg,#d946ef,#8b5cf6);color:#fff;border:none;padding:10px 16px;border-radius:14px;font-weight:700;font-size:13px;cursor:pointer}
 .grd{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#181529;border:1px solid #2b2647;border-radius:18px;padding:14px;text-align:center;position:relative;display:flex;flex-direction:column;justify-content:space-between}
-.tag{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.1);padding:3px 8px;border-radius:10px;font-size:11px;color:#cbd5e1}
-.disc{position:absolute;top:10px;left:10px;background:#ef4444;padding:3px 7px;border-radius:8px;font-size:11px;font-weight:700}
+.card{background:linear-gradient(180deg,#1c182e,#141221);border:1px solid #2b2647;border-radius:18px;padding:12px;text-align:center;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.nft-img{width:92px;height:92px;object-fit:contain;margin:16px auto 8px;border-radius:14px}
+.tag{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.1);padding:3px 8px;border-radius:10px;font-size:10px;color:#cbd5e1}
+.disc{position:absolute;top:10px;left:10px;background:#ef4444;padding:3px 7px;border-radius:8px;font-size:10px;font-weight:700}
 .star-btn{background:#25213d;border:1px solid #3a3461;color:#facc15;padding:7px 14px;border-radius:14px;font-weight:700;font-size:13px;margin-top:8px;cursor:pointer}
 .box{background:#171526;border:1px solid #282540;border-radius:20px;padding:16px;margin-bottom:14px}
 .hist{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
@@ -42,10 +43,10 @@ body{background:#0d0c14;color:#fff;padding-bottom:95px;user-select:none}
 </head>
 <body>
 <div class="hdr">
-  <div style="font-weight:800;font-size:17px">🎁 Upg Gifts</div>
+  <div style="font-weight:800;font-size:17px" id="un">🎁 Upg Gifts</div>
   <div style="display:flex;gap:8px">
     <div class="pill" onclick="go('inv')">🎒 <span id="ic">0</span></div>
-    <div class="pill" onclick="addS()">⭐ <span id="sc">1000</span> +</div>
+    <div class="pill" onclick="addS()">⭐ <span id="sc">1500</span> +</div>
   </div>
 </div>
 <div id="tst" class="tst"></div>
@@ -53,12 +54,15 @@ body{background:#0d0c14;color:#fff;padding-bottom:95px;user-select:none}
 <div class="cnt">
   <div id="s-shop" class="sec act">
     <div class="banner">
-      <div style="color:#facc15;font-size:13px;font-weight:700;margin-bottom:4px">⭐ 70 000 Stars Eksklyuziv</div>
-      <div style="font-size:18px;font-weight:800;margin-bottom:10px">Algorithm Cup Kolleksiyasi</div>
-      <button class="btn-p" onclick="buy('Algorithm Cup','🏆',150)">Xarid qilish (150 ⭐)</button>
+      <div>
+        <div style="color:#facc15;font-size:12px;font-weight:700;margin-bottom:4px">⭐ Telegram Original NFT</div>
+        <div style="font-size:17px;font-weight:800;margin-bottom:10px">Plush Pepe #1</div>
+        <button class="btn-p" onclick="buy('Plush Pepe','plushpepe-1',450)">Xarid (450 ⭐)</button>
+      </div>
+      <img src="https://fragment.com" style="width:76px;height:76px;border-radius:16px">
     </div>
-    <h3 style="margin-bottom:4px">Rasmiy Do‘kon Katalogi (20 NFT)</h3>
-    <p style="font-size:12px;color:#94a3b8;margin-bottom:12px">Tiraj cheklangan, sotib oling va profilga taqing</p>
+    <h3 style="margin-bottom:4px">Rasmiy Do‘kon Katalogi</h3>
+    <p style="font-size:12px;color:#94a3b8;margin-bottom:12px">Haqiqiy Telegram NFT sovg‘alar kolleksiyasi</p>
     <div class="grd" id="g-shop"></div>
   </div>
   <div id="s-mkt" class="sec">
@@ -117,7 +121,7 @@ body{background:#0d0c14;color:#fff;padding-bottom:95px;user-select:none}
     </div>
   </div>
   <div id="s-inv" class="sec">
-    <h3 style="margin-bottom:12px">🎒 Mening Sovg‘alarim</h3>
+    <h3 style="margin-bottom:12px">🎒 Mening NFT Sovg‘alarim</h3>
     <div class="grd" id="g-inv"></div>
   </div>
 </div>
@@ -129,36 +133,36 @@ body{background:#0d0c14;color:#fff;padding-bottom:95px;user-select:none}
   <div class="ni" onclick="go('game',this)"><span>🎮</span>O‘yinlar</div>
 </div>
 <script>
-let st=1000,bt=50,iv=[];
+if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();let u=Telegram.WebApp.initDataUnsafe?.user;if(u)document.getElementById('un').innerText="🎁 "+u.first_name;}
+let st=1500,bt=50,iv=[];
+const img=k=>`https://fragment.com{k}.medium.jpg`;
 let sh=[
-  {n:"Plush Pepe",e:"🐸",p:450,s:"2 / 25"},
-  {n:"Durov's Cap",e:"🧢",p:400,s:"5 / 50"},
-  {n:"Precious Peach",e:"🍑",p:350,s:"8 / 60"},
-  {n:"Astral Shard",e:"🔮",p:320,s:"11 / 80"},
-  {n:"Loot Bag",e:"💰",p:300,s:"15 / 100"},
-  {n:"Magic Potion",e:"🧪",p:280,s:"19 / 125"},
-  {n:"Scared Cat",e:"🐱",p:260,s:"24 / 150"},
-  {n:"Vintage Cigar",e:"🚬",p:240,s:"30 / 180"},
-  {n:"Swiss Watch",e:"⌚",p:220,s:"35 / 200"},
-  {n:"Signet Ring",e:"💍",p:210,s:"42 / 220"},
-  {n:"Electric Skull",e:"💀",p:195,s:"48 / 250"},
-  {n:"Kissed Frog",e:"🤴",p:185,s:"55 / 280"},
-  {n:"Ion Gem",e:"💎",p:175,s:"60 / 300"},
-  {n:"Genie Lamp",e:"🪔",p:165,s:"72 / 320"},
-  {n:"Algorithm Cup",e:"🏆",p:150,s:"12 / 50"},
-  {n:"Resistance Dog",e:"🐶",p:140,s:"4 / 66"},
-  {n:"Heart Locket",e:"💖",p:130,s:"7 / 44"},
-  {n:"Eternal Rose",e:"🌹",p:110,s:"95 / 400"},
-  {n:"Toy Bear",e:"🧸",p:95,s:"120 / 500"},
-  {n:"Flying Broom",e:"🧹",p:80,s:"89 / 350"}
+  {n:"Plush Pepe",k:"plushpepe-1",p:450,s:"2 / 25"},
+  {n:"Durov's Cap",k:"durovscap-1",p:400,s:"5 / 50"},
+  {n:"Precious Peach",k:"preciouspeach-1",p:350,s:"8 / 60"},
+  {n:"Astral Shard",k:"astralshard-1",p:320,s:"11 / 80"},
+  {n:"Loot Bag",k:"lootbag-1",p:300,s:"15 / 100"},
+  {n:"Magic Potion",k:"magicpotion-1",p:280,s:"19 / 125"},
+  {n:"Scared Cat",k:"scaredcat-1",p:260,s:"24 / 150"},
+  {n:"Vintage Cigar",k:"vintagecigar-1",p:240,s:"30 / 180"},
+  {n:"Swiss Watch",k:"swisswatch-1",p:220,s:"35 / 200"},
+  {n:"Signet Ring",k:"signetring-1",p:210,s:"42 / 220"},
+  {n:"Electric Skull",k:"electricskull-1",p:195,s:"48 / 250"},
+  {n:"Kissed Frog",k:"kissedfrog-1",p:185,s:"55 / 280"},
+  {n:"Ion Gem",k:"iongem-1",p:175,s:"60 / 300"},
+  {n:"Genie Lamp",k:"genielamp-1",p:165,s:"72 / 320"},
+  {n:"Heart Locket",k:"heartlocket-1",p:150,s:"7 / 44"},
+  {n:"Eternal Rose",k:"eternalrose-1",p:130,s:"95 / 400"},
+  {n:"Toy Bear",k:"toybear-1",p:110,s:"120 / 500"},
+  {n:"Flying Broom",k:"flyingbroom-1",p:95,s:"89 / 350"}
 ];
 let mk=[
-  {n:"Plush Pepe #7",e:"🐸",p:380,d:"-15%"},
-  {n:"Flying Broom #149",e:"🧹",p:65,d:"-80%"},
-  {n:"Astral Shard #81",e:"🔮",p:250,d:"-25%"},
-  {n:"Swiss Watch #12",e:"⌚",p:170,d:"-30%"},
-  {n:"Electric Skull #19",e:"💀",p:140,d:"-40%"},
-  {n:"Heart Locket #4",e:"💖",p:105,d:"-50%"}
+  {n:"Plush Pepe #7",k:"plushpepe-7",p:380,d:"-15%"},
+  {n:"Durov Cap #3",k:"durovscap-3",p:310,d:"-25%"},
+  {n:"Flying Broom #81",k:"flyingbroom-81",p:65,d:"-80%"},
+  {n:"Astral Shard #19",k:"astralshard-19",p:240,d:"-30%"},
+  {n:"Swiss Watch #12",k:"swisswatch-12",p:170,d:"-40%"},
+  {n:"Heart Locket #4",k:"heartlocket-4",p:115,d:"-50%"}
 ];
 function msg(t,er){let e=document.getElementById('tst');e.innerText=t;e.style.background=er?'#ef4444':'#22c55e';e.style.color=er?'#fff':'#052e16';e.style.display='block';setTimeout(()=>e.style.display='none',2000);}
 function go(id,el){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('act'));document.getElementById('s-'+id).classList.add('act');if(el){document.querySelectorAll('.ni').forEach(x=>x.classList.remove('act'));el.classList.add('act');}}
@@ -166,11 +170,11 @@ function addS(){st+=500;msg("+500 ⭐ qo'shildi!");up();}
 function setB(v){bt=v;document.getElementById('r-btn').innerText="Stavka qo‘yish ("+v+" ⭐)";msg("Stavka: "+v+" ⭐");}
 function up(){
   document.getElementById('sc').innerText=st;document.getElementById('ic').innerText=iv.length;
-  document.getElementById('g-shop').innerHTML=sh.map(x=>`<div class="card"><span class="tag">${x.s}</span><div style="font-size:44px;margin:12px 0">${x.e}</div><b>${x.n}</b><button class="star-btn" onclick="buy('${x.n}','${x.e}',${x.p})">⭐ ${x.p}</button></div>`).join('');
-  document.getElementById('g-mkt').innerHTML=mk.map((x,i)=>`<div class="card"><span class="disc">${x.d}</span><div style="font-size:44px;margin:12px 0">${x.e}</div><b>${x.n}</b><button class="star-btn" onclick="bMk(${i})">⭐ ${x.p}</button></div>`).join('');
-  document.getElementById('g-inv').innerHTML=iv.length?iv.map((x,i)=>`<div class="card"><div style="font-size:40px;margin:10px 0">${x.e}</div><b>${x.n}</b><button class="star-btn" onclick="sIv(${i})">Sotish (+${Math.floor(x.p*.8)} ⭐)</button></div>`).join(''):'<p style="color:#94a3b8;grid-column:span 2;text-align:center">Hali sovg‘alar yo‘q</p>';
+  document.getElementById('g-shop').innerHTML=sh.map(x=>`<div class="card"><span class="tag">${x.s}</span><img class="nft-img" src="${img(x.k)}" onerror="this.src='https://nft.fragment.com/gift/easteregg-1.medium.jpg'"><b>${x.n}</b><button class="star-btn" onclick="buy('${x.n}','${x.k}',${x.p})">⭐ ${x.p}</button></div>`).join('');
+  document.getElementById('g-mkt').innerHTML=mk.map((x,i)=>`<div class="card"><span class="disc">${x.d}</span><img class="nft-img" src="${img(x.k)}" onerror="this.src='https://nft.fragment.com/gift/easteregg-1.medium.jpg'"><b>${x.n}</b><button class="star-btn" onclick="bMk(${i})">⭐ ${x.p}</button></div>`).join('');
+  document.getElementById('g-inv').innerHTML=iv.length?iv.map((x,i)=>`<div class="card"><img class="nft-img" src="${img(x.k)}"><b>${x.n}</b><button class="star-btn" onclick="sIv(${i})">Sotish (+${Math.floor(x.p*.8)} ⭐)</button></div>`).join(''):'<p style="color:#94a3b8;grid-column:span 2;text-align:center">Hali sovg‘alar yo‘q</p>';
 }
-function buy(n,e,p){if(st<p)return msg("Stars kam!",1);st-=p;iv.push({n,e,p});msg(n+" sotib olindi!");up();}
+function buy(n,k,p){if(st<p)return msg("Stars kam!",1);st-=p;iv.push({n,k,p});msg(n+" sotib olindi!");up();}
 function bMk(i){let x=mk[i];if(st<x.p)return msg("Stars kam!",1);st-=x.p;iv.push(x);mk.splice(i,1);msg(x.n+" olindi!");up();}
 function sIv(i){let w=Math.floor(iv[i].p*.8);st+=w;iv.splice(i,1);msg("+"+w+" ⭐ sotildi!");up();}
 function invFr(){st+=200;msg("Havola nusxalandi! +200 ⭐");up();}
