@@ -11,6 +11,7 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
+    user-select: none;
   }
   html, body {
     background-color: #0f141c !important;
@@ -21,7 +22,7 @@
     overflow-x: hidden;
   }
   .container {
-    padding: 12px 10px 80px 10px;
+    padding: 12px 10px 85px 10px;
     max-width: 500px;
     margin: 0 auto;
   }
@@ -51,10 +52,13 @@
     display: flex;
     align-items: center;
     gap: 4px;
+    cursor: pointer;
   }
-  .pill.stars {
-    color: #f5b041;
-  }
+  .pill.stars { color: #f5b041; }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
   .grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -71,7 +75,10 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    cursor: pointer;
+    transition: transform 0.1s;
   }
+  .card:active { transform: scale(0.96); }
   .badge {
     position: absolute;
     top: 11px;
@@ -84,24 +91,25 @@
     padding: 2px 0;
     transform: rotate(45deg);
     z-index: 2;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  .badge.nft {
+    background: #8b5cf6;
   }
   .gift-box {
-    width: 72%;
+    width: 74%;
     aspect-ratio: 1 / 1;
     margin: 4px auto 8px auto;
     border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: inset 0 0 16px rgba(0,0,0,0.35);
     position: relative;
   }
-  .gift-box img {
+  .gift-box svg {
     width: 76%;
     height: 76%;
-    object-fit: contain;
-    display: block;
-    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
+    filter: drop-shadow(0 5px 6px rgba(0,0,0,0.45));
   }
   .title {
     font-size: 11.5px;
@@ -112,7 +120,6 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    padding: 0 2px;
   }
   .price {
     background: #1e2736;
@@ -122,10 +129,59 @@
     font-size: 11.5px;
     font-weight: 700;
     color: #f5b041;
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
   }
+
+  .box-panel {
+    background: #161d28;
+    border: 1px solid #222c3c;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .btn {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .btn:active { opacity: 0.85; }
+  .list-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #222c3c;
+    font-size: 14px;
+  }
+  .list-row:last-child { border-bottom: none; }
+
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: #161d28;
+    border: 1px solid #2a364a;
+    border-radius: 18px;
+    padding: 20px;
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+  }
+
   .bottom-nav {
     position: fixed;
     bottom: 0;
@@ -136,44 +192,105 @@
     display: flex;
     justify-content: space-around;
     padding: 8px 0 12px 0;
-    z-index: 10;
+    z-index: 20;
   }
   .nav-item {
     font-size: 10px;
     color: #7b8a9e;
     text-align: center;
     font-weight: 600;
+    cursor: pointer;
+    flex: 1;
   }
-  .nav-item.active {
-    color: #3b82f6;
-  }
-  .nav-icon {
-    font-size: 18px;
-    display: block;
-    margin-bottom: 2px;
-  }
+  .nav-item.active { color: #3b82f6; }
+  .nav-icon { font-size: 19px; display: block; margin-bottom: 2px; }
 </style>
 </head>
 <body>
 
 <div class="container">
   <div class="header">
-    <span class="header-title">Hadya sotib olish</span>
+    <span class="header-title" id="pageTitle">Hadya sotib olish</span>
     <div class="header-right">
-      <span class="pill">🎒 0</span>
-      <span class="pill stars">⭐ 3000 +</span>
+      <span class="pill" onclick="switchTab('bag', 'Mening sumkam')">🎒 <span id="bagCount">0</span></span>
+      <span class="pill stars" onclick="addFreeStars()">⭐ <span id="starBalance">3000</span> +</span>
     </div>
   </div>
 
-  <div class="grid" id="giftGrid"></div>
+  <!-- 1. DO'KON -->
+  <div id="page-shop" class="page active">
+    <div class="grid" id="giftGrid"></div>
+  </div>
+
+  <!-- 2. MARKET -->
+  <div id="page-market" class="page">
+    <div class="box-panel">
+      <h3 style="margin-top:0">💎 Noyob NFT Market</h3>
+      <p style="color:#94a3b8; font-size:13px; margin-bottom:0">Kolleksion va noyob raqamli NFT sovg‘alar.</p>
+    </div>
+    <div class="grid" id="marketGrid"></div>
+  </div>
+
+  <!-- 3. REYTING -->
+  <div id="page-rating" class="page">
+    <div class="box-panel">
+      <h3 style="margin-top:0">🏆 Top foydalanuvchilar</h3>
+      <div class="list-row"><span>1. 🥇 Azizbek</span><span style="color:#f5b041">⭐ 48,500</span></div>
+      <div class="list-row"><span>2. 🥈 Sardor_07</span><span style="color:#f5b041">⭐ 39,200</span></div>
+      <div class="list-row"><span>3. 🥉 Malika_UZ</span><span style="color:#f5b041">⭐ 31,800</span></div>
+      <div class="list-row"><span>4. Jasur</span><span style="color:#f5b041">⭐ 24,100</span></div>
+      <div class="list-row"><span>5. Siz</span><span style="color:#f5b041" id="myRatingStars">⭐ 3,000</span></div>
+    </div>
+  </div>
+
+  <!-- 4. DO'ST -->
+  <div id="page-friends" class="page">
+    <div class="box-panel" style="text-align:center">
+      <div style="font-size:48px; margin-bottom:8px">👥</div>
+      <h3 style="margin:0 0 8px 0">Do‘stlarni taklif qiling</h3>
+      <p style="color:#94a3b8; font-size:13px">Har bir taklif qilingan do‘stingiz uchun <b>+100 ⭐</b> bonus oling!</p>
+      <button class="btn" onclick="copyRef()">🔗 Havolani nusxalash</button>
+    </div>
+  </div>
+
+  <!-- 5. O'YINLAR -->
+  <div id="page-games" class="page">
+    <div class="box-panel" style="text-align:center">
+      <div style="font-size:48px; margin-bottom:8px">🎰</div>
+      <h3 style="margin:0 0 8px 0">Omadli baraban</h3>
+      <p style="color:#94a3b8; font-size:13px">100 ⭐ tikib, 500 ⭐ gacha yutib oling!</p>
+      <button class="btn" onclick="playSpin()">🎲 Aylantirish (100 ⭐)</button>
+      <p id="gameResult" style="margin-top:12px; font-weight:700; color:#22c55e"></p>
+    </div>
+  </div>
+
+  <!-- 6. SUMKA -->
+  <div id="page-bag" class="page">
+    <div class="box-panel">
+      <h3 style="margin-top:0">🎒 Mening NFT hadyalarim</h3>
+      <div id="myBagList" style="color:#94a3b8; font-size:13px">Hozircha hadyalar yo‘q. Do‘kondan xarid qiling!</div>
+    </div>
+  </div>
 </div>
 
+<!-- SOTIB OLISH OYNASI -->
+<div class="modal-bg" id="buyModal">
+  <div class="modal">
+    <div id="modalIcon" style="width:90px; height:90px; margin:0 auto 12px auto;"></div>
+    <h3 id="modalName" style="margin:0 0 6px 0">NFT Sovg'a</h3>
+    <p id="modalPriceText" style="color:#f5b041; font-weight:700; margin:0 0 16px 0">⭐ 500</p>
+    <button class="btn" id="confirmBuyBtn">Sotib olish</button>
+    <button class="btn" style="background:#263144; margin-top:8px" onclick="closeModal()">Bekor qilish</button>
+  </div>
+</div>
+
+<!-- PASTKI MENYU -->
 <div class="bottom-nav">
-  <div class="nav-item active"><span class="nav-icon">🛍️</span>Do'kon</div>
-  <div class="nav-item"><span class="nav-icon">🏷️</span>Market</div>
-  <div class="nav-item"><span class="nav-icon">🏆</span>Reyting</div>
-  <div class="nav-item"><span class="nav-icon">👥</span>Do'st</div>
-  <div class="nav-item"><span class="nav-icon">🎮</span>O'yinlar</div>
+  <div class="nav-item active" id="nav-shop" onclick="switchTab('shop', 'Hadya sotib olish')"><span class="nav-icon">🛍️</span>Do'kon</div>
+  <div class="nav-item" id="nav-market" onclick="switchTab('market', 'NFT Market')"><span class="nav-icon">🏷️</span>Market</div>
+  <div class="nav-item" id="nav-rating" onclick="switchTab('rating', 'Reyting')"><span class="nav-icon">🏆</span>Reyting</div>
+  <div class="nav-item" id="nav-friends" onclick="switchTab('friends', 'Do\'stlar')"><span class="nav-icon">👥</span>Do'st</div>
+  <div class="nav-item" id="nav-games" onclick="switchTab('games', 'O\'yinlar')"><span class="nav-icon">🎮</span>O'yinlar</div>
 </div>
 
 <script>
@@ -185,78 +302,12 @@
     tg.setBackgroundColor('#0f141c');
   }
 
-  // Har bir sovg'a uchun 100% ishlaydigan 3D Fluent PNG manzili (Microsoft/GitHub CDN)
-  const base3D = "https://githubusercontent.com";
+  let balance = 3000;
+  let myBag = [];
+  let selectedGift = null;
 
-  const giftsData = [
-    { name: "Plush Pepe", price: "801", bg: "#234d20", img: `${base3D}/Animals/Frog.png` },
-    { name: "Durov's Cap", price: "702", bg: "#213a5c", img: `${base3D}/Objects/Billed%20Cap.png` },
-    { name: "Jason Mask", price: "667+", bg: "#6b3818", img: `${base3D}/Activities/Performing%20Arts.png` },
-    { name: "Astral Shard", price: "640+", bg: "#462359", img: `${base3D}/Activities/Crystal%20Ball.png` },
-    { name: "Precious Peach", price: "621", bg: "#87361d", img: `${base3D}/Food/Peach.png` },
-    { name: "Scared Cat", price: "590+", bg: "#3b2c59", img: `${base3D}/Smilies/Weary%20Cat.png` },
-    { name: "Swiss Watch", price: "560+", bg: "#1a4340", img: `${base3D}/Travel%20and%20places/Watch.png` },
-    { name: "Vintage Cigar", price: "540+", bg: "#4a271d", img: `${base3D}/Objects/Cigarette.png` },
-    { name: "Signet Ring", price: "520+", bg: "#5c491d", img: `${base3D}/Objects/Ring.png` },
-    { name: "Electric Skull", price: "510+", bg: "#2e3159", img: `${base3D}/Smilies/Skull.png` },
-    { name: "Snoop Dog", price: "498+", bg: "#5c2c1d", img: `${base3D}/Animals/Dog%20Face.png` },
-    { name: "Heart Locket", price: "490+", bg: "#881d58", img: `${base3D}/Smilies/Sparkling%20Heart.png` },
-    { name: "Magic Potion", price: "484+", bg: "#174a3c", img: `${base3D}/Objects/Test%20Tube.png` },
-    { name: "Liberty Torch", price: "475+", bg: "#1c454a", img: `${base3D}/Travel%20and%20places/Statue%20of%20Liberty.png` },
-    { name: "Ion Gem", price: "470+", bg: "#1d385c", img: `${base3D}/Objects/Gem%20Stone.png` },
-    { name: "Genie Lamp", price: "465+", bg: "#7d441b", img: `${base3D}/Objects/Diya%20Lamp.png` },
-    { name: "Kissed Frog", price: "460+", bg: "#5c4c1d", img: `${base3D}/Objects/Crown.png` },
-    { name: "Ice Cream", price: "449+", bg: "#4a3267", img: `${base3D}/Food/Soft%20Ice%20Cream.png` },
-    { name: "Lol Pop", price: "449+", bg: "#751a33", img: `${base3D}/Food/Lollipop.png` },
-    { name: "Eternal Candle", price: "449+", bg: "#4d1d24", img: `${base3D}/Objects/Candle.png` },
-    { name: "Flamingo", price: "449+", bg: "#7d264c", img: `${base3D}/Animals/Flamingo.png` },
-    { name: "TG Backpack", price: "449+", bg: "#283747", img: `${base3D}/Objects/Backpack.png` },
-    { name: "Snake 2025", price: "449+", bg: "#1e4d2b", img: `${base3D}/Animals/Snake.png` },
-    { name: "Spring Cake", price: "449+", bg: "#781d38", img: `${base3D}/Food/Birthday%20Cake.png` },
-    { name: "Ramen Bowl", price: "440+", bg: "#8c3b19", img: `${base3D}/Food/Steaming%20Bowl.png` },
-    { name: "Sharp Tongue", price: "435+", bg: "#5e1920", img: `${base3D}/People/Tongue.png` },
-    { name: "Skull Flower", price: "425+", bg: "#6c2463", img: `${base3D}/Animals/Hibiscus.png` },
-    { name: "Flying Broom", price: "405+", bg: "#4a3267", img: `${base3D}/Objects/Broom.png` },
-    { name: "Eternal Rose", price: "399+", bg: "#6e1e2a", img: `${base3D}/Animals/Rose.png` },
-    { name: "Toy Bear", price: "390+", bg: "#7e5128", img: `${base3D}/Activities/Teddy%20Bear.png` },
-    { name: "Diamond Ring", price: "385+", bg: "#1e435c", img: `${base3D}/Objects/Ring.png` },
-    { name: "Love Potion", price: "380+", bg: "#781d48", img: `${base3D}/Smilies/Heart%20with%20Arrow.png` },
-    { name: "Crystal Ball", price: "375+", bg: "#3b2359", img: `${base3D}/Activities/Crystal%20Ball.png` },
-    { name: "Perfume Bottle", price: "370+", bg: "#59234e", img: `${base3D}/Objects/Lotion%20Bottle.png` },
-    { name: "Mini Oscar", price: "365+", bg: "#6e5219", img: `${base3D}/Activities/Trophy.png` },
-    { name: "Top Hat", price: "360+", bg: "#283040", img: `${base3D}/Activities/Top%20Hat.png` },
-    { name: "Witch Hat", price: "355+", bg: "#382254", img: `${base3D}/People/Woman%20Mage.png` },
-    { name: "Evil Eye", price: "350+", bg: "#1a3c63", img: `${base3D}/Activities/Nazar%20Amulet.png` },
-    { name: "Spiced Wine", price: "345+", bg: "#5e1b29", img: `${base3D}/Food/Wine%20Glass.png` },
-    { name: "Jelly Bunny", price: "340+", bg: "#75264b", img: `${base3D}/Animals/Rabbit%20Face.png` },
-    { name: "Bunny Muffin", price: "335+", bg: "#6e3b28", img: `${base3D}/Food/Cupcake.png` },
-    { name: "Berry Box", price: "330+", bg: "#6b1d35", img: `${base3D}/Food/Strawberry.png` },
-    { name: "Spy Agaric", price: "325+", bg: "#5c241d", img: `${base3D}/Animals/Mushroom.png` },
-    { name: "Hex Pot", price: "320+", bg: "#254a36", img: `${base3D}/Objects/Alembic.png` },
-    { name: "Voodoo Doll", price: "315+", bg: "#4a3525", img: `${base3D}/Activities/Nesting%20Dolls.png` },
-    { name: "Mad Pumpkin", price: "310+", bg: "#7d3b14", img: `${base3D}/Activities/Jack-O-Lantern.png` },
-    { name: "Party Sparkler", price: "305+", bg: "#263b59", img: `${base3D}/Activities/Sparkler.png` },
-    { name: "Star Notepad", price: "300+", bg: "#59481b", img: `${base3D}/Objects/Notebook.png` },
-    { name: "Sakura Flower", price: "295+", bg: "#7d2d4e", img: `${base3D}/Animals/Cherry%20Blossom.png` },
-    { name: "Desk Calendar", price: "290+", bg: "#264059", img: `${base3D}/Objects/Spiral%20Calendar.png` }
-  ];
-
-  const grid = document.getElementById("giftGrid");
-
-  giftsData.forEach(item => {
-    grid.innerHTML += `
-      <div class="card">
-        <div class="badge">qayta sotuv</div>
-        <div class="gift-box" style="background:${item.bg}">
-          <img src="${item.img}" alt="${item.name}">
-        </div>
-        <div class="title">${item.name}</div>
-        <div class="price">⭐ ${item.price}</div>
-      </div>
-    `;
-  });
-</script>
-
-</body>
-</html>
-
+  // 3D Vektor SVG rasmlar bazasi (tashqi internetsiz 100% ishlaydi)
+  const svgArt = {
+    pepe: `<svg viewBox="0 0 100 100"><defs><radialGradient id="g1" cx="35%" cy="30%"><stop offset="0%" stop-color="#86efac"/><stop offset="100%" stop-color="#15803d"/></radialGradient></defs><ellipse cx="50" cy="58" rx="36" ry="26" fill="url(#g1)"/><circle cx="34" cy="34" r="14" fill="url(#g1)"/><circle cx="66" cy="34" r="14" fill="url(#g1)"/><circle cx="34" cy="34" r="7" fill="#fff"/><circle cx="66" cy="34" r="7" fill="#fff"/><circle cx="35" cy="34" r="3.5" fill="#111"/><circle cx="65" cy="34" r="3.5" fill="#111"/><path d="M28 64 Q50 76 72 64" stroke="#991b1b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+    cap: `<svg viewBox="0 0 100 100"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs><path d="M22 58 C22 30 78 30 78 58 Z" fill="url(#g2)"/><path d="M48 56 L88 64 C84 72 52 70 46 62 Z" fill="#1e40af"/><circle cx="50" cy="32" r="4" fill="#93c5fd"/></svg>`,
+ 
