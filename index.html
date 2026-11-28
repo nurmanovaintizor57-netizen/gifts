@@ -49,3 +49,40 @@ body{background:#0f0f15;color:#fff;padding-bottom:90px}
   <div id="s-adm" class="sec"><div class="box"><h3 style="margin-bottom:8px">⚙️ Admin</h3><input type="number" id="ast" class="inp" placeholder="Stars miqdori"><button class="btn" style="width:100%;margin-bottom:12px" onclick="admS()">Stars qo'shish</button><input type="text" id="anm" class="inp" placeholder="NFT nomi"><input type="text" id="aem" class="inp" placeholder="Emoji"><input type="number" id="apr" class="inp" placeholder="Narxi"><button class="btn2" style="background:#10b981" onclick="admN()">Qo'shish</button></div></div>
 </div>
 <div class="nav"><div class="ni act" onclick="go('shop',this)"><span>🏪</span>Do'kon</div><div class="ni" onclick="go('pvp',this)"><span>⚔️</span>PvP</div><div class="ni" onclick="go('game',this)"><span>🎮</span>O'yin</div><div class="ni" onclick="go('mkt',this)"><span>💎</span>Market</div><div class="ni" onclick="go('prof',this)"><span>🎒</span>Profil</div><div class="ni" onclick="go('adm',this)"><span>⚙️</span>Admin</div></div>
+<script>
+let st=300,pt=125,inv=[],sh=[{n:"Plush Pepe",e:"🐸",p:100},{n:"Durov Cap",e:"🧢",p:150},{n:"Rose",e:"🌹",p:80},{n:"Crystal",e:"🔮",p:120}],mk=[{n:"Star #12",e:"🌟",p:90,s:"@ali"},{n:"Diamond #4",e:"💠",p:140,s:"@bek"},{n:"Crown #88",e:"👑",p:210,s:"@king"}],pv=[{u:"Akmal_01",b:50,e:"⚔️"},{u:"Sardor_TON",b:100,e:"🔥"},{u:"Jasur_Pro",b:30,e:"⚡"}];
+function msg(t,er){let e=document.getElementById('tst');e.innerText=t;e.style.background=er?'#ef4444':'#22c55e';e.style.color=er?'#fff':'#052e16';e.style.display='block';setTimeout(()=>e.style.display='none',2000);}
+function go(id,el){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('act'));document.querySelectorAll('.ni').forEach(x=>x.classList.remove('act'));document.getElementById('s-'+id).classList.add('act');el.classList.add('act');}
+function up(){
+  document.getElementById('sc').innerText=st;document.getElementById('psc').innerText=st;document.getElementById('ic').innerText=inv.length;document.getElementById('ps').innerText=pt;
+  document.getElementById('g-shop').innerHTML=sh.map((x,i)=>`<div class="crd"><div style="font-size:36px">${x.e}</div><b>${x.n}</b><div style="font-size:12px;color:#facc15;margin:4px 0">${x.p} ⭐</div><button class="btn2" onclick="bSh(${i})">Olish</button></div>`).join('');
+  document.getElementById('g-mkt').innerHTML=mk.map((x,i)=>`<div class="crd"><div style="font-size:36px">${x.e}</div><b>${x.n}</b><small style="color:#94a3b8">${x.s}</small><div style="font-size:12px;color:#facc15;margin:4px 0">${x.p} ⭐</div><button class="btn" style="padding:6px" onclick="bMk(${i})">Xarid</button></div>`).join('');
+  document.getElementById('g-inv').innerHTML=inv.length?inv.map((x,i)=>`<div class="crd"><div style="font-size:36px">${x.e}</div><b>${x.n} Lv.${x.lv}</b><div style="font-size:12px;color:#facc15;margin:4px 0">${x.v} ⭐</div><button class="btn" style="padding:5px;font-size:11px;margin-bottom:4px" onclick="upg(${i})">⬆️ Up (30⭐)</button><button class="btn2" style="padding:5px;font-size:11px" onclick="sl(${i})">Sotish (+${Math.floor(x.v*.8)}⭐)</button></div>`).join(''):'<p style="color:#94a3b8;grid-column:span 2;text-align:center">Bo\'sh</p>';
+  document.getElementById('l-pvp').innerHTML=pv.map((r,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;background:#232332;padding:10px;border-radius:12px;margin-top:8px"><div><b>${r.e} ${r.u}</b><div style="font-size:12px;color:#facc15">${r.b} ⭐</div></div><button class="btn" style="padding:7px 14px" onclick="jPv(${i})">Jang</button></div>`).join('');
+}
+function buyPot(){if(st<50)return msg("Stars kam!",1);st-=50;pt--;inv.push({n:"Magic Potion",e:"🧪",lv:1,v:50});msg("Olindi!");up();}
+function bSh(i){if(st<sh[i].p)return msg("Stars kam!",1);st-=sh[i].p;inv.push({n:sh[i].n,e:sh[i].e,lv:1,v:sh[i].p});msg("Olindi!");up();}
+function bMk(i){if(st<mk[i].p)return msg("Stars kam!",1);st-=mk[i].p;inv.push({n:mk[i].n,e:mk[i].e,lv:1,v:mk[i].p});mk.splice(i,1);msg("Xarid qilindi!");up();}
+function upg(i){if(st<30)return msg("30 ⭐ kerak!",1);st-=30;inv[i].lv++;inv[i].v+=45;msg("Lv."+inv[i].lv);up();}
+function sl(i){let p=Math.floor(inv[i].v*.8);st+=p;inv.splice(i,1);msg("+"+p+" ⭐");up();}
+function addPvp(){if(st<40)return msg("40 ⭐ kerak!",1);pv.unshift({u:"Siz (Bot)",b:40,e:"⚡"});msg("Xona ochildi!");up();}
+function jPv(i){
+  let r=pv[i];if(st<r.b)return msg("Stars kam!",1);st-=r.b;up();
+  let ar=document.getElementById('arena'),an=document.getElementById('p-anim'),tx=document.getElementById('p-txt');
+  ar.style.display='block';tx.innerText=r.u+" bilan jang...";let c=0;
+  let iv=setInterval(()=>{c++;an.innerText=c%2?"⚔️":"💥";if(c>5){clearInterval(iv);if(Math.random()>.45){st+=r.b*2;an.innerText="🏆";tx.innerText="G'alaba! +"+(r.b*2)+" ⭐";msg("G'alaba!");}else{an.innerText="💀";tx.innerText="Yutqazdingiz!";msg("Yutqazdingiz!",1);}pv.splice(i,1);pv.push({u:"User_"+Math.floor(Math.random()*99),b:50,e:"🔥"});up();}},250);
+}
+let cr=0,cm=1,ci=null,cb=0;
+function playCrash(){
+  let b=document.getElementById('cr-b'),v=document.getElementById('cr-v');
+  if(!cr){if(st<30)return msg("30 ⭐ kerak!",1);st-=30;up();cr=1;cm=1;cb=+(1.1+Math.random()*2.5).toFixed(2);v.style.color="#22c55e";ci=setInterval(()=>{cm=+(cm+.08).toFixed(2);v.innerText=cm.toFixed(2)+"x";b.innerText="Olish ("+Math.floor(30*cm)+" ⭐)";if(cm>=cb){clearInterval(ci);cr=0;v.innerText="💥 "+cm.toFixed(2)+"x";v.style.color="#ef4444";b.innerText="Boshlash (30 ⭐)";msg("Portladi!",1);}},200);}
+  else{clearInterval(ci);cr=0;let w=Math.floor(30*cm);st+=w;up();b.innerText="Boshlash (30 ⭐)";msg("+"+w+" ⭐ yutdingiz!");}
+}
+function playSpin(){if(st<20)return msg("20 ⭐ kerak!",1);st-=20;let ic=["🍒","💎","7️⃣","🎁"],a=ic[Math.floor(Math.random()*4)],b=ic[Math.floor(Math.random()*4)],c=ic[Math.floor(Math.random()*4)];document.getElementById('sp-r').innerText=`${a} ${b} ${c}`;if(a===b&&b===c){st+=120;msg("JACKPOT +120⭐");}else if(a===b||b===c||a===c){st+=35;msg("+35 ⭐");}else msg("Omad kelmadi!",1);up();}
+function playDice(){if(st<30)return msg("30 ⭐ kerak!",1);st-=30;let d=Math.floor(Math.random()*6)+1;if(d>=4){st+=60;msg("🎲 "+d+"! +60 ⭐");}else msg("🎲 "+d+". Yutqazdingiz!",1);up();}
+function admS(){let v=+document.getElementById('ast').value;if(v>0){st+=v;msg("+"+v+" ⭐");up();}}
+function admN(){let n=document.getElementById('anm').value,e=document.getElementById('aem').value||"🎁",p=+document.getElementById('apr').value;if(n&&p>0){sh.push({n,e,p});msg("Qo'shildi!");up();}}
+up();
+</script>
+</body>
+</html>
