@@ -3,186 +3,190 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Upg Gifts</title>
+<title>Kolleksion Hadyalar</title>
 <script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#0d0c14;color:#fff;padding-bottom:95px;user-select:none}
-.hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#13111f;position:sticky;top:0;z-index:50;border-bottom:1px solid #232038}
-.pill{background:#1c192e;border:1px solid #2e294a;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer}
-.cnt{padding:14px;max-width:500px;margin:0 auto}
+body{background:#111722;color:#fff;padding-bottom:95px;user-select:none}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#17212b;position:sticky;top:0;z-index:50;border-bottom:1px solid #232e3c}
+.pill{background:#232e3c;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer}
+.sub-tabs{display:flex;gap:8px;padding:8px 4px 12px}
+.stab{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;color:#8e9ba8;cursor:pointer}
+.stab.act{background:#242f3d;color:#fff}
+.cnt{padding:8px 10px;max-width:500px;margin:0 auto}
 .sec{display:none}.sec.act{display:block}
-.banner{background:linear-gradient(135deg,#331c52,#16291e);border:1px solid #452e66;border-radius:20px;padding:16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
-.btn-p{background:linear-gradient(90deg,#d946ef,#8b5cf6);color:#fff;border:none;padding:10px 16px;border-radius:14px;font-weight:700;font-size:13px;cursor:pointer}
-.grd{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:linear-gradient(180deg,#1c182e,#141221);border:1px solid #2b2647;border-radius:18px;padding:12px;text-align:center;position:relative;display:flex;flex-direction:column;justify-content:space-between}
-.nft-img{width:92px;height:92px;object-fit:contain;margin:16px auto 8px;border-radius:14px}
-.tag{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.1);padding:3px 8px;border-radius:10px;font-size:10px;color:#cbd5e1}
-.disc{position:absolute;top:10px;left:10px;background:#ef4444;padding:3px 7px;border-radius:8px;font-size:10px;font-weight:700}
-.star-btn{background:#25213d;border:1px solid #3a3461;color:#facc15;padding:7px 14px;border-radius:14px;font-weight:700;font-size:13px;margin-top:8px;cursor:pointer}
-.box{background:#171526;border:1px solid #282540;border-radius:20px;padding:16px;margin-bottom:14px}
-.hist{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
-.hist span{background:#221f36;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:700;color:#60a5fa}
-.stage{background:#12101f;border-radius:16px;padding:18px;text-align:center;margin-bottom:10px;border:1px solid #2c274d}
-.bet-row{display:flex;gap:6px;margin:10px 0}
-.chip{flex:1;background:#221f36;border:1px solid #322e4f;color:#fff;padding:8px 0;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer}
-.road{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#1e2233;padding:12px 8px;border-radius:16px;margin:10px 0}
-.lane{background:#282d42;border-radius:12px;padding:12px 4px;text-align:center;cursor:pointer;border:1px dashed #475569}
+.grd3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gcard{background:#1c242f;border-radius:14px;padding:10px 6px;text-align:center;position:relative;overflow:hidden;border:1px solid #263140;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.ribbon{position:absolute;top:12px;right:-26px;background:#22a055;color:#fff;font-size:9px;font-weight:700;padding:2px 26px;transform:rotate(45deg);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.gimg{width:74px;height:74px;object-fit:contain;margin:8px 0 6px}
+.pbtn{background:#2b3645;color:#facc15;border:none;padding:5px 10px;border-radius:14px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:3px}
+.pbtn:active{transform:scale(.95)}
+.box{background:#1c242f;border:1px solid #263140;border-radius:18px;padding:14px;margin-bottom:12px}
+.btn-p{background:#3390ec;color:#fff;border:none;padding:10px 16px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer}
+.stage{background:#141b24;border-radius:14px;padding:16px;text-align:center;margin:10px 0}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#141b24;padding:12px 8px;border-radius:14px;margin:10px 0}
+.lane{background:#242f3d;border-radius:10px;padding:10px 4px;text-align:center;cursor:pointer;border:1px dashed #3e4c5e}
 .lane.ok{background:#14532d;border-color:#22c55e}
-.wheel{width:170px;height:170px;border-radius:50%;border:16px solid #fb7185;margin:12px auto;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;text-align:center;background:#151324;transition:transform 1.2s ease}
-.top3{display:flex;align-items:flex-end;gap:8px;margin:12px 0}
-.pod{flex:1;background:#1a172b;border:1px solid #2d284a;border-radius:16px;padding:12px 4px;text-align:center}
-.r-row{display:flex;justify-content:space-between;background:#171526;padding:12px;border-radius:14px;margin-bottom:8px;border:1px solid #25223b}
-.tst{position:fixed;top:68px;left:50%;transform:translateX(-50%);background:#22c55e;color:#052e16;padding:9px 18px;border-radius:14px;font-weight:700;font-size:13px;z-index:999;display:none}
-.nav{position:fixed;bottom:10px;left:10px;right:10px;max-width:480px;margin:0 auto;background:#161424;border-radius:24px;display:flex;padding:6px;border:1px solid #2f2b4a;z-index:100}
-.ni{flex:1;display:flex;flex-direction:column;align-items:center;color:#94a3b8;font-size:11px;font-weight:600;cursor:pointer;padding:6px 0;border-radius:16px}
+.wheel{width:160px;height:160px;border-radius:50%;border:14px solid #3390ec;margin:12px auto;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;text-align:center;background:#141b24;transition:transform 1.2s ease}
+.tst{position:fixed;top:65px;left:50%;transform:translateX(-50%);background:#22a055;color:#fff;padding:8px 16px;border-radius:12px;font-weight:700;font-size:13px;z-index:999;display:none}
+.nav{position:fixed;bottom:10px;left:10px;right:10px;max-width:480px;margin:0 auto;background:#17212b;border-radius:22px;display:flex;padding:6px;border:1px solid #263140;z-index:100}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;color:#8e9ba8;font-size:11px;font-weight:600;cursor:pointer;padding:5px 0;border-radius:14px}
 .ni span{font-size:18px;margin-bottom:2px}
-.ni.act{background:rgba(99,102,241,.25);color:#60a5fa}
-.fab{position:fixed;bottom:82px;right:16px;background:linear-gradient(135deg,#6366f1,#8b5cf6);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;z-index:90}
+.ni.act{background:rgba(51,144,236,.2);color:#52a8ff}
 </style>
 </head>
 <body>
 <div class="hdr">
-  <div style="font-weight:800;font-size:17px" id="un">🎁 Upg Gifts</div>
+  <div style="font-weight:700;font-size:17px">Hadya sotib olish</div>
   <div style="display:flex;gap:8px">
     <div class="pill" onclick="go('inv')">🎒 <span id="ic">0</span></div>
-    <div class="pill" onclick="addS()">⭐ <span id="sc">1500</span> +</div>
+    <div class="pill" onclick="addS()">⭐ <span id="sc">3000</span> +</div>
   </div>
 </div>
 <div id="tst" class="tst"></div>
-<div class="fab" onclick="go('inv')">🎁</div>
-<div class="cnt">
+  <div class="cnt">
   <div id="s-shop" class="sec act">
-    <div class="banner">
-      <div>
-        <div style="color:#facc15;font-size:12px;font-weight:700;margin-bottom:4px">⭐ Telegram Original NFT</div>
-        <div style="font-size:17px;font-weight:800;margin-bottom:10px">Plush Pepe #1</div>
-        <button class="btn-p" onclick="buy('Plush Pepe','plushpepe-1',450)">Xarid (450 ⭐)</button>
-      </div>
-      <img src="https://fragment.com" style="width:76px;height:76px;border-radius:16px">
+    <div class="sub-tabs">
+      <div class="stab" onclick="filterT('all',this)">Barcha hadyalar (30)</div>
+      <div class="stab act" onclick="filterT('resale',this)">Kolleksion hadyalar</div>
     </div>
-    <h3 style="margin-bottom:4px">Rasmiy Do‘kon Katalogi</h3>
-    <p style="font-size:12px;color:#94a3b8;margin-bottom:12px">Haqiqiy Telegram NFT sovg‘alar kolleksiyasi</p>
-    <div class="grd" id="g-shop"></div>
+    <div class="grd3" id="g-shop"></div>
   </div>
+
   <div id="s-mkt" class="sec">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>💎 NFT Market</h3><button class="btn-p" style="padding:7px 14px" onclick="go('inv')">+ Sotish</button></div>
-    <div class="grd" id="g-mkt"></div>
+    <h3 style="margin:6px 4px 10px;font-size:16px">💎 Qayta sotuv (Market)</h3>
+    <div class="grd3" id="g-mkt"></div>
   </div>
+
   <div id="s-rank" class="sec">
-    <div class="box"><h4>🏆 Reyting</h4><p style="font-size:12px;color:#94a3b8">Eng yaxshi kolleksionerlar jadvali</p></div>
-    <div class="top3">
-      <div class="pod">🥈<br><b>Дима</b><br><small style="color:#94a3b8">2853.5M</small></div>
-      <div class="pod" style="padding-top:20px;border-color:#facc15">🥇<br><b>топ</b><br><small style="color:#facc15">4290.4M</small></div>
-      <div class="pod">🥉<br><b>Alisher</b><br><small style="color:#94a3b8">1922.4M</small></div>
+    <div class="box">
+      <h4>🏆 Top Kolleksionerlar</h4>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;background:#141b24;padding:10px;border-radius:10px"><span>🥇 топ</span><b>4,290.4M ⭐</b></div>
+        <div style="display:flex;justify-content:space-between;background:#141b24;padding:10px;border-radius:10px"><span>🥈 Дима</span><b>2,853.5M ⭐</b></div>
+        <div style="display:flex;justify-content:space-between;background:#141b24;padding:10px;border-radius:10px"><span>🥉 Alisher</span><b>1,922.4M ⭐</b></div>
+        <div style="display:flex;justify-content:space-between;background:#141b24;padding:10px;border-radius:10px"><span>4. @uzseller_new</span><b>1,612.4M ⭐</b></div>
+      </div>
     </div>
-    <div class="r-row"><span>4. @uzseller_new</span><b>1612.4M</b></div>
-    <div class="r-row"><span>5. Rahmatullayev</span><b>263.1M</b></div>
   </div>
+
   <div id="s-fr" class="sec">
     <div class="box" style="text-align:center">
       <div style="font-size:44px">👥</div>
       <h3 style="margin:6px 0">Do‘stlarni taklif qiling</h3>
-      <p style="font-size:13px;color:#94a3b8;margin-bottom:12px">Har bir do‘stingiz uchun <b>+200 ⭐</b> bonus oling!</p>
-      <button class="btn-p" style="width:100%" onclick="invFr()">Havolani nusxalash (+200 ⭐)</button>
+      <p style="font-size:13px;color:#8e9ba8;margin-bottom:12px">Har bir do‘stingiz uchun <b>+300 ⭐</b> bonus oling!</p>
+      <button class="btn-p" style="width:100%" onclick="invFr()">Havolani nusxalash (+300 ⭐)</button>
     </div>
   </div>
+
   <div id="s-game" class="sec">
     <div class="box">
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>🚀 Rocket</b><small style="color:#facc15">Crash o‘yini</small></div>
-      <div class="hist" id="r-hist"><span>2.09x</span><span>3.27x</span><span>1.31x</span><span>6.02x</span></div>
+      <div style="display:flex;justify-content:space-between"><b>🚀 Rocket</b><small style="color:#facc15">Crash</small></div>
       <div class="stage">
-        <div id="r-mult" style="font-size:32px;font-weight:800">1.00x</div>
-        <div id="r-st" style="font-size:12px;color:#94a3b8;margin-bottom:8px">Uchishga tayyor</div>
-        <div id="r-ico" style="font-size:48px">🚀</div>
-      </div>
-      <div class="bet-row">
-        <button class="chip" onclick="setB(10)">10 ⭐</button>
-        <button class="chip" onclick="setB(50)">50 ⭐</button>
-        <button class="chip" onclick="setB(100)">100 ⭐</button>
-        <button class="chip" onclick="setB(200)">200 ⭐</button>
+        <div id="r-mult" style="font-size:30px;font-weight:800">1.00x</div>
+        <div id="r-st" style="font-size:12px;color:#8e9ba8;margin-bottom:6px">Uchishga tayyor</div>
+        <div id="r-ico" style="font-size:44px">🚀</div>
       </div>
       <button class="btn-p" style="width:100%" id="r-btn" onclick="rocket()">Stavka qo‘yish (50 ⭐)</button>
     </div>
     <div class="box">
-      <div style="display:flex;justify-content:space-between"><b>🐮 Korovka Road</b><small style="color:#34d399">Yo‘ldan o‘ting</small></div>
+      <b>🐮 Korovka Road</b>
       <div class="road">
-        <div style="display:flex;align-items:center;justify-content:center;font-size:30px">🐮</div>
+        <div style="display:flex;align-items:center;justify-content:center;font-size:28px">🐮</div>
         <div class="lane" onclick="cow(1,1.31)">⭐<br><b>x1.31</b></div>
         <div class="lane" onclick="cow(2,1.83)">⭐<br><b>x1.83</b></div>
         <div class="lane" onclick="cow(3,2.54)">⭐<br><b>x2.54</b></div>
       </div>
-      <button class="btn-p" style="width:100%;background:#10b981" onclick="cCow()">Yutuqni olish (<span id="cw">0</span> ⭐)</button>
+      <button class="btn-p" style="width:100%;background:#22a055" onclick="cCow()">Yutuqni olish (<span id="cw">0</span> ⭐)</button>
     </div>
     <div class="box" style="text-align:center">
       <b>🎯 PvP Ruletka</b>
       <div class="wheel" id="pw"><span id="pt">Raqib<br>kutilmoqda...</span></div>
-      <button class="btn-p" style="width:100%" onclick="pvp()">PvP Jang boshlash (50 ⭐)</button>
+      <button class="btn-p" style="width:100%" onclick="pvp()">PvP Jang (50 ⭐)</button>
     </div>
   </div>
+
   <div id="s-inv" class="sec">
-    <h3 style="margin-bottom:12px">🎒 Mening NFT Sovg‘alarim</h3>
-    <div class="grd" id="g-inv"></div>
+    <h3 style="margin:6px 4px 10px;font-size:16px">🎒 Mening Kolleksiyam</h3>
+    <div class="grd3" id="g-inv"></div>
   </div>
 </div>
+
 <div class="nav">
   <div class="ni act" onclick="go('shop',this)"><span>🛍️</span>Do‘kon</div>
   <div class="ni" onclick="go('mkt',this)"><span>🏷️</span>Market</div>
   <div class="ni" onclick="go('rank',this)"><span>🏆</span>Reyting</div>
   <div class="ni" onclick="go('fr',this)"><span>👥</span>Do‘st</div>
   <div class="ni" onclick="go('game',this)"><span>🎮</span>O‘yinlar</div>
-                                            </div>
-  <script>
-if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();let u=Telegram.WebApp.initDataUnsafe?.user;if(u)document.getElementById('un').innerText="🎁 "+u.first_name;}
-let st=1500,bt=50,iv=[];
-const img=k=>`https://fragment.com{k}.medium.jpg`;
-let sh=[
-  {n:"Plush Pepe",k:"plushpepe-1",p:450,s:"2 / 25"},
-  {n:"Durov's Cap",k:"durovscap-1",p:400,s:"5 / 50"},
-  {n:"Precious Peach",k:"preciouspeach-1",p:350,s:"8 / 60"},
-  {n:"Astral Shard",k:"astralshard-1",p:320,s:"11 / 80"},
-  {n:"Loot Bag",k:"lootbag-1",p:300,s:"15 / 100"},
-  {n:"Magic Potion",k:"magicpotion-1",p:280,s:"19 / 125"},
-  {n:"Scared Cat",k:"scaredcat-1",p:260,s:"24 / 150"},
-  {n:"Vintage Cigar",k:"vintagecigar-1",p:240,s:"30 / 180"},
-  {n:"Swiss Watch",k:"swisswatch-1",p:220,s:"35 / 200"},
-  {n:"Signet Ring",k:"signetring-1",p:210,s:"42 / 220"},
-  {n:"Electric Skull",k:"electricskull-1",p:195,s:"48 / 250"},
-  {n:"Kissed Frog",k:"kissedfrog-1",p:185,s:"55 / 280"},
-  {n:"Ion Gem",k:"iongem-1",p:175,s:"60 / 300"},
-  {n:"Genie Lamp",k:"genielamp-1",p:165,s:"72 / 320"},
-  {n:"Heart Locket",k:"heartlocket-1",p:150,s:"7 / 44"},
-  {n:"Eternal Rose",k:"eternalrose-1",p:130,s:"95 / 400"},
-  {n:"Toy Bear",k:"toybear-1",p:110,s:"120 / 500"},
-  {n:"Flying Broom",k:"flyingbroom-1",p:95,s:"89 / 350"}
+</div>
+
+<script>
+let st=3000,iv=[];
+const fImg=s=>`https://fragment.com{s}.webp`;
+const eImg=c=>`https://jsdelivr.net{c}/3D/${c.toLowerCase().replace(/ /g,'_')}_3d.png`;
+
+let gifts=[
+  {n:"Plush Pepe",s:"plushpepe-15",c:"Frog",p:890},
+  {n:"Durov's Cap",s:"durovscap-12",c:"Billed cap",p:780},
+  {n:"Precious Peach",s:"preciouspeach-10",c:"Peach",p:690},
+  {n:"Jason Mask",s:"madpumpkin-10",c:"Jack-o-lantern",p:667},
+  {n:"Astral Shard",s:"astralshard-14",c:"Crystal ball",p:640},
+  {n:"Scared Cat",s:"scaredcat-10",c:"Weary cat",p:590},
+  {n:"Swiss Watch",s:"swisswatch-10",c:"Watch",p:560},
+  {n:"Vintage Cigar",s:"vintagecigar-10",c:"Cigarette",p:540},
+  {n:"Signet Ring",s:"signetring-10",c:"Ring",p:520},
+  {n:"Electric Skull",s:"electricskull-10",c:"Skull",p:510},
+  {n:"Snoop Dog",s:"snoopdogg-10",c:"Dog face",p:498},
+  {n:"Heart Locket",s:"heartlocket-10",c:"Sparkling heart",p:490},
+  {n:"Magic Potion",s:"hexpot-10",c:"Alembic",p:484},
+  {n:"Liberty Torch",s:"libertytorch-10",c:"Statue of Liberty",p:475},
+  {n:"Ion Gem",s:"iongem-10",c:"Gem stone",p:470},
+  {n:"Genie Lamp",s:"genielamp-10",c:"Diya lamp",p:465},
+  {n:"Kissed Frog",s:"kissedfrog-10",c:"Crown",p:460},
+  {n:"Ice Cream",s:"icecream-10",c:"Soft ice cream",p:449},
+  {n:"Lol Pop",s:"lolpop-10",c:"Lollipop",p:449},
+  {n:"Eternal Candle",s:"eternalcandle-10",c:"Candle",p:449},
+  {n:"Flamingo",s:"berrybox-10",c:"Flamingo",p:449},
+  {n:"TG Backpack",s:"lootbag-10",c:"Backpack",p:449},
+  {n:"Snake 2025",s:"lunar_snake-10",c:"Snake",p:449},
+  {n:"Spring Cake",s:"homemadecake-10",c:"Birthday cake",p:449},
+  {n:"Ramen Bowl",s:"spicedwine-10",c:"Steaming bowl",p:440},
+  {n:"Sharp Tongue",s:"sharptongue-10",c:"Tongue",p:435},
+  {n:"Skull Flower",s:"skullflower-10",c:"Hibiscus",p:425},
+  {n:"Flying Broom",s:"flyingbroom-10",c:"Broom",p:405},
+  {n:"Eternal Rose",s:"eternalrose-10",c:"Rose",p:399},
+  {n:"Toy Bear",s:"toybear-10",c:"Teddy bear",p:390}
 ];
-let mk=[
-  {n:"Plush Pepe #7",k:"plushpepe-7",p:380,d:"-15%"},
-  {n:"Durov Cap #3",k:"durovscap-3",p:310,d:"-25%"},
-  {n:"Flying Broom #81",k:"flyingbroom-81",p:65,d:"-80%"},
-  {n:"Astral Shard #19",k:"astralshard-19",p:240,d:"-30%"},
-  {n:"Swiss Watch #12",k:"swisswatch-12",p:170,d:"-40%"},
-  {n:"Heart Locket #4",k:"heartlocket-4",p:115,d:"-50%"}
-];
-function msg(t,er){let e=document.getElementById('tst');e.innerText=t;e.style.background=er?'#ef4444':'#22c55e';e.style.color=er?'#fff':'#052e16';e.style.display='block';setTimeout(()=>e.style.display='none',2000);}
+
+function msg(t,er){let e=document.getElementById('tst');e.innerText=t;e.style.background=er?'#ef4444':'#22a055';e.style.display='block';setTimeout(()=>e.style.display='none',2000);}
 function go(id,el){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('act'));document.getElementById('s-'+id).classList.add('act');if(el){document.querySelectorAll('.ni').forEach(x=>x.classList.remove('act'));el.classList.add('act');}}
-function addS(){st+=500;msg("+500 ⭐ qo'shildi!");up();}
-function setB(v){bt=v;document.getElementById('r-btn').innerText="Stavka qo‘yish ("+v+" ⭐)";msg("Stavka: "+v+" ⭐");}
+function filterT(t,el){document.querySelectorAll('.stab').forEach(x=>x.classList.remove('act'));el.classList.add('act');up();}
+function addS(){st+=1000;msg("+1000 ⭐ qo'shildi!");up();}
+
+function cardHTML(x,btnTxt,fn){
+  return `<div class="gcard">
+    <div class="ribbon">qayta sotuv</div>
+    <img class="gimg" src="${fImg(x.s)}" loading="lazy" onerror="this.onerror=null;this.src='${eImg(x.c)}'">
+    <button class="pbtn" onclick="${fn}">⭐ ${btnTxt}</button>
+  </div>`;
+}
+
 function up(){
   document.getElementById('sc').innerText=st;document.getElementById('ic').innerText=iv.length;
-  document.getElementById('g-shop').innerHTML=sh.map(x=>`<div class="card"><span class="tag">${x.s}</span><img class="nft-img" src="${img(x.k)}" onerror="this.src='https://nft.fragment.com/gift/easteregg-1.medium.jpg'"><b>${x.n}</b><button class="star-btn" onclick="buy('${x.n}','${x.k}',${x.p})">⭐ ${x.p}</button></div>`).join('');
-  document.getElementById('g-mkt').innerHTML=mk.map((x,i)=>`<div class="card"><span class="disc">${x.d}</span><img class="nft-img" src="${img(x.k)}" onerror="this.src='https://nft.fragment.com/gift/easteregg-1.medium.jpg'"><b>${x.n}</b><button class="star-btn" onclick="bMk(${i})">⭐ ${x.p}</button></div>`).join('');
-  document.getElementById('g-inv').innerHTML=iv.length?iv.map((x,i)=>`<div class="card"><img class="nft-img" src="${img(x.k)}"><b>${x.n}</b><button class="star-btn" onclick="sIv(${i})">Sotish (+${Math.floor(x.p*.8)} ⭐)</button></div>`).join(''):'<p style="color:#94a3b8;grid-column:span 2;text-align:center">Hali sovg‘alar yo‘q</p>';
+  document.getElementById('g-shop').innerHTML=gifts.map((x,i)=>cardHTML(x,x.p+"+",`buy(${i})`)).join('');
+  document.getElementById('g-mkt').innerHTML=gifts.slice().reverse().map((x,i)=>cardHTML(x,Math.floor(x.p*.9),`buy(${gifts.length-1-i})`)).join('');
+  document.getElementById('g-inv').innerHTML=iv.length?iv.map((x,i)=>cardHTML(x,"Sotish "+Math.floor(x.p*.8),`sell(${i})`)).join(''):'<p style="color:#8e9ba8;grid-column:span 3;text-align:center;padding:20px">Kolleksiya bo‘sh</p>';
 }
-function buy(n,k,p){if(st<p)return msg("Stars kam!",1);st-=p;iv.push({n,k,p});msg(n+" sotib olindi!");up();}
-function bMk(i){let x=mk[i];if(st<x.p)return msg("Stars kam!",1);st-=x.p;iv.push(x);mk.splice(i,1);msg(x.n+" olindi!");up();}
-function sIv(i){let w=Math.floor(iv[i].p*.8);st+=w;iv.splice(i,1);msg("+"+w+" ⭐ sotildi!");up();}
-function invFr(){st+=200;msg("Havola nusxalandi! +200 ⭐");up();}
+
+function buy(i){let x=gifts[i];if(st<x.p)return msg("Stars yetarli emas!",1);st-=x.p;iv.push(x);msg(x.n+" sotib olindi!");up();}
+function sell(i){let w=Math.floor(iv[i].p*.8);st+=w;iv.splice(i,1);msg("+"+w+" ⭐ sotildi!");up();}
+function invFr(){st+=300;msg("Havola nusxalandi! +300 ⭐");up();}
+
 let rr=0,rm=1,ri=null,rb=0;
 function rocket(){
   let b=document.getElementById('r-btn'),m=document.getElementById('r-mult'),s=document.getElementById('r-st'),ic=document.getElementById('r-ico');
-  if(!rr){if(st<bt)return msg("Stars kam!",1);st-=bt;up();rr=1;rm=1;rb=+(1.15+Math.random()*2.5).toFixed(2);s.innerText="Raketa uchmoqda...";ic.innerText="🚀";m.style.color="#fff";ri=setInterval(()=>{rm=+(rm+.08).toFixed(2);m.innerText=rm.toFixed(2)+"x";b.innerText="Olish ("+Math.floor(bt*rm)+" ⭐)";b.style.background="#10b981";if(rm>=rb){clearInterval(ri);rr=0;ic.innerText="💥";m.style.color="#ef4444";s.innerText="Portladi!";b.innerText="Stavka qo‘yish ("+bt+" ⭐)";b.style.background="";document.getElementById('r-hist').insertAdjacentHTML('afterbegin',`<span>${rm.toFixed(2)}x</span>`);msg("Portladi!",1);}},180);}
-  else{clearInterval(ri);rr=0;let w=Math.floor(bt*rm);st+=w;up();s.innerText="+"+w+" ⭐ yutdingiz!";b.innerText="Stavka qo‘yish ("+bt+" ⭐)";b.style.background="";document.getElementById('r-hist').insertAdjacentHTML('afterbegin',`<span>${rm.toFixed(2)}x</span>`);msg("+"+w+" ⭐ yutdingiz!");}
+  if(!rr){if(st<50)return msg("50 ⭐ kerak!",1);st-=50;up();rr=1;rm=1;rb=+(1.15+Math.random()*2.5).toFixed(2);s.innerText="Raketa uchmoqda...";ic.innerText="🚀";m.style.color="#fff";ri=setInterval(()=>{rm=+(rm+.08).toFixed(2);m.innerText=rm.toFixed(2)+"x";b.innerText="Olish ("+Math.floor(50*rm)+" ⭐)";b.style.background="#22a055";if(rm>=rb){clearInterval(ri);rr=0;ic.innerText="💥";m.style.color="#ef4444";s.innerText="Portladi!";b.innerText="Stavka qo‘yish (50 ⭐)";b.style.background="";msg("Portladi!",1);}},180);}
+  else{clearInterval(ri);rr=0;let w=Math.floor(50*rm);st+=w;up();s.innerText="+"+w+" ⭐ yutdingiz!";b.innerText="Stavka qo‘yish (50 ⭐)";b.style.background="";msg("+"+w+" ⭐ yutdingiz!");}
 }
 let cs=0,cp=0;
 function cow(s,m){
@@ -202,5 +206,3 @@ up();
 </body>
 </html>
 
-
-  
