@@ -3,326 +3,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Upgrade GIFTS</title>
+<title>Upg Gifts</title>
 <script src="https://telegram.org"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#0d0c14;color:#fff;padding-bottom:95px;user-select:none}
-.hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(13,12,20,.95);position:sticky;top:0;z-index:50;border-bottom:1px solid #1f1d2e}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px}
-.logo-ico{background:linear-gradient(135deg,#ec4899,#8b5cf6);padding:6px;border-radius:10px;font-size:16px}
-.hdr-r{display:flex;align-items:center;gap:8px}
-.pill{background:#1b1929;border:1px solid #2c2942;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
-.plus{background:#3b82f6;color:#fff;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#13111f;position:sticky;top:0;z-index:50;border-bottom:1px solid #232038}
+.pill{background:#1c192e;border:1px solid #2e294a;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer}
 .cnt{padding:14px;max-width:500px;margin:0 auto}
-.sec{display:none}.sec.act{display:block;animation:fade .2s}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-.banner{background:linear-gradient(135deg,#2e1a47,#16241b);border:1px solid #3c2a56;border-radius:20px;padding:18px;margin-bottom:18px;position:relative;overflow:hidden}
+.sec{display:none}.sec.act{display:block}
+.banner{background:linear-gradient(135deg,#331c52,#16291e);border:1px solid #452e66;border-radius:20px;padding:18px;margin-bottom:18px}
 .btn-p{background:linear-gradient(90deg,#d946ef,#8b5cf6);color:#fff;border:none;padding:10px 18px;border-radius:14px;font-weight:700;font-size:13px;cursor:pointer}
-.btn-p:active{transform:scale(.96)}
 .grd{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:linear-gradient(180deg,#1d1930,#141221);border:1px solid #2b2645;border-radius:18px;padding:14px;text-align:center;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.card{background:#181529;border:1px solid #2b2647;border-radius:18px;padding:14px;text-align:center;position:relative;display:flex;flex-direction:column;justify-content:space-between}
 .tag{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.1);padding:3px 8px;border-radius:10px;font-size:11px;color:#cbd5e1}
 .disc{position:absolute;top:10px;left:10px;background:#ef4444;padding:3px 7px;border-radius:8px;font-size:11px;font-weight:700}
-.star-btn{background:#26223d;border:1px solid #38325c;color:#facc15;padding:7px 14px;border-radius:14px;font-weight:700;font-size:13px;margin-top:8px;cursor:pointer}
-.game-box{background:#171526;border:1px solid #282540;border-radius:20px;padding:16px;margin-bottom:14px}
-.hist{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.star-btn{background:#25213d;border:1px solid #3a3461;color:#facc15;padding:7px 14px;border-radius:14px;font-weight:700;font-size:13px;margin-top:8px;cursor:pointer}
+.box{background:#171526;border:1px solid #282540;border-radius:20px;padding:16px;margin-bottom:14px}
+.hist{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
 .hist span{background:#221f36;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:700;color:#60a5fa}
-.r-stage{background:radial-gradient(circle at center,#27224a,#12101f);border-radius:18px;padding:22px 12px;text-align:center;margin-bottom:12px;border:1px solid #2f2a52}
+.stage{background:#12101f;border-radius:16px;padding:18px;text-align:center;margin-bottom:10px;border:1px solid #2c274d}
 .bet-row{display:flex;gap:6px;margin:10px 0}
-.bet-chip{flex:1;background:#221f36;border:1px solid #322e4f;color:#fff;padding:8px 0;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer}
-.road{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#1e2233;padding:14px 10px;border-radius:16px;margin:12px 0;border:1px solid #2e344d}
+.chip{flex:1;background:#221f36;border:1px solid #322e4f;color:#fff;padding:8px 0;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#1e2233;padding:12px 8px;border-radius:16px;margin:10px 0}
 .lane{background:#282d42;border-radius:12px;padding:12px 4px;text-align:center;cursor:pointer;border:1px dashed #475569}
 .lane.ok{background:#14532d;border-color:#22c55e}
-.wheel{width:190px;height:190px;border-radius:50%;border:18px solid #fb7185;margin:14px auto;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;text-align:center;background:#151324;box-shadow:0 0 25px rgba(251,113,133,.3);transition:transform 1.5s cubic-bezier(.17,.67,.12,.99)}
-.top3{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:14px 0}
-.podium{flex:1;background:#1a172b;border:1px solid #2d284a;border-radius:16px;padding:12px 6px;text-align:center}
-.rank-row{display:flex;justify-content:space-between;align-items:center;background:#171526;padding:12px;border-radius:14px;margin-bottom:8px;border:1px solid #25223b}
+.wheel{width:170px;height:170px;border-radius:50%;border:16px solid #fb7185;margin:12px auto;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;text-align:center;background:#151324;transition:transform 1.2s ease}
+.top3{display:flex;align-items:flex-end;gap:8px;margin:12px 0}
+.pod{flex:1;background:#1a172b;border:1px solid #2d284a;border-radius:16px;padding:12px 4px;text-align:center}
+.r-row{display:flex;justify-content:space-between;background:#171526;padding:12px;border-radius:14px;margin-bottom:8px;border:1px solid #25223b}
 .tst{position:fixed;top:68px;left:50%;transform:translateX(-50%);background:#22c55e;color:#052e16;padding:9px 18px;border-radius:14px;font-weight:700;font-size:13px;z-index:999;display:none}
-.nav{position:fixed;bottom:10px;left:10px;right:10px;max-width:480px;margin:0 auto;background:rgba(22,20,36,.95);backdrop-filter:blur(10px);border-radius:24px;display:flex;padding:6px;border:1px solid #2f2b4a;z-index:100}
+.nav{position:fixed;bottom:10px;left:10px;right:10px;max-width:480px;margin:0 auto;background:#161424;border-radius:24px;display:flex;padding:6px;border:1px solid #2f2b4a;z-index:100}
 .ni{flex:1;display:flex;flex-direction:column;align-items:center;color:#94a3b8;font-size:11px;font-weight:600;cursor:pointer;padding:6px 0;border-radius:16px}
 .ni span{font-size:18px;margin-bottom:2px}
-.ni.act{background:rgba(99,102,241,.22);color:#60a5fa}
-.fab{position:fixed;bottom:82px;right:16px;background:linear-gradient(135deg,#6366f1,#8b5cf6);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 6px 20px rgba(99,102,241,.5);cursor:pointer;z-index:90}
+.ni.act{background:rgba(99,102,241,.25);color:#60a5fa}
+.fab{position:fixed;bottom:82px;right:16px;background:linear-gradient(135deg,#6366f1,#8b5cf6);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;z-index:90}
 </style>
 </head>
 <body>
 <div class="hdr">
-  <div class="logo"><div class="logo-ico">🎁</div>Upg Gifts</div>
-  <div class="hdr-r">
+  <div style="font-weight:800;font-size:17px">🎁 Upg Gifts</div>
+  <div style="display:flex;gap:8px">
     <div class="pill" onclick="go('inv')">🎒 <span id="ic">0</span></div>
-    <div class="pill">⭐ <span id="sc">500</span> <span class="plus" onclick="addStars()">+</span></div>
+    <div class="pill" onclick="addS()">⭐ <span id="sc">1000</span> +</div>
   </div>
 </div>
 <div id="tst" class="tst"></div>
 <div class="fab" onclick="go('inv')">🎁</div>
-  <div class="cnt">
-  <!-- 1. DO'KON -->
+<div class="cnt">
   <div id="s-shop" class="sec act">
     <div class="banner">
-      <div style="color:#facc15;font-size:13px;font-weight:700;margin-bottom:6px">⭐ 70 000 Stars Eksklyuziv</div>
-      <div style="font-size:18px;font-weight:800;margin-bottom:12px">Algorithm Cup Kolleksiyasi</div>
-      <button class="btn-p" onclick="buyItem('Algorithm Cup','🏆',150)">Xarid qilish (150 ⭐)</button>
+      <div style="color:#facc15;font-size:13px;font-weight:700;margin-bottom:4px">⭐ 70 000 Stars Eksklyuziv</div>
+      <div style="font-size:18px;font-weight:800;margin-bottom:10px">Algorithm Cup Kolleksiyasi</div>
+      <button class="btn-p" onclick="buy('Algorithm Cup','🏆',150)">Xarid qilish (150 ⭐)</button>
     </div>
-    <h3 style="margin-bottom:4px">Rasmiy Do‘kon Katalogi</h3>
-    <p style="font-size:12px;color:#94a3b8;margin-bottom:14px">Tiraj cheklangan, sotib oling va profilga taqing</p>
+    <h3 style="margin-bottom:4px">Rasmiy Do‘kon Katalogi (20 NFT)</h3>
+    <p style="font-size:12px;color:#94a3b8;margin-bottom:12px">Tiraj cheklangan, sotib oling va profilga taqing</p>
     <div class="grd" id="g-shop"></div>
   </div>
-
-  <!-- 2. MARKET -->
   <div id="s-mkt" class="sec">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3>💎 NFT Market</h3>
-      <button class="btn-p" style="padding:7px 14px" onclick="go('inv')">+ Sotish</button>
-    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>💎 NFT Market</h3><button class="btn-p" style="padding:7px 14px" onclick="go('inv')">+ Sotish</button></div>
     <div class="grd" id="g-mkt"></div>
   </div>
-
-  <!-- 3. REYTING -->
   <div id="s-rank" class="sec">
-    <div class="game-box" style="display:flex;gap:12px;align-items:center">
-      <div style="font-size:32px">🏆</div>
-      <div><h4>Reyting</h4><p style="font-size:12px;color:#94a3b8">Eng yaxshi kolleksionerlar jadvali</p></div>
-    </div>
+    <div class="box"><h4>🏆 Reyting</h4><p style="font-size:12px;color:#94a3b8">Eng yaxshi kolleksionerlar jadvali</p></div>
     <div class="top3">
-      <div class="podium"><div style="font-size:24px">🥈</div><b>Дима</b><div style="font-size:11px;color:#94a3b8;margin-top:4px">2853.5M</div></div>
-      <div class="podium" style="padding-top:22px;border-color:#facc15"><div style="font-size:28px">🥇</div><b>топ</b><div style="font-size:11px;color:#facc15;margin-top:4px">4290.4M</div></div>
-      <div class="podium"><div style="font-size:24px">🥉</div><b>Alisher</b><div style="font-size:11px;color:#94a3b8;margin-top:4px">1922.4M</div></div>
+      <div class="pod">🥈<br><b>Дима</b><br><small style="color:#94a3b8">2853.5M</small></div>
+      <div class="pod" style="padding-top:20px;border-color:#facc15">🥇<br><b>топ</b><br><small style="color:#facc15">4290.4M</small></div>
+      <div class="pod">🥉<br><b>Alisher</b><br><small style="color:#94a3b8">1922.4M</small></div>
     </div>
-    <div class="rank-row"><div><b>4. @uzseller_new</b><div style="font-size:11px;color:#94a3b8">745 ⭐</div></div><b>1612.4M</b></div>
-    <div class="rank-row"><div><b>5. Rahmatullayev</b><div style="font-size:11px;color:#94a3b8">@rahmatullayev_org</div></div><b>263.1M</b></div>
+    <div class="r-row"><span>4. @uzseller_new</span><b>1612.4M</b></div>
+    <div class="r-row"><span>5. Rahmatullayev</span><b>263.1M</b></div>
   </div>
-
-  <!-- 4. DO'STLAR -->
   <div id="s-fr" class="sec">
-    <div class="game-box" style="text-align:center">
-      <div style="font-size:48px;margin-bottom:8px">👥</div>
-      <h3>Do‘stlarni taklif qiling</h3>
-      <p style="font-size:13px;color:#94a3b8;margin:8px 0 14px">Har bir taklif qilingan do‘stingiz uchun <b>+100 ⭐</b> bonus oling!</p>
-      <button class="btn-p" style="width:100%" onclick="inviteFr()">Havolani nusxalash (+100 ⭐)</button>
+    <div class="box" style="text-align:center">
+      <div style="font-size:44px">👥</div>
+      <h3 style="margin:6px 0">Do‘stlarni taklif qiling</h3>
+      <p style="font-size:13px;color:#94a3b8;margin-bottom:12px">Har bir do‘stingiz uchun <b>+200 ⭐</b> bonus oling!</p>
+      <button class="btn-p" style="width:100%" onclick="invFr()">Havolani nusxalash (+200 ⭐)</button>
     </div>
   </div>
-
-  <!-- 5. O'YINLAR (Rocket, Korovka Road, PvP) -->
   <div id="s-game" class="sec">
-    <!-- ROCKET -->
-    <div class="game-box">
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>🚀 Rocket</b><span style="color:#facc15;font-size:12px">Crash o‘yini</span></div>
-      <div class="hist" id="r-hist"><span>2.09x</span><span>3.27x</span><span>1.31x</span><span>2.18x</span><span>6.02x</span></div>
-      <div class="r-stage">
-        <div id="r-mult" style="font-size:34px;font-weight:800">1.00x</div>
-        <div id="r-st" style="font-size:12px;color:#94a3b8;margin-bottom:10px">Uchishga tayyor</div>
-        <div id="r-ico" style="font-size:54px;transition:.2s">🚀</div>
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>🚀 Rocket</b><small style="color:#facc15">Crash o‘yini</small></div>
+      <div class="hist" id="r-hist"><span>2.09x</span><span>3.27x</span><span>1.31x</span><span>6.02x</span></div>
+      <div class="stage">
+        <div id="r-mult" style="font-size:32px;font-weight:800">1.00x</div>
+        <div id="r-st" style="font-size:12px;color:#94a3b8;margin-bottom:8px">Uchishga tayyor</div>
+        <div id="r-ico" style="font-size:48px">🚀</div>
       </div>
       <div class="bet-row">
-        <button class="bet-chip" onclick="setBet(10)">10 ⭐</button>
-        <button class="bet-chip" onclick="setBet(50)">50 ⭐</button>
-        <button class="bet-chip" onclick="setBet(100)">100 ⭐</button>
-        <button class="bet-chip" onclick="setBet(200)">200 ⭐</button>
+        <button class="chip" onclick="setB(10)">10 ⭐</button>
+        <button class="chip" onclick="setB(50)">50 ⭐</button>
+        <button class="chip" onclick="setB(100)">100 ⭐</button>
+        <button class="chip" onclick="setB(200)">200 ⭐</button>
       </div>
-      <button class="btn-p" style="width:100%" id="r-btn" onclick="playRocket()">Stavka qo‘yish (<span id="b-val">50</span> ⭐)</button>
+      <button class="btn-p" style="width:100%" id="r-btn" onclick="rocket()">Stavka qo‘yish (50 ⭐)</button>
     </div>
-
-    <!-- KOROVKA ROAD -->
-    <div class="game-box">
-      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>🐮 Korovka Road</b><span style="color:#34d399;font-size:12px">Yo‘ldan o‘ting</span></div>
+    <div class="box">
+      <div style="display:flex;justify-content:space-between"><b>🐮 Korovka Road</b><small style="color:#34d399">Yo‘ldan o‘ting</small></div>
       <div class="road">
-        <div style="display:flex;align-items:center;justify-content:center;font-size:32px" id="cow">🐮</div>
-        <div class="lane" onclick="stepCow(1,1.31)">⭐<br><b>x1.31</b></div>
-        <div class="lane" onclick="stepCow(2,1.83)">⭐<br><b>x1.83</b></div>
-        <div class="lane" onclick="stepCow(3,2.54)">⭐<br><b>x2.54</b></div>
+        <div style="display:flex;align-items:center;justify-content:center;font-size:30px">🐮</div>
+        <div class="lane" onclick="cow(1,1.31)">⭐<br><b>x1.31</b></div>
+        <div class="lane" onclick="cow(2,1.83)">⭐<br><b>x1.83</b></div>
+        <div class="lane" onclick="cow(3,2.54)">⭐<br><b>x2.54</b></div>
       </div>
-      <button class="btn-p" style="width:100%;background:#10b981" onclick="cashCow()">Yutuqni olish (<span id="cow-win">0</span> ⭐)</button>
+      <button class="btn-p" style="width:100%;background:#10b981" onclick="cCow()">Yutuqni olish (<span id="cw">0</span> ⭐)</button>
     </div>
-
-    <!-- PVP WHEEL -->
-    <div class="game-box" style="text-align:center">
+    <div class="box" style="text-align:center">
       <b>🎯 PvP Ruletka</b>
-      <div class="wheel" id="pvp-w"><span id="pvp-t">Raqib<br>kutilmoqda...</span></div>
-      <button class="btn-p" style="width:100%" onclick="playPvp()">PvP Jang boshlash (50 ⭐)</button>
+      <div class="wheel" id="pw"><span id="pt">Raqib<br>kutilmoqda...</span></div>
+      <button class="btn-p" style="width:100%" onclick="pvp()">PvP Jang boshlash (50 ⭐)</button>
     </div>
   </div>
-
-  <!-- INVENTAR -->
   <div id="s-inv" class="sec">
     <h3 style="margin-bottom:12px">🎒 Mening Sovg‘alarim</h3>
     <div class="grd" id="g-inv"></div>
   </div>
 </div>
-
 <div class="nav">
   <div class="ni act" onclick="go('shop',this)"><span>🛍️</span>Do‘kon</div>
   <div class="ni" onclick="go('mkt',this)"><span>🏷️</span>Market</div>
   <div class="ni" onclick="go('rank',this)"><span>🏆</span>Reyting</div>
   <div class="ni" onclick="go('fr',this)"><span>👥</span>Do‘st</div>
   <div class="ni" onclick="go('game',this)"><span>🎮</span>O‘yinlar</div>
-</div>
-
-<script>
-let stars=500,bet=50,inv=[];
-const shopData=[
-  {n:"Algorithm Cup",e:"🏆",p:150,s:"12 / 50"},
-  {n:"Resistance Dog",e:"🐶",p:200,s:"4 / 66"},
-  {n:"Flying Broom",e:"🧹",p:80,s:"89 / 350"},
-  {n:"Heart Locket",e:"💖",p:180,s:"7 / 44"}
-];
-const mktData=[
-  {n:"Flying Broom #149",e:"🧹",p:65,d:"-80%"},
-  {n:"Flying Broom #81",e:"🔮",p:90,d:"-97%"},
-  {n:"Flying Broom #2",e:"⚡",p:120,d:"-50%"},
-  {n:"Flying Broom #104",e:"🌈",p:110,d:"-70%"}
-];
-
-function msg(t,err){const e=document.getElementById('tst');e.innerText=t;e.style.background=err?'#ef4444':'#22c55e';e.style.color=err?'#fff':'#052e16';e.style.display='block';setTimeout(()=>e.style.display='none',2000);}
-function go(id,el){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('act'));document.getElementById('s-'+id).classList.add('act');if(el){document.querySelectorAll('.ni').forEach(x=>x.classList.remove('act'));el.classList.add('act');}}
-function addStars(){stars+=500;msg("+500 ⭐ qo'shildi!");render();}
-function setBet(v){bet=v;document.getElementById('b-val').innerText=v;msg("Stavka: "+v+" ⭐");}
-
-function render(){
-  document.getElementById('sc').innerText=stars;
-  document.getElementById('ic').innerText=inv.length;
-  document.getElementById('g-shop').innerHTML=shopData.map(x=>`<div class="card"><span class="tag">${x.s}</span><div style="font-size:48px;margin:14px 0">${x.e}</div><b>${x.n}</b><button class="star-btn" onclick="buyItem('${x.n}','${x.e}',${x.p})">⭐ ${x.p}</button></div>`).join('');
-  document.getElementById('g-mkt').innerHTML=mktData.map((x,i)=>`<div class="card"><span class="disc">${x.d}</span><div style="font-size:48px;margin:14px 0">${x.e}</div><b>${x.n}</b><button class="star-btn" onclick="buyMkt(${i})">⭐ ${x.p}</button></div>`).join('');
-  document.getElementById('g-inv').innerHTML=inv.length?inv.map((x,i)=>`<div class="card"><div style="font-size:44px;margin:10px 0">${x.e}</div><b>${x.n}</b><button class="star-btn" onclick="sellInv(${i})">Sotish (+${Math.floor(x.p*.8)} ⭐)</button></div>`).join(''):'<p style="color:#94a3b8;grid-column:span 2;text-align:center">Hali sovg‘alar yo‘q</p>';
-}
-
-function buyItem(n,e,p){if(stars<p)return msg("Stars yetarli emas!",1);stars-=p;inv.push({n,e,p});msg(n+" sotib olindi!");render();}
-function buyMkt(i){const x=mktData[i];if(stars<x.p)return msg("Stars yetarli emas!",1);stars-=x.p;inv.push(x);mktData.splice(i,1);msg(x.n+" xarid qilindi!");render();}
-function sellInv(i){const w=Math.floor(inv[i].p*.8);stars+=w;inv.splice(i,1);msg("+"+w+" ⭐ ga sotildi!");render();}
-function inviteFr(){stars+=100;msg("Havola nusxalandi! +100 ⭐ bonus");render();}
-
-// ROCKET
-let rRun=false,rM=1,rIv=null,rBoom=0;
-function playRocket(){
-  const btn=document.getElementById('r-btn'),mEl=document.getElementById('r-mult'),stEl=document.getElementById('r-st'),ico=document.getElementById('r-ico');
-  if(!rRun){
-    if(stars<bet)return msg("Stars yetarli emas!",1);
-    stars-=bet;render();rRun=true;rM=1;rBoom=+(1.15+Math.random()*2.6).toFixed(2);
-    stEl.innerText="Raketa uchmoqda...";ico.innerText="🚀";mEl.style.color="#fff";
-    rIv=setInterval(()=>{
-      rM=+(rM+.07).toFixed(2);mEl.innerText=rM.toFixed(2)+"x";
-      btn.innerText=`Olish (${Math.floor(bet*rM)} ⭐)`;btn.style.background="#10b981";
-      if(rM>=rBoom){
-        clearInterval(rIv);rRun=false;ico.innerText="💥";mEl.style.color="#ef4444";stEl.innerText="Portladi!";
-        btn.innerHTML=`Stavka qo‘yish (<span id="b-val">${bet}</span> ⭐)`;btn.style.background="";
-        document.getElementById('r-hist').insertAdjacentHTML('afterbegin',`<span>${rM.toFixed(2)}x</span>`);
-        msg("Raketa portladi!",1);
-      }
-    },180);
-  }else{
-    clearInterval(rIv);rRun=false;const win=Math.floor(bet*rM);stars+=win;render();
-    stEl.innerText=`+${win} ⭐ yutdingiz!`;btn.innerHTML=`Stavka qo‘yish (<span id="b-val">${bet}</span> ⭐)`;btn.style.background="";
-    document.getElementById('r-hist').insertAdjacentHTML('afterbegin',`<span>${rM.toFixed(2)}x</span>`);
-    msg(`🚀 +${win} ⭐ yutdingiz!`);
-  }
-}
-
-// KOROVKA ROAD
-let cowStep=0,cowPot=0;
-function stepCow(s,mult){
-  if(s!==cowStep+1)return msg("Ketma-ket qadam bosing!",1);
-  if(cowStep===0){if(stars<30)return msg("30 ⭐ kerak!",1);stars-=30;render();}
-  if(Math.random()<0.35){
-    cowStep=0;cowPot=0;document.getElementById('cow-win').innerText=0;
-    document.querySelectorAll('.lane').forEach(l=>l.classList.remove('ok'));
-    return msg("🚗 Mashina urib ketdi!",1);
-  }
-  cowStep=s;cowPot=Math.floor(30*mult);
-  document.getElementById('cow-win').innerText=cowPot;
+  </div>
   <script>
-let stars=500,bet=50,inv=[];
-const shopData=[
+let st=1000,bt=50,iv=[];
+let sh=[
+  {n:"Plush Pepe",e:"🐸",p:450,s:"2 / 25"},
+  {n:"Durov's Cap",e:"🧢",p:400,s:"5 / 50"},
+  {n:"Precious Peach",e:"🍑",p:350,s:"8 / 60"},
+  {n:"Astral Shard",e:"🔮",p:320,s:"11 / 80"},
+  {n:"Loot Bag",e:"💰",p:300,s:"15 / 100"},
+  {n:"Magic Potion",e:"🧪",p:280,s:"19 / 125"},
+  {n:"Scared Cat",e:"🐱",p:260,s:"24 / 150"},
+  {n:"Vintage Cigar",e:"🚬",p:240,s:"30 / 180"},
+  {n:"Swiss Watch",e:"⌚",p:220,s:"35 / 200"},
+  {n:"Signet Ring",e:"💍",p:210,s:"42 / 220"},
+  {n:"Electric Skull",e:"💀",p:195,s:"48 / 250"},
+  {n:"Kissed Frog",e:"🤴",p:185,s:"55 / 280"},
+  {n:"Ion Gem",e:"💎",p:175,s:"60 / 300"},
+  {n:"Genie Lamp",e:"🪔",p:165,s:"72 / 320"},
   {n:"Algorithm Cup",e:"🏆",p:150,s:"12 / 50"},
-  {n:"Resistance Dog",e:"🐶",p:200,s:"4 / 66"},
-  {n:"Flying Broom",e:"🧹",p:80,s:"89 / 350"},
-  {n:"Heart Locket",e:"💖",p:180,s:"7 / 44"},
-  {n:"Plush Pepe",e:"🐸",p:250,s:"2 / 25"},
-  {n:"Durov's Cap",e:"🧢",p:300,s:"1 / 10"}
+  {n:"Resistance Dog",e:"🐶",p:140,s:"4 / 66"},
+  {n:"Heart Locket",e:"💖",p:130,s:"7 / 44"},
+  {n:"Eternal Rose",e:"🌹",p:110,s:"95 / 400"},
+  {n:"Toy Bear",e:"🧸",p:95,s:"120 / 500"},
+  {n:"Flying Broom",e:"🧹",p:80,s:"89 / 350"}
 ];
-const mktData=[
+let mk=[
+  {n:"Plush Pepe #7",e:"🐸",p:380,d:"-15%"},
   {n:"Flying Broom #149",e:"🧹",p:65,d:"-80%"},
-  {n:"Flying Broom #81",e:"🔮",p:90,d:"-97%"},
-  {n:"Flying Broom #2",e:"⚡",p:120,d:"-50%"},
-  {n:"Flying Broom #104",e:"🌈",p:110,d:"-70%"}
+  {n:"Astral Shard #81",e:"🔮",p:250,d:"-25%"},
+  {n:"Swiss Watch #12",e:"⌚",p:170,d:"-30%"},
+  {n:"Electric Skull #19",e:"💀",p:140,d:"-40%"},
+  {n:"Heart Locket #4",e:"💖",p:105,d:"-50%"}
 ];
-
-function msg(t,err){const e=document.getElementById('tst');e.innerText=t;e.style.background=err?'#ef4444':'#22c55e';e.style.color=err?'#fff':'#052e16';e.style.display='block';setTimeout(()=>e.style.display='none',2000);}
+function msg(t,er){let e=document.getElementById('tst');e.innerText=t;e.style.background=er?'#ef4444':'#22c55e';e.style.color=er?'#fff':'#052e16';e.style.display='block';setTimeout(()=>e.style.display='none',2000);}
 function go(id,el){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('act'));document.getElementById('s-'+id).classList.add('act');if(el){document.querySelectorAll('.ni').forEach(x=>x.classList.remove('act'));el.classList.add('act');}}
-function addStars(){stars+=500;msg("+500 ⭐ qo'shildi!");render();}
-function setBet(v){bet=v;document.getElementById('b-val').innerText=v;msg("Stavka: "+v+" ⭐");}
-
-function render(){
-  document.getElementById('sc').innerText=stars;
-  document.getElementById('ic').innerText=inv.length;
-  document.getElementById('g-shop').innerHTML=shopData.map(x=>`<div class="card"><span class="tag">${x.s}</span><div style="font-size:48px;margin:14px 0">${x.e}</div><b>${x.n}</b><button class="star-btn" onclick="buyItem('${x.n}','${x.e}',${x.p})">⭐ ${x.p}</button></div>`).join('');
-  document.getElementById('g-mkt').innerHTML=mktData.map((x,i)=>`<div class="card"><span class="disc">${x.d}</span><div style="font-size:48px;margin:14px 0">${x.e}</div><b>${x.n}</b><button class="star-btn" onclick="buyMkt(${i})">⭐ ${x.p}</button></div>`).join('');
-  document.getElementById('g-inv').innerHTML=inv.length?inv.map((x,i)=>`<div class="card"><div style="font-size:44px;margin:10px 0">${x.e}</div><b>${x.n}</b><button class="star-btn" onclick="sellInv(${i})">Sotish (+${Math.floor(x.p*.8)} ⭐)</button></div>`).join(''):'<p style="color:#94a3b8;grid-column:span 2;text-align:center">Hali sovg‘alar yo‘q</p>';
+function addS(){st+=500;msg("+500 ⭐ qo'shildi!");up();}
+function setB(v){bt=v;document.getElementById('r-btn').innerText="Stavka qo‘yish ("+v+" ⭐)";msg("Stavka: "+v+" ⭐");}
+function up(){
+  document.getElementById('sc').innerText=st;document.getElementById('ic').innerText=iv.length;
+  document.getElementById('g-shop').innerHTML=sh.map(x=>`<div class="card"><span class="tag">${x.s}</span><div style="font-size:44px;margin:12px 0">${x.e}</div><b>${x.n}</b><button class="star-btn" onclick="buy('${x.n}','${x.e}',${x.p})">⭐ ${x.p}</button></div>`).join('');
+  document.getElementById('g-mkt').innerHTML=mk.map((x,i)=>`<div class="card"><span class="disc">${x.d}</span><div style="font-size:44px;margin:12px 0">${x.e}</div><b>${x.n}</b><button class="star-btn" onclick="bMk(${i})">⭐ ${x.p}</button></div>`).join('');
+  document.getElementById('g-inv').innerHTML=iv.length?iv.map((x,i)=>`<div class="card"><div style="font-size:40px;margin:10px 0">${x.e}</div><b>${x.n}</b><button class="star-btn" onclick="sIv(${i})">Sotish (+${Math.floor(x.p*.8)} ⭐)</button></div>`).join(''):'<p style="color:#94a3b8;grid-column:span 2;text-align:center">Hali sovg‘alar yo‘q</p>';
 }
-
-function buyItem(n,e,p){if(stars<p)return msg("Stars yetarli emas!",1);stars-=p;inv.push({n,e,p});msg(n+" sotib olindi!");render();}
-function buyMkt(i){const x=mktData[i];if(stars<x.p)return msg("Stars yetarli emas!",1);stars-=x.p;inv.push(x);mktData.splice(i,1);msg(x.n+" xarid qilindi!");render();}
-function sellInv(i){const w=Math.floor(inv[i].p*.8);stars+=w;inv.splice(i,1);msg("+"+w+" ⭐ ga sotildi!");render();}
-function inviteFr(){stars+=100;msg("Havola nusxalandi! +100 ⭐ bonus");render();}
-  let rRun=false,rM=1,rIv=null,rBoom=0;
-function playRocket(){
-  const btn=document.getElementById('r-btn'),mEl=document.getElementById('r-mult'),stEl=document.getElementById('r-st'),ico=document.getElementById('r-ico');
-  if(!rRun){
-    if(stars<bet)return msg("Stars yetarli emas!",1);
-    stars-=bet;render();rRun=true;rM=1;rBoom=+(1.15+Math.random()*2.6).toFixed(2);
-    stEl.innerText="Raketa uchmoqda...";ico.innerText="🚀";mEl.style.color="#fff";
-    rIv=setInterval(()=>{
-      rM=+(rM+.07).toFixed(2);mEl.innerText=rM.toFixed(2)+"x";
-      btn.innerText=`Olish (${Math.floor(bet*rM)} ⭐)`;btn.style.background="#10b981";
-      if(rM>=rBoom){
-        clearInterval(rIv);rRun=false;ico.innerText="💥";mEl.style.color="#ef4444";stEl.innerText="Portladi!";
-        btn.innerHTML=`Stavka qo‘yish (<span id="b-val">${bet}</span> ⭐)`;btn.style.background="";
-        document.getElementById('r-hist').insertAdjacentHTML('afterbegin',`<span>${rM.toFixed(2)}x</span>`);
-        msg("Raketa portladi!",1);
-      }
-    },180);
-  }else{
-    clearInterval(rIv);rRun=false;const win=Math.floor(bet*rM);stars+=win;render();
-    stEl.innerText=`+${win} ⭐ yutdingiz!`;btn.innerHTML=`Stavka qo‘yish (<span id="b-val">${bet}</span> ⭐)`;btn.style.background="";
-    document.getElementById('r-hist').insertAdjacentHTML('afterbegin',`<span>${rM.toFixed(2)}x</span>`);
-    msg(`🚀 +${win} ⭐ yutdingiz!`);
-  }
+function buy(n,e,p){if(st<p)return msg("Stars kam!",1);st-=p;iv.push({n,e,p});msg(n+" sotib olindi!");up();}
+function bMk(i){let x=mk[i];if(st<x.p)return msg("Stars kam!",1);st-=x.p;iv.push(x);mk.splice(i,1);msg(x.n+" olindi!");up();}
+function sIv(i){let w=Math.floor(iv[i].p*.8);st+=w;iv.splice(i,1);msg("+"+w+" ⭐ sotildi!");up();}
+function invFr(){st+=200;msg("Havola nusxalandi! +200 ⭐");up();}
+let rr=0,rm=1,ri=null,rb=0;
+function rocket(){
+  let b=document.getElementById('r-btn'),m=document.getElementById('r-mult'),s=document.getElementById('r-st'),ic=document.getElementById('r-ico');
+  if(!rr){if(st<bt)return msg("Stars kam!",1);st-=bt;up();rr=1;rm=1;rb=+(1.15+Math.random()*2.5).toFixed(2);s.innerText="Raketa uchmoqda...";ic.innerText="🚀";m.style.color="#fff";ri=setInterval(()=>{rm=+(rm+.08).toFixed(2);m.innerText=rm.toFixed(2)+"x";b.innerText="Olish ("+Math.floor(bt*rm)+" ⭐)";b.style.background="#10b981";if(rm>=rb){clearInterval(ri);rr=0;ic.innerText="💥";m.style.color="#ef4444";s.innerText="Portladi!";b.innerText="Stavka qo‘yish ("+bt+" ⭐)";b.style.background="";document.getElementById('r-hist').insertAdjacentHTML('afterbegin',`<span>${rm.toFixed(2)}x</span>`);msg("Portladi!",1);}},180);}
+  else{clearInterval(ri);rr=0;let w=Math.floor(bt*rm);st+=w;up();s.innerText="+"+w+" ⭐ yutdingiz!";b.innerText="Stavka qo‘yish ("+bt+" ⭐)";b.style.background="";document.getElementById('r-hist').insertAdjacentHTML('afterbegin',`<span>${rm.toFixed(2)}x</span>`);msg("+"+w+" ⭐ yutdingiz!");}
 }
-
-let cowStep=0,cowPot=0;
-function stepCow(s,mult){
-  if(s!==cowStep+1)return msg("Ketma-ket qadam bosing!",1);
-  if(cowStep===0){if(stars<30)return msg("30 ⭐ kerak!",1);stars-=30;render();}
-  if(Math.random()<0.35){
-    cowStep=0;cowPot=0;document.getElementById('cow-win').innerText=0;
-    document.querySelectorAll('.lane').forEach(l=>l.classList.remove('ok'));
-    return msg("🚗 Mashina urib ketdi!",1);
-  }
-  cowStep=s;cowPot=Math.floor(30*mult);
-  document.getElementById('cow-win').innerText=cowPot;
-  document.querySelectorAll('.lane')[s-1].classList.add('ok');
-  msg(`🐮 O‘tdi! Yutuq: ${cowPot} ⭐`);
+let cs=0,cp=0;
+function cow(s,m){
+  if(s!==cs+1)return msg("Ketma-ket bosing!",1);
+  if(cs===0){if(st<30)return msg("30 ⭐ kerak!",1);st-=30;up();}
+  if(Math.random()<.35){cs=0;cp=0;document.getElementById('cw').innerText=0;document.querySelectorAll('.lane').forEach(l=>l.classList.remove('ok'));return msg("🚗 Mashina urib ketdi!",1);}
+  cs=s;cp=Math.floor(30*m);document.getElementById('cw').innerText=cp;document.querySelectorAll('.lane')[s-1].classList.add('ok');msg("🐮 O‘tdi! "+cp+" ⭐");
 }
-function cashCow(){
-  if(cowPot<=0)return msg("Avval yo‘ldan o‘ting!",1);
-  stars+=cowPot;msg(`🎉 +${cowPot} ⭐ olindi!`);
-  cowStep=0;cowPot=0;document.getElementById('cow-win').innerText=0;
-  document.querySelectorAll('.lane').forEach(l=>l.classList.remove('ok'));render();
+function cCow(){if(cp<=0)return msg("Avval yo‘ldan o‘ting!",1);st+=cp;msg("+"+cp+" ⭐ olindi!");cs=0;cp=0;document.getElementById('cw').innerText=0;document.querySelectorAll('.lane').forEach(l=>l.classList.remove('ok'));up();}
+let dg=0;
+function pvp(){
+  if(st<50)return msg("50 ⭐ kerak!",1);st-=50;up();dg+=720+Math.floor(Math.random()*360);document.getElementById('pw').style.transform=`rotate(${dg}deg)`;document.getElementById('pt').innerHTML="Jang<br>ketmoqda...";
+  setTimeout(()=>{if(Math.random()>.48){st+=100;document.getElementById('pt').innerHTML="🏆 G‘alaba!<br>+100 ⭐";msg("🏆 +100 ⭐");}else{document.getElementById('pt').innerHTML="😢 Mag‘lubiyat<br>-50 ⭐";msg("Yutqazdingiz!",1);}up();},1200);
 }
-
-let deg=0;
-function playPvp(){
-  if(stars<50)return msg("50 ⭐ kerak!",1);
-  stars-=50;render();deg+=720+Math.floor(Math.random()*360);
-  document.getElementById('pvp-w').style.transform=`rotate(${deg}deg)`;
-  document.getElementById('pvp-t').innerHTML="Jang<br>ketmoqda...";
-  setTimeout(()=>{
-    if(Math.random()>0.48){stars+=100;document.getElementById('pvp-t').innerHTML="🏆 G‘alaba!<br>+100 ⭐";msg("🏆 PvP G‘alaba! +100 ⭐");}
-    else{document.getElementById('pvp-t').innerHTML="😢 Mag‘lubiyat<br>-50 ⭐";msg("Yutqazdingiz!",1);}
-    render();
-  },1500);
-}
-render();
+up();
 </script>
 </body>
 </html>
 
+  
