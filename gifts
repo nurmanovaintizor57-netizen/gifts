@@ -28,92 +28,27 @@ body{background:#0f0f15;color:#fff;padding-bottom:90px}
 </style>
 </head>
 <body>
-<div class="hdr">
-  <div style="font-weight:800;font-size:17px">🎁 Upgrade GIFTS</div>
-  <div style="display:flex;gap:8px">
-    <div class="bdg">🎒 <span id="ic">0</span></div>
-    <div class="bdg">⭐ <span id="sc">300</span></div>
-  </div>
-</div>
+<div class="hdr"><div style="font-weight:800;font-size:17px">🎁 Upgrade GIFTS</div><div style="display:flex;gap:8px"><div class="bdg">🎒 <span id="ic">0</span></div><div class="bdg">⭐ <span id="sc">300</span></div></div></div>
 <div id="tst" class="tst"></div>
 <div class="cnt">
   <div id="s-shop" class="sec act">
-    <div class="hero">
-      <div>
-        <div style="color:#c084fc;font-size:11px;font-weight:700">✨ CHEKLANGAN TIRAJ</div>
-        <div style="font-size:21px;font-weight:800;margin:4px 0">Magic Potion</div>
-        <div style="color:#94a3b8;font-size:13px;margin-bottom:12px"><span id="ps">125</span> / 125 dona</div>
-        <button class="btn" onclick="buyPot()">Sotib olish (50 ⭐)</button>
-      </div>
-      <div style="font-size:56px">🧪</div>
-    </div>
-    <div style="font-weight:700;margin-bottom:10px">🔥 Mashhur NFT Sovg'alar</div>
-    <div class="grd" id="g-shop"></div>
+    <div class="hero"><div><div style="color:#c084fc;font-size:11px;font-weight:700">✨ CHEKLANGAN TIRAJ</div><div style="font-size:21px;font-weight:800;margin:4px 0">Magic Potion</div><div style="color:#94a3b8;font-size:13px;margin-bottom:12px"><span id="ps">125</span> / 125 dona</div><button class="btn" onclick="buyPot()">Sotib olish (50 ⭐)</button></div><div style="font-size:56px">🧪</div></div>
+    <div style="font-weight:700;margin-bottom:10px">🔥 Mashhur NFT Sovg'alar</div><div class="grd" id="g-shop"></div>
   </div>
   <div id="s-pvp" class="sec">
-    <div id="arena" class="box" style="display:none;text-align:center;border-color:#8b5cf6">
-      <div style="font-size:12px;color:#c084fc;font-weight:700">⚔️ JONLI PVP JANG</div>
-      <div style="font-size:26px;margin:10px 0" id="p-anim">⚡</div>
-      <div id="p-txt" style="font-weight:700;font-size:14px">Jang ketmoqda...</div>
-    </div>
-    <div class="box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <div><h3>⚔️ PvP Arena</h3><p style="font-size:12px;color:#94a3b8">Raqibni tanlang (2x yutuq)</p></div>
-        <button class="btn" onclick="addPvp()">+ Xona (40⭐)</button>
-      </div>
-      <div id="l-pvp"></div>
-    </div>
+    <div id="arena" class="box" style="display:none;text-align:center;border-color:#8b5cf6"><div style="font-size:12px;color:#c084fc;font-weight:700">⚔️ JONLI PVP JANG</div><div style="font-size:26px;margin:10px 0" id="p-anim">⚡</div><div id="p-txt" style="font-weight:700;font-size:14px">Jang ketmoqda...</div></div>
+    <div class="box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div><h3>⚔️ PvP Arena</h3><p style="font-size:12px;color:#94a3b8">2x yutuq</p></div><button class="btn" onclick="addPvp()">+ Xona (40⭐)</button></div><div id="l-pvp"></div></div>
   </div>
   <div id="s-game" class="sec">
-    <div class="box">
-      <h3>🚀 Raketa (Crash)</h3>
-      <div id="cr-v" style="font-size:30px;font-weight:800;text-align:center;padding:12px;background:#111118;border-radius:12px;margin:8px 0;color:#22c55e">1.00x</div>
-      <button class="btn" style="width:100%" id="cr-b" onclick="playCrash()">Boshlash (30 ⭐)</button>
-    </div>
-    <div class="box">
-      <h3>🎰 Omad Barabani</h3>
-      <div id="sp-r" style="font-size:26px;text-align:center;padding:10px;background:#111118;border-radius:12px;margin:8px 0">❓ ❓ ❓</div>
-      <button class="btn2" style="background:#8b5cf6" onclick="playSpin()">Aylantirish (20 ⭐)</button>
-    </div>
-    <div class="box">
-      <h3>🎲 Kubik (2x Yutuq)</h3>
-      <p style="font-size:12px;color:#94a3b8;margin:4px 0 8px">4, 5, 6 tushsa 60 ⭐ olasiz!</p>
-      <button class="btn2" style="background:#3b82f6" onclick="playDice()">Kubik tashlash (30 ⭐)</button>
-    </div>
+    <div class="box"><h3>🚀 Raketa (Crash)</h3><div id="cr-v" style="font-size:30px;font-weight:800;text-align:center;padding:12px;background:#111118;border-radius:12px;margin:8px 0;color:#22c55e">1.00x</div><button class="btn" style="width:100%" id="cr-b" onclick="playCrash()">Boshlash (30 ⭐)</button></div>
+    <div class="box"><h3>🎰 Omad Barabani</h3><div id="sp-r" style="font-size:26px;text-align:center;padding:10px;background:#111118;border-radius:12px;margin:8px 0">❓ ❓ ❓</div><button class="btn2" style="background:#8b5cf6" onclick="playSpin()">Aylantirish (20 ⭐)</button></div>
+    <div class="box"><h3>🎲 Kubik (2x Yutuq)</h3><button class="btn2" style="background:#3b82f6;margin-top:8px" onclick="playDice()">Kubik tashlash (30 ⭐)</button></div>
   </div>
-  <div id="s-mkt" class="sec">
-    <div style="font-weight:700;margin-bottom:10px">💎 NFT Bozor</div>
-    <div class="grd" id="g-mkt"></div>
-  </div>
-  <div id="s-prof" class="sec">
-    <div class="box" style="text-align:center">
-      <div style="font-size:40px">👤</div>
-      <h3 id="un">O'yinchi</h3>
-      <p style="font-size:13px;color:#facc15">Balans: <span id="psc">300</span> ⭐</p>
-    </div>
-    <div style="font-weight:700;margin-bottom:10px">🎒 Mening NFTlarim</div>
-    <div class="grd" id="g-inv"></div>
-  </div>
-  <div id="s-adm" class="sec">
-    <div class="box">
-      <h3 style="margin-bottom:8px">⚙️ Admin Panel</h3>
-      <input type="number" id="ast" class="inp" placeholder="Stars miqdori">
-      <button class="btn" style="width:100%;margin-bottom:12px" onclick="admS()">Stars qo'shish</button>
-      <input type="text" id="anm" class="inp" placeholder="NFT nomi">
-      <input type="text" id="aem" class="inp" placeholder="Emoji (🧸)">
-      <input type="number" id="apr" class="inp" placeholder="Narxi">
-      <button class="btn2" style="background:#10b981" onclick="admN()">Do'konga qo'shish</button>
-    </div>
-  </div>
+  <div id="s-mkt" class="sec"><div style="font-weight:700;margin-bottom:10px">💎 NFT Bozor</div><div class="grd" id="g-mkt"></div></div>
+  <div id="s-prof" class="sec"><div class="box" style="text-align:center"><div style="font-size:40px">👤</div><h3>O'yinchi</h3><p style="font-size:13px;color:#facc15">Balans: <span id="psc">300</span> ⭐</p></div><div style="font-weight:700;margin-bottom:10px">🎒 Mening NFTlarim</div><div class="grd" id="g-inv"></div></div>
+  <div id="s-adm" class="sec"><div class="box"><h3 style="margin-bottom:8px">⚙️ Admin</h3><input type="number" id="ast" class="inp" placeholder="Stars miqdori"><button class="btn" style="width:100%;margin-bottom:12px" onclick="admS()">Stars qo'shish</button><input type="text" id="anm" class="inp" placeholder="NFT nomi"><input type="text" id="aem" class="inp" placeholder="Emoji"><input type="number" id="apr" class="inp" placeholder="Narxi"><button class="btn2" style="background:#10b981" onclick="admN()">Qo'shish</button></div></div>
 </div>
-<div class="nav">
-  <div class="ni act" onclick="go('shop',this)"><span>🏪</span>Do'kon</div>
-  <div class="ni" onclick="go('pvp',this)"><span>⚔️</span>PvP</div>
-  <div class="ni" onclick="go('game',this)"><span>🎮</span>O'yin</div>
-  <div class="ni" onclick="go('mkt',this)"><span>💎</span>Market</div>
-  <div class="ni" onclick="go('prof',this)"><span>🎒</span>Profil</div>
-  <div class="ni" onclick="go('adm',this)"><span>⚙️</span>Admin</div>
-</div>
+<div class="nav"><div class="ni act" onclick="go('shop',this)"><span>🏪</span>Do'kon</div><div class="ni" onclick="go('pvp',this)"><span>⚔️</span>PvP</div><div class="ni" onclick="go('game',this)"><span>🎮</span>O'yin</div><div class="ni" onclick="go('mkt',this)"><span>💎</span>Market</div><div class="ni" onclick="go('prof',this)"><span>🎒</span>Profil</div><div class="ni" onclick="go('adm',this)"><span>⚙️</span>Admin</div></div>
 <script>
 let st=300,pt=125,inv=[],sh=[{n:"Plush Pepe",e:"🐸",p:100},{n:"Durov Cap",e:"🧢",p:150},{n:"Rose",e:"🌹",p:80},{n:"Crystal",e:"🔮",p:120}],mk=[{n:"Star #12",e:"🌟",p:90,s:"@ali"},{n:"Diamond #4",e:"💠",p:140,s:"@bek"},{n:"Crown #88",e:"👑",p:210,s:"@king"}],pv=[{u:"Akmal_01",b:50,e:"⚔️"},{u:"Sardor_TON",b:100,e:"🔥"},{u:"Jasur_Pro",b:30,e:"⚡"}];
 function msg(t,er){let e=document.getElementById('tst');e.innerText=t;e.style.background=er?'#ef4444':'#22c55e';e.style.color=er?'#fff':'#052e16';e.style.display='block';setTimeout(()=>e.style.display='none',2000);}
@@ -133,3 +68,21 @@ function sl(i){let p=Math.floor(inv[i].v*.8);st+=p;inv.splice(i,1);msg("+"+p+" �
 function addPvp(){if(st<40)return msg("40 ⭐ kerak!",1);pv.unshift({u:"Siz (Bot)",b:40,e:"⚡"});msg("Xona ochildi!");up();}
 function jPv(i){
   let r=pv[i];if(st<r.b)return msg("Stars kam!",1);st-=r.b;up();
+  let ar=document.getElementById('arena'),an=document.getElementById('p-anim'),tx=document.getElementById('p-txt');
+  ar.style.display='block';tx.innerText=r.u+" bilan jang...";let c=0;
+  let iv=setInterval(()=>{c++;an.innerText=c%2?"⚔️":"💥";if(c>5){clearInterval(iv);if(Math.random()>.45){st+=r.b*2;an.innerText="🏆";tx.innerText="G'alaba! +"+(r.b*2)+" ⭐";msg("G'alaba!");}else{an.innerText="💀";tx.innerText="Yutqazdingiz!";msg("Yutqazdingiz!",1);}pv.splice(i,1);pv.push({u:"User_"+Math.floor(Math.random()*99),b:50,e:"🔥"});up();}},250);
+}
+let cr=0,cm=1,ci=null,cb=0;
+function playCrash(){
+  let b=document.getElementById('cr-b'),v=document.getElementById('cr-v');
+  if(!cr){if(st<30)return msg("30 ⭐ kerak!",1);st-=30;up();cr=1;cm=1;cb=+(1.1+Math.random()*2.5).toFixed(2);v.style.color="#22c55e";ci=setInterval(()=>{cm=+(cm+.08).toFixed(2);v.innerText=cm.toFixed(2)+"x";b.innerText="Olish ("+Math.floor(30*cm)+" ⭐)";if(cm>=cb){clearInterval(ci);cr=0;v.innerText="💥 "+cm.toFixed(2)+"x";v.style.color="#ef4444";b.innerText="Boshlash (30 ⭐)";msg("Portladi!",1);}},200);}
+  else{clearInterval(ci);cr=0;let w=Math.floor(30*cm);st+=w;up();b.innerText="Boshlash (30 ⭐)";msg("+"+w+" ⭐ yutdingiz!");}
+}
+function playSpin(){if(st<20)return msg("20 ⭐ kerak!",1);st-=20;let ic=["🍒","💎","7️⃣","🎁"],a=ic[Math.floor(Math.random()*4)],b=ic[Math.floor(Math.random()*4)],c=ic[Math.floor(Math.random()*4)];document.getElementById('sp-r').innerText=`${a} ${b} ${c}`;if(a===b&&b===c){st+=120;msg("JACKPOT +120⭐");}else if(a===b||b===c||a===c){st+=35;msg("+35 ⭐");}else msg("Omad kelmadi!",1);up();}
+function playDice(){if(st<30)return msg("30 ⭐ kerak!",1);st-=30;let d=Math.floor(Math.random()*6)+1;if(d>=4){st+=60;msg("🎲 "+d+"! +60 ⭐");}else msg("🎲 "+d+". Yutqazdingiz!",1);up();}
+function admS(){let v=+document.getElementById('ast').value;if(v>0){st+=v;msg("+"+v+" ⭐");up();}}
+function admN(){let n=document.getElementById('anm').value,e=document.getElementById('aem').value||"🎁",p=+document.getElementById('apr').value;if(n&&p>0){sh.push({n,e,p});msg("Qo'shildi!");up();}}
+up();
+</script>
+</body>
+</html>
