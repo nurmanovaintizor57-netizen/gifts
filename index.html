@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
@@ -40,7 +40,7 @@ body{background:#090b14;color:#fff;padding-bottom:95px;user-select:none}
 .lane.ok .coin{background:#16a34a;border-color:#86efac}
 .ring{width:165px;height:165px;border-radius:50%;border:16px solid #f43f5e;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;transition:transform 2s ease}
 .ring.spin{border-color:#f43f5e #3b82f6 #f43f5e #3b82f6}
-.panel{background:#141829;border:1px solid #232942;border-radius:18px;padding:12px}
+ .panel{background:#141829;border:1px solid #232942;border-radius:18px;padding:12px}
 .row{display:flex;gap:8px;margin-bottom:8px}
 .betbox{flex:1;background:#1e233b;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;font-weight:800}
 .mbtn{background:#1e233b;border:none;color:#fff;border-radius:12px;width:46px;font-weight:700;cursor:pointer}
@@ -108,4 +108,42 @@ if (tg) {
   if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
     const uid = Number(tg.initDataUnsafe.user.id);
     document.getElementById("ref-link").value = "https://t.me_" + uid;
-  
+    if (uid === ADMIN_ID) {
+      document.getElementById("t-admin").style.display = "flex";
+    }
+  }
+}
+let bal = 3000, bet = 10, game = "rocket", winChance = 0.75, myBag = [];
+let fly = false, mult = 1, tmr = null, crash = 2, cow = false, lane = -1, cwin = 0, pvp = false;
+
+const shopGifts = [
+  {name:"Toy Bear",price:351,icon:"🧸",bg:"#5c381e"},{name:"Eternal Rose",price:359,icon:"🌹",bg:"#471d29"},{name:"Flying Broom",price:364,icon:"🧹",bg:"#2c3542"},
+  {name:"Skull Flower",price:382,icon:"🌺",bg:"#4a1e57"},{name:"Sharp Tongue",price:391,icon:"👅",bg:"#571a22"},{name:"Ramen Bowl",price:396,icon:"🍜",bg:"#6b3514"},
+  {name:"Spring Cake",price:404,icon:"🎂",bg:"#5e1a2c"},{name:"Snake 2025",price:404,icon:"🐍",bg:"#1c422a"},{name:"TG Backpack",price:404,icon:"🎒",bg:"#26344d"},
+  {name:"Flamingo",price:404,icon:"🦩",bg:"#66223e"},{name:"Eternal Candle",price:404,icon:"🕯️",bg:"#521820"},{name:"Lol Pop",price:404,icon:"🍭",bg:"#6b1934"},
+  {name:"Heart Locket",price:441,icon:"💖",bg:"#8f1143"},{name:"Snoop Dog",price:448,icon:"🐶",bg:"#542c19"},{name:"Ice Cream",price:449,icon:"🍦",bg:"#442a5c"},
+  {name:"Electric Skull",price:459,icon:"💀",bg:"#373259"},{name:"Kissed Frog",price:460,icon:"👑",bg:"#524414"},{name:"Genie Lamp",price:465,icon:"🪔",bg:"#5c3317"},
+  {name:"Signet Ring",price:468,icon:"💍",bg:"#664f17"},{name:"Vintage Cigar",price:486,icon:"🚬",bg:"#52251b"},{name:"Swiss Watch",price:504,icon:"⌚",bg:"#1b423f"},
+  {name:"Scared Cat",price:531,icon:"🙀",bg:"#433666"},{name:"Astral Shard",price:576,icon:"🔮",bg:"#451e5c"},{name:"Jason Mask",price:600,icon:"🎭",bg:"#542417"},
+  {name:"Precious Peach",price:621,icon:"🍑",bg:"#6b2919"},{name:"Durov's Cap",price:702,icon:"🧢",bg:"#1c365c"},{name:"Plush Pepe",price:801,icon:"🐸",bg:"#194227"}
+];
+
+function msg(t){const e=document.getElementById("toast");e.innerText=t;e.style.display="block";clearTimeout(e._id);e._id=setTimeout(function(){e.style.display="none"},1900)}
+function ui(){document.getElementById("bal").innerText=bal;document.getElementById("bag").innerText=myBag.length;document.getElementById("bet").innerText=bet;const b=document.getElementById("mbtn");b.innerText=game==="rocket"?(fly?"Yutuqni olish ("+Math.round(bet*mult)+" ⭐)":"Raketa uchirish ("+bet+" ⭐)"):game==="cow"?(cow?"Yutuqni olish ("+cwin+" ⭐)":"Yo'lga chiqish ("+bet+" ⭐)"):"PvP Jang boshlash ("+bet+" ⭐)"}
+function setBet(v){bet=v;ui()}
+function modBet(m){bet=Math.max(10,Math.round(bet*m));ui()}
+function betWithNft(){if(myBag.length===0)return msg("Inventarda NFT yo'q!");const n=myBag.pop();bet=n.price;ui();msg(n.name+" ("+n.price+" ⭐) tikildi!")}
+function openTab(tab){["dokon","sotuv","oyin","ref","admin"].forEach(function(t){document.getElementById("t-"+t).classList.remove("active")});document.getElementById("t-"+tab).classList.add("active");["sec-market","sec-oyin","sec-ref","sec-admin"].forEach(function(s){document.getElementById(s).style.display="none"});if(tab==="dokon"){document.getElementById("sec-market").style.display="block";document.getElementById("market-heading").innerText="🛍️ NFT Hadya Do'koni ("+shopGifts.length+" ta)";renderShop()}else if(tab==="sotuv"){document.getElementById("sec-market").style.display="block";document.getElementById("market-heading").innerText="🎒 Inventar (90% qayta sotish)";renderBag()}else document.getElementById("sec-"+tab).style.display="block"}
+function renderShop(){const g=document.getElementById("grid");g.innerHTML="";shopGifts.forEach(function(x){const c=document.createElement("div");c.className="card";c.innerHTML='<div class="ribbon">NFT</div><div class="icon-box" style="background:'+x.bg+'">'+x.icon+'</div><div class="item-title">'+x.name+'</div><div class="item-price">⭐ '+x.price+'</div>';c.onclick=function(){if(bal>=x.price){bal-=x.price;myBag.push({name:x.name,price:x.price,icon:x.icon,bg:x.bg});ui();msg(x.name+" olindi!")}else msg("Yulduz yetarli emas!")};g.appendChild(c)})}
+function renderBag(){const g=document.getElementById("grid");g.innerHTML="";if(myBag.length===0){g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px;color:#94a3b8">Inventar bo\'sh</div>';return}myBag.forEach(function(x,i){const s=Math.round(x.price*.9);const c=document.createElement("div");c.className="card";c.innerHTML='<div class="icon-box" style="background:'+x.bg+'">'+x.icon+'</div><div class="item-title">'+x.name+'</div><button class="sell-btn">Sotish (+'+s+' ⭐)</button>';c.onclick=function(){bal+=s;myBag.splice(i,1);ui();renderBag();msg("Sotildi: +"+s+" ⭐")};g.appendChild(c)})}
+function setGame(g){game=g;["rocket","cow","pvp"].forEach(function(x){document.getElementById("p-"+x).classList.remove("active");document.getElementById("v-"+x).style.display="none"});document.getElementById("p-"+g).classList.add("active");document.getElementById("v-"+g).style.display="flex";ui()}
+function resetLanes(){document.getElementById("l0").classList.remove("ok");document.getElementById("l1").classList.remove("ok");document.getElementById("l2").classList.remove("ok")}
+function playGame(){if(game==="rocket"){if(!fly){if(bal<bet)return msg("Yulduz yetarli emas!");bal-=bet;fly=true;mult=1;crash=+(1.15+Math.random()*(winChance>.5?3.2:1.5)).toFixed(2);document.getElementById("rstat").innerText="Raketa uchmoqda...";document.getElementById("remoji").classList.add("fly");ui();tmr=setInterval(function(){mult=+(mult+.04).toFixed(2);document.getElementById("rmult").innerText=mult.toFixed(2)+"x";ui();if(mult>=crash){clearInterval(tmr);fly=false;document.getElementById("remoji").classList.remove("fly");document.getElementById("rstat").innerText="Portladi! ("+crash+"x)";ui()}},120)}else{clearInterval(tmr);fly=false;const w=Math.round(bet*mult);bal+=w;document.getElementById("remoji").classList.remove("fly");document.getElementById("rstat").innerText="Yutdingiz: +"+w+" ⭐";ui()}}else if(game==="cow"){if(!cow){if(bal<bet)return msg("Yulduz yetarli emas!");bal-=bet;cow=true;lane=-1;cwin=bet;resetLanes();ui();msg("Endi ×1.31 yo'lakni bosing!")}else if(lane>=0){bal+=cwin;msg("Yutuq: +"+cwin+" ⭐");cow=false;lane=-1;cwin=0;resetLanes();ui()}}else if(!pvp){if(bal<bet)return msg("Yulduz yetarli emas!");pvp=true;bal-=bet;ui();const r=document.getElementById("ring"),t=document.getElementById("ptext");r.classList.add("spin");t.innerHTML="Raqib<br>topildi!";r.style.transform="rotate("+(1080+Math.floor(Math.random()*360))+"deg)";setTimeout(function(){const w=Math.random()<winChance;r.style.transition="none";r.style.transform="rotate(0deg)";r.classList.remove("spin");if(w){const p=Math.round(bet*1.9);bal+=p;ui();t.innerHTML="G'alaba!<br>+"+p+" ⭐"}else t.innerHTML="Raqib<br>yutdi!";setTimeout(function(){r.style.transition="transform 2s ease";t.innerHTML="Raqib<br>kutilmoqda...";pvp=false},1200)},2050)}}
+function stepCow(i,m){if(!cow||i!==lane+1)return;if(Math.random()<winChance){lane=i;cwin=Math.round(bet*m);document.getElementById("l"+i).classList.add("ok");ui()}else{msg("Mashina urib ketdi!");cow=false;lane=-1;cwin=0;resetLanes();ui()}}
+function copyRef(){const i=document.getElementById("ref-link");i.select();if(navigator.clipboard)navigator.clipboard.writeText(i.value);msg("Havola nusxalandi!")}
+function adminStars(){const v=parseInt(document.getElementById("adm-stars").value);if(v>0){bal+=v;ui();msg("+"+v+" ⭐ qo'shildi!");document.getElementById("adm-stars").value=""}}
+function setRTP(p){winChance=p/100;document.getElementById("rtp-val").innerText=p+"%";msg("RTP: "+p+"%")}
+function adminAddGift(){const n=document.getElementById("new-nft-name").value.trim(),p=parseInt(document.getElementById("new-nft-price").value);if(n&&p>0){shopGifts.unshift({name:n,price:p,icon:"👑",bg:"#6d28d9"});msg(n+" qo'shildi!");document.getElementById("new-nft-name").value="";document.getElementById("new-nft-price").value=""}}
+</script>
+</body>
+</html>
