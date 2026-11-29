@@ -33,10 +33,10 @@ body{background:#0b0c10;color:#fff;display:flex;flex-direction:column;align-item
 .nv{display:flex;flex-direction:column;align-items:center;gap:3px;color:#64748b;font-size:10px;font-weight:700;padding:6px 2px;border-radius:12px;cursor:pointer}.nv.act{background:#232530;color:#fff}
 .mdl{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);justify-content:center;align-items:center;z-index:100;padding:16px}
 .mbx{background:#181920;border:1px solid #2a2c38;border-radius:18px;width:100%;max-width:340px;padding:18px}
-.mbx input,.mbx select{width:100%;background:#0b0c10;border:1px solid #2a2c38;color:#fff;padding:9px;border-radius:9px;margin:5px 0 10px;outline:none}
+.mbx input{width:100%;background:#0b0c10;border:1px solid #2a2c38;color:#fff;padding:9px;border-radius:9px;margin:5px 0 10px;outline:none}
 </style>
 </head>
-<body>
+  <body>
 <div class="hdr">
   <b style="font-size:18px">🎁 Upg Gifts</b>
   <div class="bgs">
@@ -79,7 +79,7 @@ body{background:#0b0c10;color:#fff;display:flex;flex-direction:column;align-item
 <div class="mdl" id="admM"><div class="mbx">
   <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>⚙️ Admin</b><b style="cursor:pointer" onclick="document.getElementById('admM').style.display='none'">✖</b></div>
   <small>Balans:</small><input type="number" id="aB" value="5000">
-  <small>NFT qo'shish (ID 0-23):</small><input type="number" id="aN" placeholder="0 = Pepe, 1 = Cap, 2 = Heart...">
+  <small>NFT qo'shish (ID 0-23):</small><input type="number" id="aN" placeholder="0=Pepe, 1=Cap, 2=Heart...">
   <button class="btn bg-g" onclick="svAdm()">Saqlash</button>
 </div></div>
 <script>
@@ -100,4 +100,18 @@ let bal=5000,nfts=[{id:0,n:"Plush Pepe",e:"🐸",p:2500,sr:1024},{id:1,n:"Durov 
 function upUI(){document.getElementById('bal').innerText=bal;document.getElementById('nCt').innerText=nfts.length;document.getElementById('myRk').innerText=bal+' ⭐';}
 function go(p){['gm','shp','mrk','rnk','frd'].forEach(x=>{document.getElementById('p-'+x).style.display=(x===p)?(x==='gm'?'flex':'block'):'none';document.getElementById('n-'+x).classList.toggle('act',x===p);});if(p==='shp')rnShp();if(p==='mrk')rnMrk();}
 const kM=[1.31,1.83,2.54];let kRun=false,kStp=0,kTrap=0;
-  
+function actK(){if(!kRun){if(bal<50)return alert("Balans kam!");bal-=50;upUI();kRun=true;kStp=0;kTrap=Math.floor(Math.random()*3);for(let i=0;i<3;i++){let el=document.getElementById('ks-'+i);el.className='kr-st'+(i===0?' act':'');el.innerHTML='⭐<br>x'+kM[i];}document.getElementById('kSt').innerText="1-qadamni bosing!";document.getElementById('kBtn').innerText="Yutuqni olish (0 ⭐)";}else if(kStp>0){let w=Math.floor(50*kM[kStp-1]);bal+=w;upUI();kRun=false;document.getElementById('kSt').innerText="+"+w+" ⭐ olindi!";document.getElementById('kBtn').innerText="Boshlash (50 ⭐)";}}
+function stK(i){if(!kRun||i!==kStp)return;let el=document.getElementById('ks-'+i);if(i===kTrap){el.className='kr-st bd';el.innerHTML='🐺<br>Boom';kRun=false;document.getElementById('kSt').innerText="Yutqazdingiz!";document.getElementById('kBtn').innerText="Boshlash (50 ⭐)";}else{el.className='kr-st ok';el.innerHTML='🐮<br>OK';let w=Math.floor(50*kM[i]);kStp++;if(kStp>=3){bal+=w;upUI();kRun=false;document.getElementById('kSt').innerText="Super: "+w+" ⭐!";document.getElementById('kBtn').innerText="Boshlash (50 ⭐)";}else{document.getElementById('ks-'+kStp).classList.add('act');document.getElementById('kBtn').innerText="Yutuqni olish ("+w+" ⭐)";}}}
+let pRun=false;function actP(){if(pRun)return;if(bal<50)return alert("Balans kam!");bal-=50;upUI();pRun=true;let r=document.getElementById('pRng'),t=document.getElementById('pTxt');r.classList.add('spin');t.innerHTML="Raqib<br>kutilmoqda...";setTimeout(()=>{r.classList.remove('spin');pRun=false;if(Math.random()>0.45){bal+=100;upUI();t.innerHTML="🎉 G'alaba!<br>+100 ⭐";}else{t.innerHTML="😔 Raqib<br>yutdi";}},1400);}
+let rRun=false,rM=1,rCr=1,rIv=null;function actR(){if(!rRun){if(bal<50)return alert("Balans kam!");bal-=50;upUI();rRun=true;rM=1;rCr=(Math.random()*3+1.15).toFixed(2);document.getElementById('rSt').innerText="Parvozda...";rIv=setInterval(()=>{rM+=0.03;document.getElementById('rMl').innerText=rM.toFixed(2)+'x';document.getElementById('rBtn').innerText="Yechish ("+Math.floor(50*rM)+" ⭐)";if(rM>=rCr){clearInterval(rIv);rRun=false;document.getElementById('rSt').innerText="Portladi! 💥";document.getElementById('rBtn').innerText="Uchirish (50 ⭐)";}},90);}else{clearInterval(rIv);rRun=false;let w=Math.floor(50*rM);bal+=w;upUI();document.getElementById('rSt').innerText="Yutuq: +"+w+" ⭐";document.getElementById('rBtn').innerText="Uchirish (50 ⭐)";}}
+function rnShp(){const g=document.getElementById('shpG');g.innerHTML='';CAT.forEach(x=>{g.innerHTML+='<div class="g-it"><span class="rib">qayta sotuv</span><div style="font-size:36px;margin:8px 0">'+x.e+'</div><small style="color:#94a3b8;font-size:10px">'+x.n+'</small><button class="pill" onclick="byN('+x.id+')">⭐ '+x.p+'+</button></div>';});}
+function rnMrk(){const g=document.getElementById('mrkG');g.innerHTML='';if(!nfts.length)return g.innerHTML='<p style="grid-column:span 3;text-align:center;color:#94a3b8;padding:20px">NFT Giftlar yo\'q</p>';nfts.forEach((x,i)=>{g.innerHTML+='<div class="g-it"><span class="rib">qayta sotuv</span><div style="font-size:36px;margin:8px 0">'+x.e+'</div><small style="color:#94a3b8">#'+x.sr+'</small><button class="pill" style="background:#10b981;color:#fff" onclick="slN('+i+')">💰 '+x.p+'⭐</button></div>';});}
+function byN(id){const x=CAT.find(i=>i.id===id);if(bal<x.p)return alert("Balans kam!");bal-=x.p;nfts.push({id:x.id,n:x.n,e:x.e,p:x.p,sr:Math.floor(1000+Math.random()*8999)});upUI();go('mrk');}
+function slN(i){bal+=nfts[i].p;nfts.splice(i,1);upUI();rnMrk();}
+function cpR(){navigator.clipboard.writeText(document.getElementById('rfL').innerText);alert("Havola nusxalandi!");}
+function opAdm(){document.getElementById('aB').value=bal;document.getElementById('admM').style.display='flex';}
+function svAdm(){let nb=parseInt(document.getElementById('aB').value),gn=parseInt(document.getElementById('aN').value);if(!isNaN(nb))bal=nb;if(!isNaN(gn)&&CAT[gn]){const x=CAT[gn];nfts.push({id:x.id,n:x.n,e:x.e,p:x.p,sr:Math.floor(100+Math.random()*900)});document.getElementById('aN').value="";}upUI();document.getElementById('admM').style.display='none';}
+</script>
+</body>
+    </html>
+
