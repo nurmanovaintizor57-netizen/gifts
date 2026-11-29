@@ -1,190 +1,375 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>RockyStars</title>
-  <script src="https://telegram.org"></script>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: #090b14; color: #fff; padding-bottom: 95px; user-select: none; }
-    .header { display: flex; justify-content: space-between; align-items: center; padding: 14px; background: #0d101d; border-bottom: 1px solid #1e2438; position: sticky; top: 0; z-index: 30; }
-    .brand { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; }
-    .brand-icon { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #ec4899, #8b5cf6); display: flex; align-items: center; justify-content: center; }
-    .balances { display: flex; gap: 8px; }
-    .badge { background: #161a2b; border: 1px solid #28304d; border-radius: 20px; padding: 6px 12px; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .sec-title { padding: 12px 12px 0; font-weight: 700; font-size: 15px; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; }
-    .card { background: #141829; border: 1px solid #232942; border-radius: 14px; padding: 10px 6px; text-align: center; cursor: pointer; }
-    .card:active { transform: scale(0.96); }
-    .icon-box { width: 56px; height: 56px; border-radius: 12px; margin: 4px auto 6px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
-    .section { padding: 12px; }
-    .switcher { display: flex; gap: 4px; background: #141829; padding: 4px; border-radius: 12px; border: 1px solid #232942; margin-bottom: 12px; }
-    .pill { flex: 1; text-align: center; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 700; color: #94a3b8; cursor: pointer; }
-    .pill.active { background: #2563eb; color: #fff; }
-    .arena { background: #131729; border: 1px solid #252c4a; border-radius: 18px; height: 215px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 12px; overflow: hidden; }
-    .mult { font-size: 42px; font-weight: 800; }
-    .fly { animation: shake 0.35s infinite alternate; }
-    @keyframes shake { from { transform: translate(-3px, 3px); } to { transform: translate(3px, -5px); } }
-    .road { display: flex; width: 100%; height: 100%; }
-    .side { width: 25%; background: #64748b; display: flex; align-items: center; justify-content: center; font-size: 34px; }
-    .lanes { flex: 1; display: flex; }
-    .lane { flex: 1; border-left: 2px dashed #334155; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
-    .lane.ok { background: rgba(22, 163, 74, 0.35); }
-    .ring { width: 155px; height: 155px; border-radius: 50%; border: 14px solid #f43f5e; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 800; transition: transform 2s ease; }
-    .ring.spin { border-color: #f43f5e #3b82f6 #f43f5e #3b82f6; }
-    .panel { background: #141829; border: 1px solid #232942; border-radius: 16px; padding: 12px; margin-bottom: 10px; }
-    .row { display: flex; gap: 6px; margin-bottom: 8px; }
-    .betbox { flex: 1; background: #1e233b; border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; font-weight: 800; }
-    .btn { background: #1e233b; border: none; color: #fff; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
-    .mainbtn { width: 100%; padding: 13px; border-radius: 12px; border: none; background: linear-gradient(90deg, #3b82f6, #6366f1); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 4px; }
-    .inp { width: 100%; background: #1e233b; border: 1px solid #334155; color: #fff; padding: 10px; border-radius: 10px; margin-bottom: 8px; font-size: 13px; }
-    .nav { position: fixed; bottom: 8px; left: 8px; right: 8px; background: #141829; border: 1px solid #262d47; border-radius: 18px; display: flex; justify-content: space-around; padding: 8px 4px; z-index: 40; }
-    .nitem { display: flex; flex-direction: column; align-items: center; font-size: 11px; color: #94a3b8; cursor: pointer; padding: 5px 8px; border-radius: 10px; gap: 2px; }
-    .nitem.active { background: #1e293b; color: #60a5fa; font-weight: 700; }
-    .toast { position: fixed; top: 65px; left: 50%; transform: translateX(-50%); background: #2563eb; padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; display: none; z-index: 99; white-space: nowrap; }
-  </style>
-</head>
-<body>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Upgrade GIFTS Mini App</title>
+    <script src="https://telegram.org"></script>
+    <style>
+        :root {
+            --bg-dark: #0e0b16;
+            --card-bg: #181426;
+            --card-border: #2a243d;
+            --purple-grad: linear-gradient(135deg, #8b5cf6, #ec4899);
+            --btn-purple: #6d28d9;
+            --text-main: #ffffff;
+            --text-muted: #948fa8;
+            --star-gold: #fbbf24;
+        }
 
-<div class="toast" id="toast"></div>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-<div class="header">
-  <div class="brand"><div class="brand-icon">🎁</div><span>RockyStars</span></div>
-  <div class="balances">
-    <div class="badge" id="nav-bag">🎒 <span id="bag">0</span></div>
-    <div class="badge">⭐ <span id="bal">3000</span></div>
-  </div>
-</div>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            user-select: none;
+            overflow: hidden;
+        }
 
-<div id="sec-market" style="display:none">
-  <div class="sec-title" id="m-title">Do'kon</div>
-  <div class="grid" id="grid"></div>
-</div>
+        /* Yuqori Header (Upg Gifts + Stars) */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            background: rgba(24, 20, 38, 0.9);
+            border-bottom: 1px solid var(--card-border);
+        }
 
-<div class="section" id="sec-oyin">
-  <div class="switcher">
-    <div class="pill active" id="p-rocket">🚀 Rocket</div>
-    <div class="pill" id="p-cow">🐮 Korovka</div>
-    <div class="pill" id="p-pvp">🎯 PvP</div>
-  </div>
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 16px;
+        }
 
-  <div class="arena" id="v-rocket">
-    <div class="mult" id="rmult">1.00x</div>
-    <div id="rstat" style="margin:8px 0; color:#cbd5e1;">Uchishga tayyor</div>
-    <div id="remoji" style="font-size:54px;">🚀</div>
-  </div>
+        .logo-icon {
+            background: var(--purple-grad);
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
 
-  <div class="arena" id="v-cow" style="display:none">
-    <div class="road">
-      <div class="side">🐮</div>
-      <div class="lanes">
-        <div class="lane" id="l0">⭐<br><b>×1.31</b></div>
-        <div class="lane" id="l1">⭐<br><b>×1.83</b></div>
-        <div class="lane" id="l2">⭐<br><b>×2.54</b></div>
-      </div>
-    </div>
-  </div>
+        .balance-pill {
+            background: #231d36;
+            border: 1px solid #382f54;
+            padding: 5px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 14px;
+        }
 
-  <div class="arena" id="v-pvp" style="display:none">
-    <div class="ring" id="ring"><span id="ptext">Raqib<br>kutilmoqda...</span></div>
-  </div>
+        .plus-btn {
+            background: #3b82f6;
+            color: #fff;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+        }
 
-  <div class="panel">
-    <div class="row">
-      <div class="betbox"><span id="bet">10</span><span>⭐</span></div>
-      <button class="btn" id="b-half">½</button>
-      <button class="btn" id="b-dbl">×2</button>
-    </div>
-    <div class="row">
-      <button class="btn" style="flex:1" id="b-10">10</button>
-      <button class="btn" style="flex:1" id="b-50">50</button>
-      <button class="btn" style="flex:1" id="b-100">100</button>
-      <button class="btn" style="flex:1" id="b-500">500</button>
-    </div>
-    <button class="mainbtn" id="mbtn">Raketa uchirish (10 ⭐)</button>
-    <button class="btn" style="width:100%; margin-top:8px; border:1px dashed #475569;" id="b-nft">🎁 NFT sovg'a bilan tikish</button>
-  </div>
-</div>
+        /* Sahifalar */
+        .page {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 12px 14px 85px 14px;
+            display: none;
+        }
+        .page.active { display: block; }
 
-<div class="section" id="sec-ref" style="display:none">
-  <div class="panel">
-    <h3 style="margin-bottom:8px;">👥 Referal havola</h3>
-    <input class="inp" id="ref-link" readonly value="https://t.me">
-    <button class="mainbtn" id="b-copy">📋 Havolani nusxalash</button>
-  </div>
-</div>
+        /* MARKET (3-rasmdagidek) */
+        .search-bar {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 10px 14px;
+            color: #fff;
+            font-size: 13px;
+            margin-bottom: 10px;
+            outline: none;
+        }
 
-<div class="section" id="sec-admin" style="display:none">
-  <div class="panel">
-    <h3 style="margin-bottom:8px;">⚙️ Admin Panel</h3>
-    <input class="inp" type="number" id="adm-stars" placeholder="Yulduz miqdori">
-    <button class="mainbtn" id="b-adm-add">Balansga qo'shish</button>
-    <div class="row" style="margin-top:10px;">
-      <button class="btn" style="flex:1" id="rtp-30">RTP 30%</button>
-      <button class="btn" style="flex:1" id="rtp-75">RTP 75%</button>
-      <button class="btn" style="flex:1" id="rtp-95">RTP 95%</button>
-    </div>
-  </div>
-</div>
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
 
-<div class="nav">
-  <div class="nitem" id="t-dokon">🛍️<span>Do'kon</span></div>
-  <div class="nitem" id="t-sotuv">🎒<span>Sotuv</span></div>
-  <div class="nitem active" id="t-oyin">🎮<span>O'yinlar</span></div>
-  <div class="nitem" id="t-ref">👥<span>Referal</span></div>
-  <div class="nitem" id="t-admin" style="display:none">⚙️<span>Admin</span></div>
-</div>
+        .filter-pill {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: #ddd;
+            padding: 7px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
 
-<script>
-window.onload = function() {
-  const ADMIN_ID = 7992918113;
-  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-  if (tg) {
-    tg.expand();
-    tg.ready();
-    if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-      const uid = Number(tg.initDataUnsafe.user.id);
-      document.getElementById("ref-link").value = "https://t.me_" + uid;
-      if (uid === ADMIN_ID) {
-        document.getElementById("t-admin").style.display = "flex";
-      }
-    }
-  }
+        .sell-pill {
+            background: var(--purple-grad);
+            color: #fff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-left: auto;
+            cursor: pointer;
+        }
 
-  let bal = 3000;
-  let bet = 10;
-  let game = "rocket";
-  let rtp = 0.75;
-  let bag = [];
-  let fly = false;
-  let mult = 1;
-  let tmr = null;
-  let crash = 2;
-  let cow = false;
-  let lane = -1;
-  let cwin = 0;
-  let pvp = false;
+        .nft-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
 
-  const gifts = [
-    {n:"Toy Bear",p:351,i:"🧸",c:"#5c381e"},
-    {n:"Eternal Rose",p:359,i:"🌹",c:"#471d29"},
-    {n:"Flying Broom",p:364,i:"🧹",c:"#2c3542"},
-    {n:"Skull Flower",p:382,i:"🌺",c:"#4a1e57"},
-    {n:"Sharp Tongue",p:391,i:"👅",c:"#571a22"},
-    {n:"Ramen Bowl",p:396,i:"🍜",c:"#6b3514"},
-    {n:"Spring Cake",p:404,i:"🎂",c:"#5e1a2c"},
-    {n:"Snake 2025",p:404,i:"🐍",c:"#1c422a"},
-    {n:"TG Backpack",p:404,i:"🎒",c:"#26344d"},
-    {n:"Flamingo",p:404,i:"🦩",c:"#66223e"},
-    {n:"Eternal Candle",p:404,i:"🕯️",c:"#521820"},
-    {n:"Lol Pop",p:404,i:"🍭",c:"#6b1934"},
-    {n:"Heart Locket",p:441,i:"💖",c:"#8f1143"},
-    {n:"Snoop Dog",p:448,i:"🐶",c:"#542c19"},
-    {n:"Ice Cream",p:449,i:"🍦",c:"#442a5c"},
-    {n:"Electric Skull",p:459,i:"💀",c:"#373259"},
-    {n:"Kissed Frog",p:460,i:"👑",c:"#524414"},
-    {n:"Genie Lamp",p:465,i:"🪔",c:"#5c3317"},
-    {n:"Signet Ring",p:468,i:"💍",c:"#664f17"},
-    {n:"Vintage Cigar",p:486,i:"🚬",c:"#52251b"},
+        .nft-card {
+            border-radius: 16px;
+            padding: 12px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+        }
 
+        .discount-tag {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: #ef4444;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 7px;
+            border-radius: 8px;
+        }
+
+        .serial-tag {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(0,0,0,0.45);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 7px;
+            border-radius: 8px;
+        }
+
+        .nft-emoji {
+            font-size: 62px;
+            margin: 18px 0 10px 0;
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+        }
+
+        .nft-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .nft-price-btn {
+            background: rgba(0,0,0,0.4);
+            color: var(--star-gold);
+            padding: 5px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* O'YINLAR BO'LIMI (1 va 2-rasmlar) */
+        .game-switcher {
+            display: flex;
+            background: var(--card-bg);
+            padding: 4px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            border: 1px solid var(--card-border);
+        }
+
+        .game-tab {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .game-tab.active {
+            background: #2c2447;
+            color: #fff;
+        }
+
+        /* KOROVKA ROAD O'YINI (1-rasmdagidek) */
+        .road-arena {
+            background: #1b2234;
+            border-radius: 18px;
+            height: 250px;
+            display: flex;
+            overflow: hidden;
+            border: 1px solid #2e3852;
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .sidewalk {
+            width: 75px;
+            background: #8e96a4;
+            border-right: 4px solid #6b7280;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .cow-player {
+            font-size: 42px;
+            transition: transform 0.3s ease;
+            z-index: 5;
+        }
+
+        .road-lanes {
+            flex-grow: 1;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: #1e2538;
+            position: relative;
+        }
+
+        .lane {
+            flex: 1;
+            height: 100%;
+            border-right: 2px dashed rgba(255,255,255,0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .mult-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #2b354f;
+            border: 2px solid #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--star-gold);
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .mult-circle.passed {
+            background: #16a34a;
+            border-color: #4ade80;
+            color: #fff;
+        }
+
+        .mult-label {
+            background: rgba(0,0,0,0.45);
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* PVP O'YINI (2-rasmdagidek) */
+        .pvp-wheel-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 250px;
+            position: relative;
+        }
+
+        .pvp-ring {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            background: conic-gradient(#f43f5e 0% 50%, #3b82f6 50% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(244, 63, 94, 0.25);
+            transition: transform 2.5s cubic-bezier(0.15, 0.85, 0.25, 1);
+        }
+
+        .pvp-inner {
+            width: 135px;
+            height: 135px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px;
+        }
+
+        /* Stavka paneli */
+        .bet-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 12px;
+        }
+
+        .bet-input-row {
+            display: flex;
+            align-items: center;
+            background: #100d1a;
+            border-radius: 12px;
+            padding: 6px 10px;
+            margin-bottom: 10px;
+            gap: 6px;
+        }
+
+        .bet-input {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 800;
+            width: 100%;
+            outline: none;
+        }
+
+        .quick-bet {
+            background: #252038;
+            color: #ccc;
+>
