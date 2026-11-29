@@ -8,89 +8,169 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background: radial-gradient(circle at top, #171e31 0%, #0b0f19 100%); color: #ffffff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding-bottom: 80px; }
-        
-        /* Top Header */
         .header { width: 100%; max-width: 440px; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(15, 20, 34, 0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(255,255,255,0.06); }
-        .logo-area { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; letter-spacing: 0.3px; }
-        .logo-icon { background: linear-gradient(135deg, #8b5cf6, #ec4899); width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35); }
+        .logo-area { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; }
+        .logo-icon { background: linear-gradient(135deg, #8b5cf6, #ec4899); width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
         .badges { display: flex; gap: 8px; align-items: center; }
         .badge { background: rgba(30, 39, 60, 0.9); padding: 6px 12px; border-radius: 20px; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 5px; border: 1px solid rgba(255,255,255,0.08); cursor: pointer; }
-        .admin-trigger { background: linear-gradient(135deg, #ef4444, #b91c1c); color: white; border: none; padding: 6px 10px; border-radius: 12px; font-size: 11px; font-weight: 800; cursor: pointer; display: none; box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4); }
-
+        .admin-trigger { background: linear-gradient(135deg, #ef4444, #b91c1c); color: white; border: none; padding: 6px 10px; border-radius: 12px; font-size: 11px; font-weight: 800; cursor: pointer; display: none; }
         .container { width: 100%; max-width: 440px; padding: 16px; }
-
-        /* ================= 1. O'YINLAR BO'LIMI (LOBBY) ================= */
-        .section-title { font-size: 18px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; color: #f8fafc; }
+        .section-title { font-size: 18px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
         .games-lobby { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-        .game-card { border-radius: 20px; padding: 18px 14px; display: flex; flex-direction: column; justify-content: space-between; min-height: 155px; position: relative; overflow: hidden; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.15s ease; }
-        .game-card:active { transform: scale(0.96); }
+        .game-card { border-radius: 20px; padding: 18px 14px; display: flex; flex-direction: column; justify-content: space-between; min-height: 155px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); }
         .gc-rocket { background: linear-gradient(145deg, #1e3a8a, #312e81); }
         .gc-korovka { background: linear-gradient(145deg, #065f46, #064e3b); }
         .gc-pvp { background: linear-gradient(145deg, #7f1d1d, #881337); }
         .gc-mines { background: linear-gradient(145deg, #581c87, #3b0764); }
-        
-        .gc-tag { align-self: flex-start; background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); padding: 3px 8px; border-radius: 8px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
-        .gc-emoji { font-size: 46px; margin: 10px 0; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4)); }
+        .gc-tag { align-self: flex-start; background: rgba(255,255,255,0.15); padding: 3px 8px; border-radius: 8px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+        .gc-emoji { font-size: 46px; margin: 10px 0; }
         .gc-name { font-size: 17px; font-weight: 800; }
         .gc-desc { font-size: 11px; color: rgba(255,255,255,0.75); margin-top: 2px; }
-
-        /* ================= 2. O'YIN XONASI (ARENA) ================= */
         .arena-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-        .back-btn { background: #1e2638; border: 1px solid rgba(255,255,255,0.08); color: #fff; padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .back-btn { background: #1e2638; border: 1px solid rgba(255,255,255,0.08); color: #fff; padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
         .arena-title { font-size: 16px; font-weight: 800; color: #e2e8f0; }
-
-        .game-box { width: 100%; background: linear-gradient(180deg, #161d2f 0%, #101522 100%); border-radius: 22px; min-height: 245px; display: flex; flex-direction: column; justify-content: center; align-items: center; margin-bottom: 14px; position: relative; border: 1px solid rgba(99, 102, 241, 0.25); padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); overflow: hidden; }
-        
-        /* Rocket */
-        .multiplier { font-size: 54px; font-weight: 900; margin-bottom: 4px; text-shadow: 0 0 25px rgba(59, 130, 246, 0.4); }
+        .game-box { width: 100%; background: linear-gradient(180deg, #161d2f 0%, #101522 100%); border-radius: 22px; min-height: 245px; display: flex; flex-direction: column; justify-content: center; align-items: center; margin-bottom: 14px; position: relative; border: 1px solid rgba(99, 102, 241, 0.25); padding: 16px; overflow: hidden; }
+        .multiplier { font-size: 54px; font-weight: 900; margin-bottom: 4px; }
         .status-text { color: #94a3b8; font-size: 14px; margin-bottom: 14px; text-align: center; }
-        .rocket { font-size: 54px; transition: transform 0.1s linear; }
+        .rocket { font-size: 54px; }
         .active-nft-badge { position: absolute; top: 12px; background: rgba(168, 85, 247, 0.2); border: 1px solid #a855f7; color: #f3e8ff; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; display: none; align-items: center; gap: 6px; }
-
-        /* Korovka */
         .korovka-board { width: 100%; display: flex; flex-direction: column-reverse; gap: 6px; }
         .k-row { display: grid; grid-template-columns: 52px repeat(4, 1fr); gap: 6px; align-items: center; }
         .k-mult { font-size: 11px; font-weight: 800; color: #64748b; text-align: center; background: #0b0f19; padding: 9px 2px; border-radius: 9px; }
-        .k-row.active-row .k-mult { color: #fbbf24; border: 1px solid #fbbf24; background: rgba(251, 191, 36, 0.1); }
+        .k-row.active-row .k-mult { color: #fbbf24; border: 1px solid #fbbf24; }
         .k-cell { background: #1e2638; border: 1px solid #2e3a54; border-radius: 10px; height: 38px; display: flex; justify-content: center; align-items: center; font-size: 18px; cursor: pointer; }
         .k-row.active-row .k-cell { background: rgba(59, 130, 246, 0.18); border-color: #3b82f6; }
         .k-cell.safe { background: rgba(16, 185, 129, 0.2); border-color: #10b981; }
         .k-cell.trap { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; }
-
-        /* 2PvP */
         .pvp-arena { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
         .pvp-fighters { display: flex; justify-content: space-around; align-items: center; width: 100%; }
         .fighter { display: flex; flex-direction: column; align-items: center; gap: 4px; background: #0b0f19; padding: 12px 16px; border-radius: 16px; border: 1px solid #263047; width: 42%; }
         .fighter-avatar { font-size: 34px; }
         .fighter-score { font-size: 22px; font-weight: 900; color: #fbbf24; }
         .pvp-targets { display: flex; gap: 12px; width: 100%; justify-content: center; }
-        .target-btn { background: linear-gradient(145deg, #1e293b, #0f172a); border: 1px solid #3b82f6; border-radius: 16px; padding: 12px 20px; font-size: 26px; cursor: pointer; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2); }
-
-        /* Mines */
+        .target-btn { background: linear-gradient(145deg, #1e293b, #0f172a); border: 1px solid #3b82f6; border-radius: 16px; padding: 12px 20px; font-size: 26px; cursor: pointer; }
         .mines-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; max-width: 280px; }
         .mine-tile { aspect-ratio: 1; background: #1e2638; border: 1px solid #2e3a54; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 20px; cursor: pointer; }
         .mine-tile.gem { background: rgba(16, 185, 129, 0.2); border-color: #10b981; }
         .mine-tile.bomb { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; }
-
-        /* Controls Panel */
         .controls { width: 100%; background: #151c2c; padding: 16px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.06); }
         .input-row { display: flex; gap: 8px; margin-bottom: 10px; }
         .bet-input-wrap { flex: 1; background: #0b0f19; border-radius: 12px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #263047; }
         .bet-input-wrap input { background: transparent; border: none; color: #fff; font-size: 16px; font-weight: 800; width: 100%; outline: none; padding: 12px 0; }
         .mod-btn { background: #1e2638; color: #fff; border: 1px solid #2e3a54; border-radius: 12px; width: 48px; font-weight: 800; cursor: pointer; font-size: 13px; }
-        
         .quick-bets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
         .q-btn { background: #1e2638; color: #cbd5e1; border: 1px solid #2e3a54; padding: 9px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 13px; }
-        
-        .main-btn { width: 100%; padding: 15px; border-radius: 14px; border: none; font-size: 16px; font-weight: 800; color: #fff; cursor: pointer; background: linear-gradient(90deg, #3b82f6, #6366f1); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35); }
-        .main-btn.cashout { background: linear-gradient(90deg, #10b981, #059669); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35); }
+        .main-btn { width: 100%; padding: 15px; border-radius: 14px; border: none; font-size: 16px; font-weight: 800; color: #fff; cursor: pointer; background: linear-gradient(90deg, #3b82f6, #6366f1); }
+        .main-btn.cashout { background: linear-gradient(90deg, #10b981, #059669); }
         .nft-bet-shortcut { width: 100%; margin-top: 10px; padding: 12px; border-radius: 12px; border: 1px dashed #8b5cf6; background: rgba(139, 92, 246, 0.1); color: #ddd6fe; font-size: 13px; font-weight: 700; cursor: pointer; }
-
-        /* ================= 3. NFT MARKET & INVENTAR ================= */
         .nft-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
         .nft-card { background: #171f30; border: 1px solid #263147; border-radius: 16px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; overflow: hidden; }
         .resale-ribbon { position: absolute; top: 10px; right: -24px; background: #22c55e; color: #ffffff; font-size: 9px; font-weight: 800; padding: 2px 24px; transform: rotate(45deg); }
-        .nft-emoji { font-size: 42px; margin: 10px 0 8px 0; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
+        .nft-emoji { font-size: 42px; margin: 10px 0 8px 0; }
         .nft-name { font-size: 11px; color: #cbd5e1; margin-bottom: 6px; font-weight: 700; }
         .star-pill-btn { background: rgba(251, 191, 36, 0.15); border: 1px solid rgba(251, 191, 36, 0.35); color: #fbbf24; padding: 6px 8px; border-radius: 20px; font-size: 12px; font-weight: 800; cursor: pointer; width: 92%; }
+        .inv-actions { display: flex; flex-direction: column; gap: 5px; width: 100%; margin-top: 4px; }
+        .inv-btn { width: 100%; padding: 6px; border-radius: 9px; border: none; font-size: 11px; font-weight: 800; cursor: pointer; color: #fff; }
+        .inv-btn.bet { background: #3b82f6; }
+        .inv-btn.sell { background: #16a34a; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(15, 20, 34, 0.95); backdrop-filter: blur(14px); border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: center; z-index: 60; }
+        .nav-inner { width: 100%; max-width: 440px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 10px; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #64748b; font-size: 11px; font-weight: 700; cursor: pointer; padding: 4px; border-radius: 12px; }
+        .nav-item.active { color: #3b82f6; }
+        .nav-icon { font-size: 20px; }
+<body>
+    <div class="header">
+        <div class="logo-area"><div class="logo-icon">🎁</div><span>RockyStars</span></div>
+        <div class="badges">
+            <button class="admin-trigger" id="adminBtn" onclick="openAdmin()">⚙️ Admin</button>
+            <div class="badge" onclick="switchSection('inventory')">🎒 <span id="nftCount">0</span></div>
+            <div class="badge">⭐ <span id="balance">3000</span></div>
+        </div>
+    </div>
 
+    <div class="container">
+        <div id="sec-lobby">
+            <div class="section-title">🎮 O'yinlar bo'limi</div>
+            <div class="games-lobby">
+                <div class="game-card gc-rocket" onclick="openGameArena('Rocket', '🚀 Rocket')"><span class="gc-tag">Mashhur</span><div class="gc-emoji">🚀</div><div><div class="gc-name">Rocket</div><div class="gc-desc">Koeffitsientni ushlab qol</div></div></div>
+                <div class="game-card gc-korovka" onclick="openGameArena('Korovka', '🐮 Korovka')"><span class="gc-tag">x5.00 gacha</span><div class="gc-emoji">🐮</div><div><div class="gc-name">Korovka</div><div class="gc-desc">Tuzoqlardan o‘tib yut</div></div></div>
+                <div class="game-card gc-pvp" onclick="openGameArena('2PvP', '🎯 2PvP Duel')"><span class="gc-tag">1 vs 1</span><div class="gc-emoji">🎯</div><div><div class="gc-name">2PvP</div><div class="gc-desc">Raqibni yeng va x2 ol</div></div></div>
+                <div class="game-card gc-mines" onclick="openGameArena('Mines', '💣 Mines')"><span class="gc-tag">Yangi</span><div class="gc-emoji">💣</div><div><div class="gc-name">Mines</div><div class="gc-desc">Olmoslarni top va yut</div></div></div>
+            </div>
+        </div>
+
+        <div id="sec-arena" style="display:none;">
+            <div class="arena-header"><button class="back-btn" onclick="backToLobby()">← O'yinlarga qaytish</button><div class="arena-title" id="arenaTitle">🚀 Rocket</div></div>
+            <div class="game-box" id="screen-Rocket">
+                <div class="active-nft-badge" id="activeNftBadge"><span id="activeNftLabel"></span><span style="cursor:pointer; margin-left:4px;" onclick="cancelNftBet()">✖</span></div>
+                <div class="multiplier" id="multiplier">1.00x</div><div class="status-text" id="statusText">Uchishga tayyor</div><div class="rocket" id="rocket">🚀</div>
+            </div>
+            <div class="game-box" id="screen-Korovka" style="display:none;"><div style="font-size:13px; color:#94a3b8; margin-bottom:8px;" id="korovkaStatus">O‘yinni boshlang!</div><div class="korovka-board" id="korovkaBoard"></div></div>
+            <div class="game-box" id="screen-2PvP" style="display:none;">
+                <div class="pvp-arena">
+                    <div style="font-size:13px; color:#94a3b8;" id="pvpStatus">Duelni boshlang (x2 yutuq)</div>
+                    <div class="pvp-fighters">
+                        <div class="fighter"><div class="fighter-avatar">😎</div><div style="font-size:12px; color:#94a3b8;">Siz</div><div class="fighter-score" id="myPvpScore">0</div></div>
+                        <div style="font-weight:900; color:#ef4444; font-size:18px;">VS</div>
+                        <div class="fighter"><div class="fighter-avatar">🤖</div><div style="font-size:12px; color:#94a3b8;">Raqib</div><div class="fighter-score" id="botPvpScore">0</div></div>
+                    </div>
+                    <div class="pvp-targets" id="pvpTargets" style="opacity:0.4; pointer-events:none;"><button class="target-btn" onclick="shootPvp(0)">🎯</button><button class="target-btn" onclick="shootPvp(1)">🎯</button><button class="target-btn" onclick="shootPvp(2)">🎯</button></div>
+                </div>
+            </div>
+            <div class="game-box" id="screen-Mines" style="display:none;"><div style="font-size:13px; color:#94a3b8; margin-bottom:8px;" id="minesStatus">5 ta bomba yashiringan. Olmoslarni oching!</div><div class="mines-grid" id="minesGrid"></div></div>
+
+            <div class="controls">
+                <div class="input-row" id="starInputRow"><div class="bet-input-wrap"><input type="number" id="betAmount" value="10" min="1" oninput="updateMainBtn()"><span>⭐</span></div><button class="mod-btn" onclick="modifyBet(0.5)">½</button><button class="mod-btn" onclick="modifyBet(2)">×2</button></div>
+                <div class="quick-bets" id="quickBetsRow"><button class="q-btn" onclick="setBet(10)">10</button><button class="q-btn" onclick="setBet(50)">50</button><button class="q-btn" onclick="setBet(100)">100</button><button class="q-btn" onclick="setBet(500)">500</button></div>
+                <button class="main-btn" id="actionBtn" onclick="handleMainAction()">Raketa uchirish (10 ⭐)</button>
+                <button class="nft-bet-shortcut" id="rocketNftBtn" onclick="switchSection('inventory')">🎁 Kolleksion NFT hadya bilan tikish</button>
+            </div>
+        </div>
+
+        <div id="sec-market" style="display:none;"><div class="section-title">🛒 Kolleksion hadyalar (Market)</div><div class="nft-grid" id="marketGrid"></div></div>
+        <div id="sec-inventory" style="display:none;"><div class="section-title">🎒 Mening hadyalarim</div><div class="nft-grid" id="inventoryGrid"></div></div>
+    </div>
+
+    <div class="bottom-nav"><div class="nav-inner">
+        <div class="nav-item active" id="nav-games" onclick="switchSection('games')"><span class="nav-icon">🎮</span><span>O'yinlar</span></div>
+        <div class="nav-item" id="nav-market" onclick="switchSection('market')"><span class="nav-icon">🛒</span><span>NFT Market</span></div>
+        <div class="nav-item" id="nav-inventory" onclick="switchSection('inventory')"><span class="nav-icon">🎒</span><span>Inventar</span></div>
+    </div></div>
+
+    <div class="modal-overlay" id="adminModal"><div class="modal-box">
+        <div class="modal-header"><span>⚙️ Admin Boshqaruv</span><button class="close-btn" onclick="closeAdmin()">×</button></div>
+        <div class="admin-group"><label>Sizning Telegram ID:</label><input type="text" id="detectedId" readonly style="color:#10b981;"></div>
+        <div class="admin-group"><label>Balans (⭐):</label><input type="number" id="adminBalanceInput" value="3000"></div>
+        <div class="admin-group"><label>Hadya qo‘shish:</label><select id="adminGiveNft"><option value="">-- Tanlang --</option><option value="0">🐍 Snake Box (449 ⭐)</option><option value="1">🍰 Berry Cake (449 ⭐)</option><option value="2">🍪 Ginger Heart (449 ⭐)</option><option value="3">🌙 Mosque (500 ⭐)</option><option value="4">🐰 Bunny (467 ⭐)</option><option value="5">🗡️ Sword (551 ⭐)</option><option value="6">🃏 Jester (449 ⭐)</option><option value="7">🚬 Cigar (1275 ⭐)</option><option value="8">✨ Sparkler (449 ⭐)</option><option value="9">💐 Bouquet (449 ⭐)</option><option value="10">🥇 Medal (449 ⭐)</option><option value="11">⌨️ Keycap (513 ⭐)</option></select></div>
+        <div class="admin-group"><label>Rocket portlash nuqtasi:</label><input type="number" step="0.01" id="adminCrashInput" placeholder="Avtomatik"></div>
+        <button class="admin-save-btn" onclick="saveAdminSettings()">Saqlash</button>
+    </div></div>
+
+    <script>
+        const ADMIN_ID = 7992918113;
+        let tg = window.Telegram ? window.Telegram.WebApp : null, currentUserId = null;
+        if (tg) { tg.expand(); if (tg.initDataUnsafe && tg.initDataUnsafe.user) currentUserId = tg.initDataUnsafe.user.id; }
+        if (currentUserId === ADMIN_ID) document.getElementById('adminBtn').style.display = 'block';
+
+        const NFT_CATALOG = [{id:0,emoji:"🐍",price:449},{id:1,emoji:"🍰",price:449},{id:2,emoji:"🍪",price:449},{id:3,emoji:"🌙",price:500},{id:4,emoji:"🐰",price:467},{id:5,emoji:"🗡️",price:551},{id:6,emoji:"🃏",price:449},{id:7,emoji:"🚬",price:1275},{id:8,emoji:"✨",price:449},{id:9,emoji:"💐",price:449},{id:10,emoji:"🥇",price:449},{id:11,emoji:"⌨️",price:513}];
+        let balance = 3000, myNfts = [], selectedNftForBet = null, activeGame = 'Rocket', gameInProgress = false;
+        const balanceEl = document.getElementById('balance'), nftEl = document.getElementById('nftCount'), betInput = document.getElementById('betAmount'), actionBtn = document.getElementById('actionBtn');
+
+        function switchSection(sec) {
+            if (gameInProgress) return alert("Avval joriy o'yinni yakunlang!");
+            ['sec-lobby','sec-arena','sec-market','sec-inventory'].forEach(id => document.getElementById(id).style.display = 'none');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            if (sec === 'games') { document.getElementById('sec-lobby').style.display = 'block'; document.getElementById('nav-games').classList.add('active'); }
+            else if (sec === 'market') { document.getElementById('sec-market').style.display = 'block'; document.getElementById('nav-market').classList.add('active'); renderMarket(); }
+            else if (sec === 'inventory') { document.getElementById('sec-inventory').style.display = 'block'; document.getElementById('nav-inventory').classList.add('active'); renderInventory(); }
+        }
+        function openGameArena(gName, title) {
+            activeGame = gName;
+            ['sec-lobby','sec-market','sec-inventory'].forEach(id => document.getElementById(id).style.display = 'none');
+            document.getElementById('sec-arena').style.display = 'block';
+            document.getElementById('arenaTitle').innerText = title;
+            ['Rocket','Korovka','2PvP','Mines'].forEach(g => document.getElementById('screen-'+g).style.display = (g === gName) ? 'flex' : 'none');
+            document.getElementById('rocketNftBtn').style.display = (gName === 'Rocket') ? 'block' : 'none';
+            if (gName !== 'Rocket' && selectedNftForBet) cancelNftBet();
+            if (gName === 'Korovka') initKorovkaBoard();
+            if (gName === 'Mines') initMinesBoard();
