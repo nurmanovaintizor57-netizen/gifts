@@ -241,5 +241,12 @@ function actP(s){
     if(Math.random()<0.55){bal+=1000;upB();t.innerHTML="🎉 G'ALABA!<br>+1 000 💎";}
     else{t.innerHTML="💥 YUTQAZDINGIZ<br>-500 💎";}
   },1500);
-                                                                                                                                        
+  function opK(){if(bal<500)return alert("Balans kam!");bal-=500;let w=[100,500,1000,2500,5000][Math.floor(Math.random()*5)];bal+=w;upB();document.getElementById('kOut').innerText="🎉 Sandiqdan "+fmt(w)+" 💎 chiqdi!";}
+function buyG(c,n){if(bal<c)return alert("Balans kam!");bal-=c;upB();alert("🎉 "+n+" NFT Gift olindi!");}
+function clm(b,a){bal+=a;upB();b.innerText="✅";b.disabled=true;}
+function cpR(){navigator.clipboard.writeText(document.getElementById('rfL').innerText);alert("Havola nusxalandi!");}
+</script>
+</body>
+</html>
+
 
