@@ -42,7 +42,7 @@ body{background:#0b0c10;color:#fff;display:flex;flex-direction:column;align-item
   <div class="bgs">
     <button class="adm" id="admB" onclick="opAdm()">⚙️</button>
     <div class="bg" onclick="go('mrk')">🎒 <b id="nCt">2</b></div>
-    <div class="bg" onclick="alert('Balans: @RockyStars_Bot /buy')">⭐ <b id="bal">700</b> +</div>
+    <div class="bg" onclick="alert('Balans: @RockyStars_Bot')">⭐ <b id="bal">700</b> +</div>
   </div>
 </div>
 <div class="wrap">
@@ -63,7 +63,7 @@ body{background:#0b0c10;color:#fff;display:flex;flex-direction:column;align-item
       <button class="btn bg-b" id="rBtn" onclick="actR()">Uchirish (50 ⭐)</button>
     </div>
   </div>
-  <div id="p-shp" style="display:none"><div class="crd"><b style="display:block;margin-bottom:12px">🛍 Kolleksion Hadyalar</b><div class="grd" id="shpG"></div></div></div>
+  <div id="p-shp" style="display:none"><div class="crd"><b style="display:block;margin-bottom:12px">🛍 TOP Kolleksion Hadyalar</b><div class="grd" id="shpG"></div></div></div>
   <div id="p-mrk" style="display:none"><div class="crd"><b style="display:block;margin-bottom:12px">🏷 Mening Hadyalarim</b><div class="grd" id="mrkG"></div></div></div>
   <div id="p-rnk" style="display:none"><div class="crd"><b style="display:block;margin-bottom:12px">🏆 Top O'yinchilar</b><div class="rk-row"><span>🥇 @king_stars</span><span style="color:#fbbf24">48,500 ⭐</span></div><div class="rk-row"><span>🥈 @pepe_hunter</span><span style="color:#fbbf24">31,200 ⭐</span></div><div class="rk-row" style="border:1px solid #3b82f6"><span>👤 Siz</span><span style="color:#10b981" id="myRk">700 ⭐</span></div></div></div>
   <div id="p-frd" style="display:none"><div class="crd" style="text-align:center"><div style="font-size:38px;margin-bottom:6px">👥</div><h3>Do'stlarni taklif qiling</h3><p style="font-size:12px;color:#94a3b8;margin:6px 0 10px">Har bir taklif uchun +150 ⭐ bonus!</p><div id="rfL" style="background:#0b0c10;padding:10px;border-radius:10px;font-size:12px;color:#38bdf8;margin-bottom:10px;word-break:break-all">https://t.me</div><button class="btn bg-g" onclick="cpR()">📋 Havolani nusxalash</button></div></div>
@@ -79,39 +79,49 @@ body{background:#0b0c10;color:#fff;display:flex;flex-direction:column;align-item
 <div class="mdl" id="admM"><div class="mbx">
   <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>⚙️ Admin</b><b style="cursor:pointer" onclick="document.getElementById('admM').style.display='none'">✖</b></div>
   <small>Balans:</small><input type="number" id="aB" value="700">
-  <small>Hadya qo'shish:</small><select id="aN"><option value="">-- Tanlang --</option><option value="0">🐍 449⭐</option><option value="1">🍰 449⭐</option><option value="2">🍪 449⭐</option><option value="3">🌙 500⭐</option><option value="4">🐰 467⭐</option><option value="5">🗡️ 551⭐</option><option value="6">🃏 449⭐</option><option value="7">🚬 1275⭐</option><option value="8">✨ 449⭐</option><option value="9">💐 449⭐</option><option value="10">🥇 449⭐</option><option value="11">⌨️ 513⭐</option></select>
+  <small>TOP Hadya qo'shish:</small><select id="aN"><option value="">-- Tanlang --</option><option value="0">🐸 Plush Pepe 2500⭐</option><option value="1">🧢 Durov Cap 1500⭐</option><option value="2">❤️ Heart Locket 1400⭐</option><option value="3">🚬 Vintage Cigar 1275⭐</option><option value="4">💍 Signet Ring 1000⭐</option><option value="5">🍑 Precious Peach 850⭐</option><option value="6">💎 Astral Shard 650⭐</option><option value="7">🗡️ Light Sword 551⭐</option><option value="8">⌨️ Love Key 513⭐</option><option value="9">🐍 Snake Box 449⭐</option><option value="10">🍪 Ginger Heart 449⭐</option><option value="11">💐 Bouquet 449⭐</option></select>
   <button class="btn bg-g" onclick="svAdm()">Saqlash</button>
 </div></div>
 <script>
-const ADMIN_ID=7992918113;
-let tg=window.Telegram?window.Telegram.WebApp:null,uid=null;
-if(tg){tg.expand();if(tg.initDataUnsafe&&tg.initDataUnsafe.user)uid=tg.initDataUnsafe.user.id;}
-if(uid===ADMIN_ID)document.getElementById('admB').style.display='block';
-document.getElementById('rfL').innerText=`https://t.me{uid||7992918113}`;
-const CAT=[{id:0,e:"🐍",p:449},{id:1,e:"🍰",p:449},{id:2,e:"🍪",p:449},{id:3,e:"🌙",p:500},{id:4,e:"🐰",p:467},{id:5,e:"🗡️",p:551},{id:6,e:"🃏",p:449},{id:7,e:"🚬",p:1275},{id:8,e:"✨",p:449},{id:9,e:"💐",p:449},{id:10,e:"🥇",p:449},{id:11,e:"⌨️",p:513}];
-let bal=700,nfts=[{id:0,e:"🐍",p:449,sr:1024},{id:3,e:"🌙",p:500,sr:4091}];
-function upUI(){document.getElementById('bal').innerText=bal;document.getElementById('nCt').innerText=nfts.length;document.getElementById('myRk').innerText=bal+' ⭐';}
-function go(p){['gm','shp','mrk','rnk','frd'].forEach(x=>{document.getElementById('p-'+x).style.display=(x===p)?(x==='gm'?'flex':'block'):'none';document.getElementById('n-'+x).classList.toggle('act',x===p);});if(p==='shp')rnShp();if(p==='mrk')rnMrk();}
-const kM=[1.31,1.83,2.54];let kRun=false,kStp=0,kTrap=0;
-  const CAT=[{id:0,e:"🐍",p:449},{id:1,e:"🍰",p:449},{id:2,e:"🍪",p:449},{id:3,e:"🌙",p:500},{id:4,e:"🐰",p:467},{id:5,e:"🗡️",p:551},{id:6,e:"🃏",p:449},{id:7,e:"🚬",p:1275},{id:8,e:"✨",p:449},{id:9,e:"💐",p:449},{id:10,e:"🥇",p:449},{id:11,e:"⌨️",p:513}];
-let bal=700,nfts=[{id:0,e:"🐍",p:449,sr:1024},{id:3,e:"🌙",p:500,sr:4091}];
-function upUI(){document.getElementById('bal').innerText=bal;document.getElementById('nCt').innerText=nfts.length;document.getElementById('myRk').innerText=bal+' ⭐';}
-function go(p){['gm','shp','mrk','rnk','frd'].forEach(x=>{document.getElementById('p-'+x).style.display=(x===p)?(x==='gm'?'flex':'block'):'none';document.getElementById('n-'+x).classList.toggle('act',x===p);});if(p==='shp')rnShp();if(p==='mrk')rnMrk();}
-const kM=[1.31,1.83,2.54];let kRun=false,kStp=0,kTrap=0;
-function actK(){if(!kRun){if(bal<50)return alert("Balans kam!");bal-=50;upUI();kRun=true;kStp=0;kTrap=Math.floor(Math.random()*3);for(let i=0;i<3;i++){let el=document.getElementById('ks-'+i);el.className='kr-st'+(i===0?' act':'');el.innerHTML=`⭐<br>x${kM[i]}`;}document.getElementById('kSt').innerText="1-qadamni bosing!";document.getElementById('kBtn').innerText="Yutuqni olish (0 ⭐)";}else if(kStp>0){let w=Math.floor(50*kM[kStp-1]);bal+=w;upUI();kRun=false;document.getElementById('kSt').innerText=`+${w} ⭐ olindi!`;document.getElementById('kBtn').innerText="Boshlash (50 ⭐)";}}
-function stK(i){if(!kRun||i!==kStp)return;let el=document.getElementById('ks-'+i);if(i===kTrap){el.className='kr-st bd';el.innerHTML='🐺<br>Boom';kRun=false;document.getElementById('kSt').innerText="Yutqazdingiz!";document.getElementById('kBtn').innerText="Boshlash (50 ⭐)";}else{el.className='kr-st ok';el.innerHTML='🐮<br>OK';let w=Math.floor(50*kM[i]);kStp++;if(kStp>=3){bal+=w;upUI();kRun=false;document.getElementById('kSt').innerText=`Super: ${w} ⭐!`;document.getElementById('kBtn').innerText="Boshlash (50 ⭐)";}else{document.getElementById('ks-'+kStp).classList.add('act');document.getElementById('kBtn').innerText=`Yutuqni olish (${w} ⭐)`;}}}
-let pRun=false;
-function actP(){if(pRun)return;if(bal<50)return alert("Balans kam!");bal-=50;upUI();pRun=true;let r=document.getElementById('pRng'),t=document.getElementById('pTxt');r.classList.add('spin');t.innerHTML="Raqib<br>kutilmoqda...";setTimeout(()=>{r.classList.remove('spin');pRun=false;if(Math.random()>0.45){bal+=100;upUI();t.innerHTML="🎉 G'alaba!<br>+100 ⭐";}else{t.innerHTML="😔 Raqib<br>yutdi";}},1400);}
-let rRun=false,rM=1,rCr=1,rIv=null;
-function actR(){if(!rRun){if(bal<50)return alert("Balans kam!");bal-=50;upUI();rRun=true;rM=1;rCr=(Math.random()*3+1.15).toFixed(2);document.getElementById('rSt').innerText="Parvozda...";rIv=setInterval(()=>{rM+=0.03;document.getElementById('rMl').innerText=rM.toFixed(2)+'x';document.getElementById('rBtn').innerText=`Yechish (${Math.floor(50*rM)} ⭐)`;if(rM>=rCr){clearInterval(rIv);rRun=false;document.getElementById('rSt').innerText="Portladi! 💥";document.getElementById('rBtn').innerText="Uchirish (50 ⭐)";}},90);}else{clearInterval(rIv);rRun=false;let w=Math.floor(50*rM);bal+=w;upUI();document.getElementById('rSt').innerText=`Yutuq: +${w} ⭐`;document.getElementById('rBtn').innerText="Uchirish (50 ⭐)";}}
-function rnShp(){const g=document.getElementById('shpG');g.innerHTML='';CAT.forEach(x=>g.innerHTML+=`<div class="g-it"><span class="rib">qayta sotuv</span><div style="font-size:36px;margin:8px 0">${x.e}</div><button class="pill" onclick="byN(${x.id})">⭐ ${x.p}+</button></div>`);}
-function rnMrk(){const g=document.getElementById('mrkG');g.innerHTML='';if(!nfts.length)return g.innerHTML='<p style="grid-column:span 3;text-align:center;color:#94a3b8;padding:20px">Hadyalar yo\'q</p>';nfts.forEach((x,i)=>g.innerHTML+=`<div class="g-it"><span class="rib">qayta sotuv</span><div style="font-size:36px;margin:8px 0">${x.e}</div><small style="color:#94a3b8">#${x.sr}</small><button class="pill" style="background:#10b981;color:#fff" onclick="slN(${i})">💰 ${x.p}⭐</button></div>`);}
-function byN(id){const x=CAT.find(i=>i.id===id);if(bal<x.p)return alert("Balans kam!");bal-=x.p;nfts.push({...x,sr:Math.floor(1000+Math.random()*8999)});upUI();go('mrk');}
-function slN(i){bal+=nfts[i].p;nfts.splice(i,1);upUI();rnMrk();}
-function cpR(){navigator.clipboard.writeText(document.getElementById('rfL').innerText);alert("Havola nusxalandi!");}
-function opAdm(){document.getElementById('aB').value=bal;document.getElementById('admM').style.display='flex';}
-function svAdm(){let nb=parseInt(document.getElementById('aB').value),gn=document.getElementById('aN').value;if(!isNaN(nb))bal=nb;if(gn!==""){const x=CAT.find(i=>i.id===parseInt(gn));nfts.push({...x,sr:Math.floor(100+Math.random()*900)});document.getElementById('aN').value="";}upUI();document.getElementById('admM').style.display='none';}
-</script>
-</body>
-</html>
+const ADMIN_ID = 7992918113;
+let tg = window.Telegram ? window.Telegram.WebApp : null;
+let uid = null;
+if (tg) {
+  tg.expand();
+  if (tg.initDataUnsafe && tg.initDataUnsafe.user) uid = tg.initDataUnsafe.user.id;
+}
+if (uid === ADMIN_ID) document.getElementById('admB').style.display = 'block';
+document.getElementById('rfL').innerText = "https://t.me" + (uid || 7992918113);
+
+const CAT = [
+  {id:0, n:"Plush Pepe", e:"🐸", p:2500},
+  {id:1, n:"Durov Cap", e:"🧢", p:1500},
+  {id:2, n:"Heart Locket", e:"❤️", p:1400},
+  {id:3, n:"Vintage Cigar", e:"🚬", p:1275},
+  {id:4, n:"Signet Ring", e:"💍", p:1000},
+  {id:5, n:"Precious Peach", e:"🍑", p:850},
+  {id:6, n:"Astral Shard", e:"💎", p:650},
+  {id:7, n:"Light Sword", e:"🗡️", p:551},
+  {id:8, n:"Love Key", e:"⌨️", p:513},
+  {id:9, n:"Snake Box", e:"🐍", p:449},
+  {id:10, n:"Ginger Heart", e:"🍪", p:449},
+  {id:11, n:"Bouquet", e:"💐", p:449}
+];
+
+let bal = 700;
+let nfts = [
+  {id:0, n:"Plush Pepe", e:"🐸", p:2500, sr:1024},
+  {id:1, n:"Durov Cap", e:"🧢", p:1500, sr:4091}
+];
+
+function upUI() {
+  document.getElementById('bal').innerText = bal;
+  document.getElementById('nCt').innerText = nfts.length;
+  document.getElementById('myRk').innerText = bal + ' ⭐';
+}
+
+function go(p) {
+  ['gm','shp','mrk','rnk','frd'].forEach(function(x) {
+    document.getElementById('p-' + x).style.display = (x === p) ? (x === 'gm' ? 'flex' : 'block') : 'none';
+  
 
