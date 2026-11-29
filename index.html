@@ -42,7 +42,7 @@ body{background:#0b0c10;color:#fff;display:flex;flex-direction:column;align-item
   <div class="bgs">
     <button class="adm" id="admB" onclick="opAdm()">⚙️</button>
     <div class="bg" onclick="go('mrk')">🎒 <b id="nCt">2</b></div>
-    <div class="bg" onclick="alert('Balans: @RockyStars_Bot')">⭐ <b id="bal">700</b> +</div>
+    <div class="bg">⭐ <b id="bal">5000</b></div>
   </div>
 </div>
 <div class="wrap">
@@ -63,9 +63,9 @@ body{background:#0b0c10;color:#fff;display:flex;flex-direction:column;align-item
       <button class="btn bg-b" id="rBtn" onclick="actR()">Uchirish (50 ⭐)</button>
     </div>
   </div>
-  <div id="p-shp" style="display:none"><div class="crd"><b style="display:block;margin-bottom:12px">🛍 TOP Kolleksion Hadyalar</b><div class="grd" id="shpG"></div></div></div>
-  <div id="p-mrk" style="display:none"><div class="crd"><b style="display:block;margin-bottom:12px">🏷 Mening Hadyalarim</b><div class="grd" id="mrkG"></div></div></div>
-  <div id="p-rnk" style="display:none"><div class="crd"><b style="display:block;margin-bottom:12px">🏆 Top O'yinchilar</b><div class="rk-row"><span>🥇 @king_stars</span><span style="color:#fbbf24">48,500 ⭐</span></div><div class="rk-row"><span>🥈 @pepe_hunter</span><span style="color:#fbbf24">31,200 ⭐</span></div><div class="rk-row" style="border:1px solid #3b82f6"><span>👤 Siz</span><span style="color:#10b981" id="myRk">700 ⭐</span></div></div></div>
+  <div id="p-shp" style="display:none"><div class="crd"><b style="display:block;margin-bottom:12px">🛍 24 ta TOP NFT Giftlar</b><div class="grd" id="shpG"></div></div></div>
+  <div id="p-mrk" style="display:none"><div class="crd"><b style="display:block;margin-bottom:12px">🏷 Mening NFT Giftlarim</b><div class="grd" id="mrkG"></div></div></div>
+  <div id="p-rnk" style="display:none"><div class="crd"><b style="display:block;margin-bottom:12px">🏆 Top O'yinchilar</b><div class="rk-row"><span>🥇 @king_stars</span><span style="color:#fbbf24">48,500 ⭐</span></div><div class="rk-row"><span>🥈 @pepe_hunter</span><span style="color:#fbbf24">31,200 ⭐</span></div><div class="rk-row" style="border:1px solid #3b82f6"><span>👤 Siz</span><span style="color:#10b981" id="myRk">5000 ⭐</span></div></div></div>
   <div id="p-frd" style="display:none"><div class="crd" style="text-align:center"><div style="font-size:38px;margin-bottom:6px">👥</div><h3>Do'stlarni taklif qiling</h3><p style="font-size:12px;color:#94a3b8;margin:6px 0 10px">Har bir taklif uchun +150 ⭐ bonus!</p><div id="rfL" style="background:#0b0c10;padding:10px;border-radius:10px;font-size:12px;color:#38bdf8;margin-bottom:10px;word-break:break-all">https://t.me</div><button class="btn bg-g" onclick="cpR()">📋 Havolani nusxalash</button></div></div>
 </div>
 <div class="flt" onclick="go('shp')">🎁</div>
@@ -78,50 +78,26 @@ body{background:#0b0c10;color:#fff;display:flex;flex-direction:column;align-item
 </div></div>
 <div class="mdl" id="admM"><div class="mbx">
   <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>⚙️ Admin</b><b style="cursor:pointer" onclick="document.getElementById('admM').style.display='none'">✖</b></div>
-  <small>Balans:</small><input type="number" id="aB" value="700">
-  <small>TOP Hadya qo'shish:</small><select id="aN"><option value="">-- Tanlang --</option><option value="0">🐸 Plush Pepe 2500⭐</option><option value="1">🧢 Durov Cap 1500⭐</option><option value="2">❤️ Heart Locket 1400⭐</option><option value="3">🚬 Vintage Cigar 1275⭐</option><option value="4">💍 Signet Ring 1000⭐</option><option value="5">🍑 Precious Peach 850⭐</option><option value="6">💎 Astral Shard 650⭐</option><option value="7">🗡️ Light Sword 551⭐</option><option value="8">⌨️ Love Key 513⭐</option><option value="9">🐍 Snake Box 449⭐</option><option value="10">🍪 Ginger Heart 449⭐</option><option value="11">💐 Bouquet 449⭐</option></select>
+  <small>Balans:</small><input type="number" id="aB" value="5000">
+  <small>NFT qo'shish (ID 0-23):</small><input type="number" id="aN" placeholder="0 = Pepe, 1 = Cap, 2 = Heart...">
   <button class="btn bg-g" onclick="svAdm()">Saqlash</button>
 </div></div>
 <script>
-const ADMIN_ID = 7992918113;
-let tg = window.Telegram ? window.Telegram.WebApp : null;
-let uid = null;
-if (tg) {
-  tg.expand();
-  if (tg.initDataUnsafe && tg.initDataUnsafe.user) uid = tg.initDataUnsafe.user.id;
-}
-if (uid === ADMIN_ID) document.getElementById('admB').style.display = 'block';
-document.getElementById('rfL').innerText = "https://t.me" + (uid || 7992918113);
-
-const CAT = [
-  {id:0, n:"Plush Pepe", e:"🐸", p:2500},
-  {id:1, n:"Durov Cap", e:"🧢", p:1500},
-  {id:2, n:"Heart Locket", e:"❤️", p:1400},
-  {id:3, n:"Vintage Cigar", e:"🚬", p:1275},
-  {id:4, n:"Signet Ring", e:"💍", p:1000},
-  {id:5, n:"Precious Peach", e:"🍑", p:850},
-  {id:6, n:"Astral Shard", e:"💎", p:650},
-  {id:7, n:"Light Sword", e:"🗡️", p:551},
-  {id:8, n:"Love Key", e:"⌨️", p:513},
-  {id:9, n:"Snake Box", e:"🐍", p:449},
-  {id:10, n:"Ginger Heart", e:"🍪", p:449},
-  {id:11, n:"Bouquet", e:"💐", p:449}
+const ADMIN_ID=7992918113;let tg=window.Telegram?window.Telegram.WebApp:null,uid=null;
+if(tg){tg.expand();if(tg.initDataUnsafe&&tg.initDataUnsafe.user)uid=tg.initDataUnsafe.user.id;}
+if(uid===ADMIN_ID)document.getElementById('admB').style.display='block';
+const CAT=[
+  {id:0,n:"Plush Pepe",e:"🐸",p:2500},{id:1,n:"Durov Cap",e:"🧢",p:1500},{id:2,n:"Heart Locket",e:"❤️",p:1400},
+  {id:3,n:"Vintage Cigar",e:"🚬",p:1275},{id:4,n:"Signet Ring",e:"💍",p:1000},{id:5,n:"Precious Peach",e:"🍑",p:850},
+  {id:6,n:"Astral Shard",e:"💎",p:650},{id:7,n:"Loot Bag",e:"👑",p:600},{id:8,n:"Light Sword",e:"🗡️",p:551},
+  {id:9,n:"Love Key",e:"⌨️",p:513},{id:10,n:"Mosque",e:"🌙",p:500},{id:11,n:"Crystal Ball",e:"🔮",p:480},
+  {id:12,n:"Bunny",e:"🐰",p:467},{id:13,n:"Snake Box",e:"🐍",p:449},{id:14,n:"Berry Cake",e:"🍰",p:449},
+  {id:15,n:"Ginger Heart",e:"🍪",p:449},{id:16,n:"Jester Hat",e:"🃏",p:449},{id:17,n:"Sparkler",e:"✨",p:449},
+  {id:18,n:"Bouquet",e:"💐",p:449},{id:19,n:"Star Medal",e:"🥇",p:449},{id:20,n:"Toy Bear",e:"🧸",p:350},
+  {id:21,n:"Star Rocket",e:"🚀",p:300},{id:22,n:"Trophy",e:"🏆",p:250},{id:23,n:"Top Hat",e:"🎩",p:200}
 ];
-
-let bal = 700;
-let nfts = [
-  {id:0, n:"Plush Pepe", e:"🐸", p:2500, sr:1024},
-  {id:1, n:"Durov Cap", e:"🧢", p:1500, sr:4091}
-];
-
-function upUI() {
-  document.getElementById('bal').innerText = bal;
-  document.getElementById('nCt').innerText = nfts.length;
-  document.getElementById('myRk').innerText = bal + ' ⭐';
-}
-
-function go(p) {
-  ['gm','shp','mrk','rnk','frd'].forEach(function(x) {
-    document.getElementById('p-' + x).style.display = (x === p) ? (x === 'gm' ? 'flex' : 'block') : 'none';
+let bal=5000,nfts=[{id:0,n:"Plush Pepe",e:"🐸",p:2500,sr:1024},{id:1,n:"Durov Cap",e:"🧢",p:1500,sr:4091}];
+function upUI(){document.getElementById('bal').innerText=bal;document.getElementById('nCt').innerText=nfts.length;document.getElementById('myRk').innerText=bal+' ⭐';}
+function go(p){['gm','shp','mrk','rnk','frd'].forEach(x=>{document.getElementById('p-'+x).style.display=(x===p)?(x==='gm'?'flex':'block'):'none';document.getElementById('n-'+x).classList.toggle('act',x===p);});if(p==='shp')rnShp();if(p==='mrk')rnMrk();}
+const kM=[1.31,1.83,2.54];let kRun=false,kStp=0,kTrap=0;
   
-
