@@ -174,3 +174,21 @@
             if (gName !== 'Rocket' && selectedNftForBet) cancelNftBet();
             if (gName === 'Korovka') initKorovkaBoard();
             if (gName === 'Mines') initMinesBoard();
+        function selectNftToBet(idx) {
+            selectedNftForBet = {...myNfts[idx], invIndex: idx}; openGameArena('Rocket', '🚀 Rocket');
+            document.getElementById('activeNftBadge').style.display = 'flex';
+            document.getElementById('activeNftLabel').innerText = `${selectedNftForBet.emoji} #${selectedNftForBet.serial} (${selectedNftForBet.price} ⭐)`;
+            document.getElementById('starInputRow').style.opacity = '0.4'; document.getElementById('quickBetsRow').style.opacity = '0.4'; updateMainBtn();
+        }
+        function cancelNftBet() { if (!gameInProgress) { selectedNftForBet = null; document.getElementById('activeNftBadge').style.display = 'none'; document.getElementById('starInputRow').style.opacity = '1'; document.getElementById('quickBetsRow').style.opacity = '1'; updateMainBtn(); } }
+        function openAdmin() { document.getElementById('detectedId').value = currentUserId || "Test"; document.getElementById('adminBalanceInput').value = balance; document.getElementById('adminModal').style.display = 'flex'; }
+        function closeAdmin() { document.getElementById('adminModal').style.display = 'none'; }
+        function saveAdminSettings() {
+            let nb = parseInt(document.getElementById('adminBalanceInput').value), gn = document.getElementById('adminGiveNft').value, cc = parseFloat(document.getElementById('adminCrashInput').value);
+            if (!isNaN(nb)) { balance = nb; balanceEl.innerText = balance; }
+            if (gn !== "") { const item = NFT_CATALOG.find(x => x.id === parseInt(gn)); myNfts.push({...item, serial: Math.floor(100+Math.random()*900)}); nftEl.innerText = myNfts.length; document.getElementById('adminGiveNft').value = ""; }
+            forcedCrash = (!isNaN(cc) && cc >= 1.01) ? cc : null; closeAdmin();
+        }
+    </script>
+</body>
+</html>
