@@ -3,373 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Upgrade GIFTS Mini App</title>
+    <title>RockyStars</title>
     <script src="https://telegram.org"></script>
     <style>
-        :root {
-            --bg-dark: #0e0b16;
-            --card-bg: #181426;
-            --card-border: #2a243d;
-            --purple-grad: linear-gradient(135deg, #8b5cf6, #ec4899);
-            --btn-purple: #6d28d9;
-            --text-main: #ffffff;
-            --text-muted: #948fa8;
-            --star-gold: #fbbf24;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: radial-gradient(circle at top, #171e31 0%, #0b0f19 100%); color: #ffffff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding-bottom: 80px; }
+        
+        /* Top Header */
+        .header { width: 100%; max-width: 440px; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(15, 20, 34, 0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .logo-area { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; letter-spacing: 0.3px; }
+        .logo-icon { background: linear-gradient(135deg, #8b5cf6, #ec4899); width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35); }
+        .badges { display: flex; gap: 8px; align-items: center; }
+        .badge { background: rgba(30, 39, 60, 0.9); padding: 6px 12px; border-radius: 20px; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 5px; border: 1px solid rgba(255,255,255,0.08); cursor: pointer; }
+        .admin-trigger { background: linear-gradient(135deg, #ef4444, #b91c1c); color: white; border: none; padding: 6px 10px; border-radius: 12px; font-size: 11px; font-weight: 800; cursor: pointer; display: none; box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4); }
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        .container { width: 100%; max-width: 440px; padding: 16px; }
 
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            user-select: none;
-            overflow: hidden;
-        }
+        /* ================= 1. O'YINLAR BO'LIMI (LOBBY) ================= */
+        .section-title { font-size: 18px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; color: #f8fafc; }
+        .games-lobby { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .game-card { border-radius: 20px; padding: 18px 14px; display: flex; flex-direction: column; justify-content: space-between; min-height: 155px; position: relative; overflow: hidden; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.15s ease; }
+        .game-card:active { transform: scale(0.96); }
+        .gc-rocket { background: linear-gradient(145deg, #1e3a8a, #312e81); }
+        .gc-korovka { background: linear-gradient(145deg, #065f46, #064e3b); }
+        .gc-pvp { background: linear-gradient(145deg, #7f1d1d, #881337); }
+        .gc-mines { background: linear-gradient(145deg, #581c87, #3b0764); }
+        
+        .gc-tag { align-self: flex-start; background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); padding: 3px 8px; border-radius: 8px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+        .gc-emoji { font-size: 46px; margin: 10px 0; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4)); }
+        .gc-name { font-size: 17px; font-weight: 800; }
+        .gc-desc { font-size: 11px; color: rgba(255,255,255,0.75); margin-top: 2px; }
 
-        /* Yuqori Header (Upg Gifts + Stars) */
-        .top-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 14px;
-            background: rgba(24, 20, 38, 0.9);
-            border-bottom: 1px solid var(--card-border);
-        }
+        /* ================= 2. O'YIN XONASI (ARENA) ================= */
+        .arena-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+        .back-btn { background: #1e2638; border: 1px solid rgba(255,255,255,0.08); color: #fff; padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .arena-title { font-size: 16px; font-weight: 800; color: #e2e8f0; }
 
-        .logo-box {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 800;
-            font-size: 16px;
-        }
+        .game-box { width: 100%; background: linear-gradient(180deg, #161d2f 0%, #101522 100%); border-radius: 22px; min-height: 245px; display: flex; flex-direction: column; justify-content: center; align-items: center; margin-bottom: 14px; position: relative; border: 1px solid rgba(99, 102, 241, 0.25); padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); overflow: hidden; }
+        
+        /* Rocket */
+        .multiplier { font-size: 54px; font-weight: 900; margin-bottom: 4px; text-shadow: 0 0 25px rgba(59, 130, 246, 0.4); }
+        .status-text { color: #94a3b8; font-size: 14px; margin-bottom: 14px; text-align: center; }
+        .rocket { font-size: 54px; transition: transform 0.1s linear; }
+        .active-nft-badge { position: absolute; top: 12px; background: rgba(168, 85, 247, 0.2); border: 1px solid #a855f7; color: #f3e8ff; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; display: none; align-items: center; gap: 6px; }
 
-        .logo-icon {
-            background: var(--purple-grad);
-            width: 32px;
-            height: 32px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-        }
+        /* Korovka */
+        .korovka-board { width: 100%; display: flex; flex-direction: column-reverse; gap: 6px; }
+        .k-row { display: grid; grid-template-columns: 52px repeat(4, 1fr); gap: 6px; align-items: center; }
+        .k-mult { font-size: 11px; font-weight: 800; color: #64748b; text-align: center; background: #0b0f19; padding: 9px 2px; border-radius: 9px; }
+        .k-row.active-row .k-mult { color: #fbbf24; border: 1px solid #fbbf24; background: rgba(251, 191, 36, 0.1); }
+        .k-cell { background: #1e2638; border: 1px solid #2e3a54; border-radius: 10px; height: 38px; display: flex; justify-content: center; align-items: center; font-size: 18px; cursor: pointer; }
+        .k-row.active-row .k-cell { background: rgba(59, 130, 246, 0.18); border-color: #3b82f6; }
+        .k-cell.safe { background: rgba(16, 185, 129, 0.2); border-color: #10b981; }
+        .k-cell.trap { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; }
 
-        .balance-pill {
-            background: #231d36;
-            border: 1px solid #382f54;
-            padding: 5px 12px;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-weight: 700;
-            font-size: 14px;
-        }
+        /* 2PvP */
+        .pvp-arena { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+        .pvp-fighters { display: flex; justify-content: space-around; align-items: center; width: 100%; }
+        .fighter { display: flex; flex-direction: column; align-items: center; gap: 4px; background: #0b0f19; padding: 12px 16px; border-radius: 16px; border: 1px solid #263047; width: 42%; }
+        .fighter-avatar { font-size: 34px; }
+        .fighter-score { font-size: 22px; font-weight: 900; color: #fbbf24; }
+        .pvp-targets { display: flex; gap: 12px; width: 100%; justify-content: center; }
+        .target-btn { background: linear-gradient(145deg, #1e293b, #0f172a); border: 1px solid #3b82f6; border-radius: 16px; padding: 12px 20px; font-size: 26px; cursor: pointer; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2); }
 
-        .plus-btn {
-            background: #3b82f6;
-            color: #fff;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            cursor: pointer;
-        }
+        /* Mines */
+        .mines-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; max-width: 280px; }
+        .mine-tile { aspect-ratio: 1; background: #1e2638; border: 1px solid #2e3a54; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 20px; cursor: pointer; }
+        .mine-tile.gem { background: rgba(16, 185, 129, 0.2); border-color: #10b981; }
+        .mine-tile.bomb { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; }
 
-        /* Sahifalar */
-        .page {
-            flex-grow: 1;
-            overflow-y: auto;
-            padding: 12px 14px 85px 14px;
-            display: none;
-        }
-        .page.active { display: block; }
+        /* Controls Panel */
+        .controls { width: 100%; background: #151c2c; padding: 16px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.06); }
+        .input-row { display: flex; gap: 8px; margin-bottom: 10px; }
+        .bet-input-wrap { flex: 1; background: #0b0f19; border-radius: 12px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #263047; }
+        .bet-input-wrap input { background: transparent; border: none; color: #fff; font-size: 16px; font-weight: 800; width: 100%; outline: none; padding: 12px 0; }
+        .mod-btn { background: #1e2638; color: #fff; border: 1px solid #2e3a54; border-radius: 12px; width: 48px; font-weight: 800; cursor: pointer; font-size: 13px; }
+        
+        .quick-bets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+        .q-btn { background: #1e2638; color: #cbd5e1; border: 1px solid #2e3a54; padding: 9px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 13px; }
+        
+        .main-btn { width: 100%; padding: 15px; border-radius: 14px; border: none; font-size: 16px; font-weight: 800; color: #fff; cursor: pointer; background: linear-gradient(90deg, #3b82f6, #6366f1); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35); }
+        .main-btn.cashout { background: linear-gradient(90deg, #10b981, #059669); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35); }
+        .nft-bet-shortcut { width: 100%; margin-top: 10px; padding: 12px; border-radius: 12px; border: 1px dashed #8b5cf6; background: rgba(139, 92, 246, 0.1); color: #ddd6fe; font-size: 13px; font-weight: 700; cursor: pointer; }
 
-        /* MARKET (3-rasmdagidek) */
-        .search-bar {
-            width: 100%;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
-            padding: 10px 14px;
-            color: #fff;
-            font-size: 13px;
-            margin-bottom: 10px;
-            outline: none;
-        }
+        /* ================= 3. NFT MARKET & INVENTAR ================= */
+        .nft-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+        .nft-card { background: #171f30; border: 1px solid #263147; border-radius: 16px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; overflow: hidden; }
+        .resale-ribbon { position: absolute; top: 10px; right: -24px; background: #22c55e; color: #ffffff; font-size: 9px; font-weight: 800; padding: 2px 24px; transform: rotate(45deg); }
+        .nft-emoji { font-size: 42px; margin: 10px 0 8px 0; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
+        .nft-name { font-size: 11px; color: #cbd5e1; margin-bottom: 6px; font-weight: 700; }
+        .star-pill-btn { background: rgba(251, 191, 36, 0.15); border: 1px solid rgba(251, 191, 36, 0.35); color: #fbbf24; padding: 6px 8px; border-radius: 20px; font-size: 12px; font-weight: 800; cursor: pointer; width: 92%; }
 
-        .filter-row {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .filter-pill {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            color: #ddd;
-            padding: 7px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .sell-pill {
-            background: var(--purple-grad);
-            color: #fff;
-            border: none;
-            padding: 7px 14px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-left: auto;
-            cursor: pointer;
-        }
-
-        .nft-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
-        .nft-card {
-            border-radius: 16px;
-            padding: 12px;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            border: 1px solid rgba(255,255,255,0.1);
-            cursor: pointer;
-        }
-
-        .discount-tag {
-            position: absolute;
-            top: 8px;
-            left: 8px;
-            background: #ef4444;
-            color: #fff;
-            font-size: 10px;
-            font-weight: 800;
-            padding: 3px 7px;
-            border-radius: 8px;
-        }
-
-        .serial-tag {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            background: rgba(0,0,0,0.45);
-            color: #fff;
-            font-size: 10px;
-            font-weight: 700;
-            padding: 3px 7px;
-            border-radius: 8px;
-        }
-
-        .nft-emoji {
-            font-size: 62px;
-            margin: 18px 0 10px 0;
-            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
-        }
-
-        .nft-title {
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .nft-price-btn {
-            background: rgba(0,0,0,0.4);
-            color: var(--star-gold);
-            padding: 5px 12px;
-            border-radius: 10px;
-            font-size: 12px;
-            font-weight: 800;
-            width: 100%;
-            text-align: center;
-        }
-
-        /* O'YINLAR BO'LIMI (1 va 2-rasmlar) */
-        .game-switcher {
-            display: flex;
-            background: var(--card-bg);
-            padding: 4px;
-            border-radius: 14px;
-            margin-bottom: 12px;
-            border: 1px solid var(--card-border);
-        }
-
-        .game-tab {
-            flex: 1;
-            text-align: center;
-            padding: 8px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-muted);
-            cursor: pointer;
-        }
-
-        .game-tab.active {
-            background: #2c2447;
-            color: #fff;
-        }
-
-        /* KOROVKA ROAD O'YINI (1-rasmdagidek) */
-        .road-arena {
-            background: #1b2234;
-            border-radius: 18px;
-            height: 250px;
-            display: flex;
-            overflow: hidden;
-            border: 1px solid #2e3852;
-            position: relative;
-            margin-bottom: 12px;
-        }
-
-        .sidewalk {
-            width: 75px;
-            background: #8e96a4;
-            border-right: 4px solid #6b7280;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .cow-player {
-            font-size: 42px;
-            transition: transform 0.3s ease;
-            z-index: 5;
-        }
-
-        .road-lanes {
-            flex-grow: 1;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            background: #1e2538;
-            position: relative;
-        }
-
-        .lane {
-            flex: 1;
-            height: 100%;
-            border-right: 2px dashed rgba(255,255,255,0.15);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .mult-circle {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: #2b354f;
-            border: 2px solid #475569;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--star-gold);
-            font-size: 16px;
-            margin-bottom: 6px;
-        }
-
-        .mult-circle.passed {
-            background: #16a34a;
-            border-color: #4ade80;
-            color: #fff;
-        }
-
-        .mult-label {
-            background: rgba(0,0,0,0.45);
-            padding: 2px 6px;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 700;
-        }
-
-        /* PVP O'YINI (2-rasmdagidek) */
-        .pvp-wheel-wrap {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 250px;
-            position: relative;
-        }
-
-        .pvp-ring {
-            width: 210px;
-            height: 210px;
-            border-radius: 50%;
-            background: conic-gradient(#f43f5e 0% 50%, #3b82f6 50% 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 30px rgba(244, 63, 94, 0.25);
-            transition: transform 2.5s cubic-bezier(0.15, 0.85, 0.25, 1);
-        }
-
-        .pvp-inner {
-            width: 135px;
-            height: 135px;
-            border-radius: 50%;
-            background: var(--bg-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 10px;
-        }
-
-        /* Stavka paneli */
-        .bet-panel {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            padding: 12px;
-        }
-
-        .bet-input-row {
-            display: flex;
-            align-items: center;
-            background: #100d1a;
-            border-radius: 12px;
-            padding: 6px 10px;
-            margin-bottom: 10px;
-            gap: 6px;
-        }
-
-        .bet-input {
-            background: transparent;
-            border: none;
-            color: #fff;
-            font-size: 16px;
-            font-weight: 800;
-            width: 100%;
-            outline: none;
-        }
-
-        .quick-bet {
-            background: #252038;
-            color: #ccc;
->
